@@ -1,233 +1,97 @@
 # README guidelines
 
-A Hraness README is the public contract for a repository. It should let a new
-reader decide what the project is, reach one verified result, understand the
-important boundaries, and find deeper documentation without knowing the
-project's history.
+A `vaportown` repository README is the public front door and technical contract for the project. Within two minutes, a new developer should know what it does, run one task to visible output, understand its boundaries, and locate formal verification and docs.
 
-These guidelines define an information architecture, not a fixed template.
-Use the smallest shape that answers the real questions for the project.
-Apply the shared [documentation guidelines](DOCUMENTATION_GUIDELINES.md) to
-the whole documentation system. This guide specializes its README front door;
-the linked framework distinguishes learning, tasks, reference, and explanation.
+These guidelines define a seven-step trust path rather than a rigid boilerplate template. Scale section depth to the size of the repository while preserving the order of reader decisions. Apply [`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md) across `docs/`, and apply [`STYLE.md`](STYLE.md) and [`WRITING.md`](WRITING.md) to every sentence.
 
-## Build a trust path
+## Follow the seven-step trust path
 
-Order the README around the reader's decisions:
+Order every repository README around the sequence of questions a skeptical builder asks:
 
-1. **What is this?** Say what the product is and what a reader can do with it,
-   in one or two plain sentences, using the product's registry description.
-2. **Why does it exist?** Explain the few design choices that determine when
-   someone should use it. Pair each benefit with its mechanism and nearest
-   limit.
-3. **How do I reach first value?** Give the shortest supported install and one
-   complete, copyable task. Show the result or say exactly what changes.
-4. **How does it behave?** Describe the normal workflow with observable verbs,
-   stable terms, and representative commands or code.
-5. **What should I not infer?** Put compatibility, privacy, security, failure,
-   and product-scope boundaries where the corresponding misunderstanding first
-   becomes likely.
-6. **How can I check it?** Link the tests, benchmarks, or release verification
-   a reader can run or inspect, and name anything unverified. Keep CI job names
-   and internal gate names out of the README.
-7. **Where is the rest?** Link to deeper documentation by reader task.
+1. **What is this? (H1 + `<= 220` char lead).** State the canonical name (`names.name`), what a developer does with it, and its platform or license scope.
+2. **Why does it exist? (3 to 4 concrete capabilities):** Pair each user-visible benefit with the developer-English mechanism that makes it work and its nearest boundary.
+3. **Quickstart (`<= 3` commands to first visible output):** Give the shortest supported install command followed immediately by one runnable task and its representative output.
+4. **How it behaves (everyday workflow):** Show the core commands, configuration, or native UI interactions with observable verbs and stable nouns.
+5. **Boundaries and limits:** State OS requirements, Keychain and local-data scope, network behavior, and when another tool is a better choice, once and positively.
+6. **`## Verification & architecture`:** Present system structure and proofs: architecture diagrams, `TLA+` specs, `Lean 4` theorems, deterministic simulation suites, denominated benchmarks, and runnable test commands.
+7. **Documentation map:** Route readers by task to tutorials, how-to guides, reference tables, and deep-dive explanations.
 
-Complex, trust-sensitive tools often need every step. A small library may need
-only the definition, install, example, API boundary, compatibility, and
-verification.
+A focused library or plugin may compress Steps 4 through 7 into compact sections, whereas a daemon, browser, or macOS app needs all seven.
 
-## Open with the durable product
+## Keep backstage proof identifiers out of the opening
 
-The first paragraph should survive a change in interface or implementation.
-Use one short paragraph: what it is, who it is for, and what they get. Put the
-mechanism in the next paragraph when it affects the reader's decision. Do not
-pack the category, boundary, mechanism, and outcome into one sentence; that
-makes a spec sheet.
+Agent-authored systems READMEs often dump formal-proof names, wire-protocol codes, and governance jargon into the first screen before explaining what the software does.
 
-Describe the stable identity before today's interface. A tool can be a durable
-runtime even if the terminal is its current client. A package can own a data
-contract even if one CLI is its most visible entry point.
+- **Strict front-door rule.** Keep `TLA+` or `Lean 4` invariants (`NoStaleOriginalStop`), DST counts, escape codes (`OSC 7501`), diff tags (`(v0.2)`), and [governance words](STYLE.md#write-for-the-reader-not-the-build) out of openings.
+- **Hold the precision floor:** Translate mechanisms into exact developer English, never casual filler. Write *"Vapor confirms a rate-limited session has exited before starting your backup account"*, not `NoStaleOriginalStop` on line 1 and not *"Vapor waits and switches"*.
+- **Put formal receipts in Step 6 (`## Verification & architecture`).** Once engineers know the user job, show the `TLA+` link, `vapor-sim` command, and `p99` benchmark. Define each invariant in one sentence beside its identifier and link directly to `specs/` or `tests/`.
 
-Keep the first paragraph consistent with the package description, GitHub About
-description, social metadata, and website. Those surfaces may shorten the
-language, but they must not make a different claim.
+## Open with the durable product (`<= 220` characters)
 
-## Make “why” claims earn their space
+- Use a single `# <Product Name>` H1 matching canonical Vapor naming (`Vapor`, `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `ra`; never `VaporTown` in prose).
+- Write a one- or two-sentence lead (`<= 220` characters) aligned with the registry's `medium` field ([`MESSAGING.md`](MESSAGING.md)). Sentence 1 names the product and user job; Sentence 2 states the core mechanism or platform scope (`macOS 14+, Apple silicon, FSL-1.1-MIT`).
+- Keep GitHub About text, package manifests (`package.json`, `Cargo.toml`), Homebrew `desc`, CLI bare output, and website metadata factually aligned with this opening.
 
-A useful “Why” item names the value and the mechanism that produces it. State
-a limit where the misunderstanding first becomes likely, once. Do not end every
-item with a non-claim.
+## Make "Why" bullets earn their space
 
-Write “the importer validates every manifest before it opens the database,”
-then name what remains outside that guarantee. Avoid claims such as “powerful,”
-“seamless,” or “production-ready” unless the following text supplies observable
-evidence.
+- Write three or four concise items. Each item names one concrete outcome, the mechanism behind it, and any non-obvious scope boundary.
+- Apply the **Swap Test** and **Number-for-Adjective** rule from [`STYLE.md`](STYLE.md#support-each-claim): replace hype adjectives with exact behaviors, latencies, or failure guarantees.
+- Never end every bullet with a defensive non-claim ("does not replace X"). Put broad scope exclusions once in `## Limits`.
 
-Use the project's real vocabulary. Repeat a term when it names an invariant.
-Do not import words such as “bounded,” “canonical,” or “durable” merely because
-they sound technical. The internal-vocabulary list in [STYLE.md](STYLE.md)
-names the words that leak most often.
+## Reach first value in three commands or fewer
 
-## Show one finished task
+Installation by itself is not first value. Show one finished task immediately after install:
 
-Installation alone is not first value. Follow it with one complete task that
-fits the main audience:
+- **Zero branching in the quickstart.** Pick the primary install route, run one command, and show the output in a separate `text` block. Link alternative OS or build setups below.
+- **Copy-buffer hygiene:** Strip `$ ` and `% ` prompts and never mix stdout into copyable `bash` blocks ([`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md#enforce-copy-buffer-hygiene)).
+- **Canonical `vaportown/*` URLs.** Point every `git clone`, `brew install`, tarball URL, badge, and doc link to `vaportown/*` and `vapor.town`, derived from the current release version.
+- **Name side effects beside the command** when a quickstart step starts a background daemon (`vapord`), binds loopback (`127.0.0.1:7845`, `127.0.0.1:7846`), or prompts for macOS Keychain permissions.
 
-- a CLI command and representative result;
-- an input-to-output media job;
-- a small library program and its returned value;
-- a local data import followed by a useful query; or
-- a UI action with restrained visual evidence.
+## Show everyday behavior and scope boundaries
 
-Keep the example runnable against the documented release. State prerequisites
-before the command. Explain material filesystem, network, account, cost, or
-provider effects beside the step that causes them.
+- Demonstrate the three to five commands or UI actions that cover 80% of daily work, leaving exhaustive flag matrices to `docs/reference.md` or `--help`.
+- Dedicate a brief `## Limits` (or `## Security and limits`) section to material constraints:
+  - OS and architecture requirements (`macOS 14+ on Apple silicon`);
+  - credential storage and network boundaries (what stays on disk or in Keychain vs what reaches provider APIs);
+  - known platform ceilings stated directly (such as macOS `WKWebView` rejecting hardware WebAuthn security keys via `NotAllowedError` when no OTP fallback exists);
+  - when a simpler or different tool is the better fit.
 
-Do not make the reader assemble a first task from a command reference. Move
-provider matrices, migration history, configuration catalogs, and exhaustive
-examples below the first successful journey or into focused documentation.
+## Present verification and benchmarks with Tufte rigor
 
-For a library, name the file that receives the example, include its imports, and
-show the returned value or rendered result. For a CLI, distinguish commands from
-output and identify files it creates. Put the first useful task before release
-history. If several supported routes exist, state a default with its reason and
-link to the conditions for choosing another; do not manufacture an integration
-matrix for a package with one path.
+Under `## Verification & architecture`:
 
-A compact documentation map can route directly to setup, task guides, option and
-error reference, and design tradeoffs. Label links by what the reader gets, not
-“click here” or repository filenames alone. Keep configuration defaults and
-side effects in linked reference instead of making the first example exhaustive.
-See [examples, navigation, and discovery](DOCUMENTATION_GUIDELINES.md#make-examples-and-navigation-usable)
-for copy controls, callouts, source parity, and truthful integration intent.
+- Provide a concise component overview (one compact Mermaid/SVG diagram or a short responsibility table) naming binaries, endpoints, and data stores.
+- List runnable verification commands (`cargo test --workspace`, `cargo test -p vapor-sim`, `swift test`, `bun run verify`) so contributors can reproduce checks locally.
+- When citing `TLA+` (`specs/InPlaceRotation.tla`), `Lean 4`, or simulations, link the spec file and state what property it checks in one sentence. State what remains outside the model, such as OS kernel scheduling or remote provider API changes.
+- Follow Tufte's denominator rules in [`STYLE.md`](STYLE.md#present-data-and-visuals-with-tufte-integrity): state `p50`/`p99`, sample count `n`, hardware/OS, and exclusions, separating CI budgets from observed runs.
 
-## Explain behavior through evidence
+## Adapt depth to the repository shape
 
-Use concrete verbs and named objects. Say what the command reads, validates,
-writes, returns, or refuses. Include enough detail to make a claim credible,
-then link to the contract, architecture, or reference page that owns the full
-mechanism.
-
-Treat limitations as product information:
-
-- correct a likely misreading beside the related feature;
-- keep a dedicated limitations section for important scope exclusions;
-- keep a distinct security or trust boundary when generated code, credentials,
-  private data, external effects, or untrusted input are involved; and
-- report a skipped external check as unverified, not passed.
-
-Keep release history out of the README; link `CHANGELOG.md` or GitHub Releases.
-Derive install versions from `package.json` and test them.
-
-The README must describe shipped behavior. Keep internal phases, ticket names,
-private paths, migration chronology, and assumed repository history out of the
-public narrative.
-
-## Route to the right kind of depth
-
-The README is a front door and working contract. It is not the only manual.
-Move detail when it interrupts the trust path or serves a narrower reader.
-
-Route readers to guided tutorials for learning, how-to guides for concrete
-tasks, reference for exact interfaces, and explanation for understanding.
-For example, a first project, a recovery procedure, an API contract, and an
-architecture discussion serve different needs even when they concern the
-same feature. Give each destination a clear purpose and recognizable label.
-
-Link at the point where the README stops. A final documentation map may group
-these destinations by reader intent. Do not expose the repository directory
-tree as if it were an information architecture.
-Small projects may keep distinct sections in one file. Do not create four
-directories or four manuals merely to match the framework.
-
-## Adapt the shape to the project
-
-| Project shape | Early path | Depth to retain | Depth to move |
+| Repository shape | Front-door focus (Steps 1 to 3) | Retained body (Steps 4 to 6) | Linked `docs/` depth (Step 7) |
 | --- | --- | --- | --- |
-| CLI or Agent Skill | Definition, why, install, one finished task | Core workflow, effects, trust, limits, verification | Provider and command reference, migrations, advanced operations |
-| Library or SDK | Definition, install, smallest useful program | Public surface, compatibility, errors, verification | Exhaustive API and architecture reference |
-| Visual or media tool | Definition, install or try path, one finished artifact | Supported inputs and outputs, provenance, safety, restrained visual proof | Effect catalogs, renderer internals, provider setup |
-| Local-data product | Definition, privacy boundary, local quick start | Data ownership, read/write effects, recovery, limits | Source-specific ingestion and operator runbooks |
-| Hosted product | Definition, try path, current capability | Account, data, cost, privacy, and availability boundaries | Deployment and provider operations |
-| Research or knowledge product | Definition, current use, evidence model | Provenance, review, uncertainty, withdrawal, limits | Schema, editorial, and provider reference |
+| Daemon + CLI (`vapor`) | Identity, multi-account routing outcome, `<= 3`-command session run | Core CLI verbs, credential & process boundaries, `TLA+`/DST verification | Full verb/flag reference, wire protocol (`OSC 7501`), contributor runbooks |
+| Native macOS app (`vapor-mac`, `vapor-browser`, `vapor-music`) | Identity, native workflow + restrained screenshot or CLI loop, install | Rex UI / CLI parity, macOS permissions & Keychain scope, 120 Hz & architecture proof | Profile/automation recipes, Sparkle release verification, full CLI reference |
+| Library, diagram kit, or plugin (`vapor-diagrams`, `vapor-plugin-claude-reset`, `ra`) | Identity, install, smallest working snippet + output | Public API contract, compatibility, verification tests | Exhaustive option catalogs, schema specs, integration recipes |
+| Web / service repo (`vaportown`, `vapor-forum`) | Identity, local dev or live URL, one end-to-end check | Route/data model, auth & storage boundaries, verification gates | Deployment runbooks, moderation/editorial schemas |
 
-These shapes can combine. Keep the resulting reader path coherent instead of
-copying every section from every row.
+## Keep READMEs and `vapor.town` aligned
 
-## Keep the README and website one system
+Choose one explicit synchronization pattern per product:
 
-Choose one explicit relationship for every product site:
+1. **Render full or marked README sections** at build time for technical libraries and CLI plugins, validating marker integrity and link resolution in tests.
+2. **Maintain a dedicated `vapor.town` product route** for flagship apps (`Vapor`, `Vapor Browser`). Share one source record for canonical name, version, install command, repository URL, OS floor, and license, testing parity across the site, README, and `/llms.txt`.
 
-### Render the complete README
+## Quiet layout and pre-merge checklist
 
-Use this for a quiet technical project page. Render repository-owned Markdown
-at build time. Preserve headings, code, tables, relative links, and images;
-reject unsafe HTML and URL schemes, and test source equality.
+Before opening or merging a README pull request, verify every item:
 
-### Render a marked README selection
+- [ ] H1 uses the canonical product name. The lead (`<= 220` chars) states what the reader gets without praise, diff words (*now, still, v0.2*), or internal proof tokens.
+- [ ] Zero authored em dashes (U+2014), zero exclamation marks, sentence case on all headings, and Oxford commas throughout.
+- [ ] Quickstart reaches visible output in `<= 3` copyable commands with zero `$ ` prompts, zero interleaved stdout, and zero OS branching.
+- [ ] Every GitHub URL points to `vaportown/*` (zero stale `hraness/*` links), and every table/heading renders in GitHub Flavored Markdown.
+- [ ] Formal invariants (`TLA+`, `Lean 4`, DST seeds) sit under `## Verification & architecture` with working file links, and benchmarks state `p50`/`p99`, `n`, hardware, and exclusions.
+- [ ] Prose reads naturally aloud at speaking pace with average sentences of 14 to 18 words (`<= 28` words max).
 
-Use this when the website needs a compact overview. Put unique, own-line markers
-around the selected Markdown. Parse them strictly, reject duplicates, reversed
-ranges, and empty selections, and prove that surrounding README text cannot
-change the result. Keep the marker block useful on GitHub without the website.
+## Attribution
 
-### Author a separate product landing page
-
-Use this when the website must support a different reader journey, such as a
-visual product or hosted application. Share or derive stable facts including
-the name, definition, install command, repository URL, release, and trust
-boundary. Test those facts across the README and site. Keep the operating
-manual in the README or docs instead of copying it into landing-page prose.
-
-Whichever relationship applies, update the README, site source, metadata, and
-their alignment tests in the same behavior change. Treat stale documentation
-and unsupported site claims as defects. Review the changed surface at mobile
-width and 200% text, traverse its interactive controls by keyboard, and inspect
-every color mode it supports. Automate those checks when an existing browser
-harness or the regression risk makes the evidence worth maintaining.
-
-## Keep the page quiet
-
-- Use one descriptive H1 and literal, sentence-case headings.
-- Put runnable commands before comprehensive explanation.
-- Prefer paragraphs for connected reasoning and lists for parallel facts.
-- Add one restrained screenshot, diagram, or output sample only when it proves
-  something text cannot show as clearly.
-- Keep badges to facts that materially help a user decide or verify.
-- Omit a table of contents when the heading outline already provides a short,
-  useful path.
-- Do not repeat the title, tagline, and summary in several decorative forms.
-- Keep contribution, security, license, and support paths easy to find.
-- Check that tables and footnotes render on GitHub (`gh api markdown -f mode=gfm`).
-
-## Verify before merging
-
-Review the README as a user-facing change:
-
-- The opening says what the product is and what the reader can do with it,
-  in the registry description's words, without praise or internal vocabulary.
-- A new reader can reach one supported result without consulting the command
-  reference.
-- Commands, versions, package names, links, and outputs match executable or
-  generated evidence.
-- Capability claims name their important limits and external dependencies.
-- Security and private-data boundaries are explicit where relevant.
-- Deep reference material follows the first-value path or lives in linked docs.
-- Public prose contains no private provenance, internal workflow, or assumed
-  history.
-- Website copy and README-derived surfaces pass their alignment tests.
-- The repository's required check passes, and skipped external checks are
-  reported as unverified.
-
-Read the page at speaking pace. Remove mechanical repetition, staged contrasts,
-filler, decorative claims, and details that do not help the next decision.
-
-## Source and adaptation
-
-This framework was prompted by the information architecture and documentation
-discipline in [Agencity](https://github.com/kousun12/agencity/tree/4beeb6fef202a491959ceef9b1f74d1567349b4c).
-Its README moves from durable identity through first use, core behavior,
-recovery, limitations, trust, and verification. Its repository guidance also
-requires public documentation to stand alone and remain within executable
-reality. Hraness keeps that trust architecture while adding public install,
-distribution, contribution, release, website, and visual-product needs.
+This seven-step trust architecture builds on the executable-reality README structure pioneered in [Agencity](https://github.com/kousun12/agencity/tree/4beeb6fef202a491959ceef9b1f74d1567349b4c), extended with Diátaxis routing ([`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md)) and Tufte analytical evidence standards ([`STYLE.md`](STYLE.md)).

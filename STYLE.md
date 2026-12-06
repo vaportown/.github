@@ -1,279 +1,277 @@
 # Public writing style
 
-This guide covers everything written for readers outside a repository: product pages, documentation, READMEs, interface text, metadata, and text a model writes for publication. Apply the voice rules in [`WRITING.md`](WRITING.md) first. The [documentation guidelines](DOCUMENTATION_GUIDELINES.md) choose a document's purpose and shape, and the [README guidelines](README_GUIDELINES.md) cover the repository front door.
+This guide governs public prose across `vaportown` and studio sites: product pages, docs, READMEs, UI copy, CLI output, metadata, essays, and model-drafted text. Apply the voice and precision rules in [`WRITING.md`](WRITING.md) first. Companion guides specialize each surface:
 
-Public prose must be precise, useful, and free of hype. Use a direct, natural voice that reads well aloud.
+- [`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md) sets Diátaxis page forms, copy-buffer hygiene, and HTML/Markdown/`llms.txt` parity.
+- [`README_GUIDELINES.md`](README_GUIDELINES.md) defines the seven-step repository trust path.
+- [`CLI_MENU_STYLE.md`](CLI_MENU_STYLE.md) sets CLI budgets, exit codes, JSON envelopes, and Rex-native macOS menu bar and window microcopy.
+- [`MESSAGING.md`](MESSAGING.md) defines the portfolio messaging record, canonical names, and channel limits.
+- [`ARTICLE_COPY.md`](ARTICLE_COPY.md) and [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md) govern product introductions, launch beats, and foundational technical essays.
+- [`GENERATION_STYLE.md`](GENERATION_STYLE.md) holds the versioned prompt block for model-generated public text.
 
-This is the canonical copy. Repositories keep a synced copy so agents can read it offline; rules that apply to one repository go under “Repository additions” at the end of that copy.
+This is the canonical copy in `vaportown/.github`. Repositories keep a synced copy for offline use; rules for one repository go under `## Repository additions` at the end.
+
+## Target register: quiet builder-to-builder authority
+
+Public Vapor and studio prose pairs deep backstage engineering with direct, concise frontstage prose:
+
+1. **Lead with the user's capability** in developer English so a stranger knows what they can do within the first eight words.
+2. **Name the concrete mechanism** in one sentence, without leaking internal governance jargon or retreating into folksy vagueness.
+3. **Show a real artifact immediately:** an executable command, a rendered native view on real sample state, a protocol trace, or a denominated measurement.
+4. **Place formal proofs and boundaries where they answer skepticism** (in `## Verification & architecture`, reference tables, and engineering essays), never crammed into hero headlines.
 
 ## Leave the reader with a clearer model
 
-- Write for a reader who knows the general subject but has not read the sources, related articles, or internal project material.
-- State the page's central claim and why it matters in plain language before adding detail.
-- Introduce each person, organization, source, and necessary technical term at first use. Do not make a link carry context the prose has not supplied.
-- Make every page understandable on its own. Related links may deepen the explanation but must not be prerequisites.
-- Organize explanatory prose around the reader's questions rather than citation handling, repository structures, data schemas, search strategy, or the sequence in which the analysis was produced. A technical reference may mirror a public interface or schema when that structure is the reader's subject.
-- Cite the primary source for a reported claim. Use a secondary digest only when it contributes distinct evidence or analysis, and state that contribution without explaining internal citation mechanics.
-- Label personal observations, controlled benchmarks, official specifications, and forecasts accurately. Do not turn an anecdote into a general finding or a possible cause into the only cause.
-- Do not invent an opposing claim, conflict, or consequence to manufacture an argument. If a source does not connect two topics, connect them only with independent evidence that helps answer the reader's question.
-- Do not expose private implementation details, internal reasoning, or editorial process. A technical reference may document only the public interface, schema, and behavior readers need to use or evaluate the product. In explanatory prose, state the supported conclusion, the evidence a reader can inspect, and the limitations that affect it.
-- Connect an external source to the product only when the connection helps answer the page's central question. Do not force every source into the project's current data model or product vocabulary.
-- After editing, confirm that a first-time reader can state the thesis, key evidence, and limits after one pass. Rewrite or remove any passage that adds context without improving that understanding.
+- Write for a technical reader who understands software systems in general but has not read your repository, internal plans, or source files.
+- State the page's central claim and why it matters before introducing secondary detail.
+- Introduce every person, organization, specification, and unfamiliar technical term at first use. Never make a hyperlink carry context that the sentence omits.
+- Make every page stand on its own. Links deepen an explanation; they are never prerequisites for understanding the current page.
+- Organize explanations around the reader's questions, not repository layout, internal schemas, or build chronology. Reference pages may mirror a public CLI, API, or config schema.
+- Cite primary sources for external claims. Use a secondary summary only when it contributes independent analysis or measurements, and state that contribution directly.
+- Distinguish controlled benchmarks, formal proofs, deterministic simulations, official specifications, and single-machine observations. Never present an anecdote as a general law or a budget ceiling as a measured latency.
+- Do not invent strawman alternatives or fake industry controversies to stage an argument. Compare against real alternatives using explicit criteria.
+- Keep private implementation paths, internal editorial gates, and agent orchestration logs off public pages. State public behavior, inspectable evidence, and decision-changing limits.
+- After editing, confirm a first-time reader can state what the product does, how it works, and where its boundary sits after one pass.
 
 ## Use a direct voice
 
-- State what the object does. Let the reader decide whether it is good.
-- Write about the reader's task. Use second person for instructions.
-- Use present tense for current behavior. Use past tense for events and history.
-- Use first person only when a named person or organization can support the claim.
-- Name the exact control, command, limit, state, and outcome.
-- Name limits and edge cases. A precise boundary makes the rest of the explanation credible.
-- Do not use exclamation marks or all-capital emphasis.
-- Remove “simply,” “just,” or “easily” when the word minimizes work or adds no meaning.
+- State what the software does and let the reader judge its quality.
+- Address the reader as "you" in instructions and workflows. Never write "the human", "the operator", or "end users".
+- Use present tense for shipped behavior and past tense for dated historical events.
+- Use first person ("we") only when a named studio or author stands behind the statement.
+- Name the exact command, control, flag, state, unit, limit, and outcome.
+- State limits and edge cases directly. An exact boundary makes every surrounding claim more credible.
+- Use zero exclamation marks and zero all-capitals emphasis in prose or UI.
+
+### Banned AI-slop and self-grading lexicon
+
+Delete every word in these three categories across all public and internal prose:
+
+- **Minimizers and filler intensifiers:**
+  *simply, just, easily, effortlessly, cleanly, completely, genuinely, really, truly, actually*.
+- **AI-slop verbs and hype labels:**
+  *delve, tapestry, testament, landscape* (for a market), *realm, amid, pivotal, underscore, showcase, leverage* (as a verb), *utilize, harness* (as a verb), *unlock, empower, elevate, supercharge, seamless, seamlessly, robust* (without naming the failure mode), *powerful, game-changer, cutting-edge, battle-tested, first-class, journey* (for a workflow), *"in today's world"*.
+- **Self-grading adjectives:**
+  Never grade your own prose, product, comparison, or caveat as *honest, plain, factual, calm, checked, real, clear, lightweight,* or *thoughtful*. Title a limits section `Limits`, never `Honest limits` or `The landscape, plainly sorted`.
 
 ## Edit without changing meaning
 
-Confirm the meaning before you shorten the prose. Preserve facts, names, numbers, quotations, links, code, commands, and necessary qualifications.
+Confirm the exact technical truth before compressing a sentence. Preserve facts, identifiers, numbers, denominators, links, commands, and truth-bearing conditions.
 
-- Delete stock metaphors, similes, and figures of speech.
-- Keep a fresh comparison only when it makes a mechanism easier to understand.
-- Prefer the shortest familiar word that preserves the exact meaning.
-- Keep an established technical term when an everyday substitute would be less precise.
-- Delete each word that adds no fact, relationship, tone, or useful rhythm.
-- Use active voice when the actor and action matter.
-- Use passive voice when the actor is unknown or the result matters more than the actor.
-- Replace jargon with plain English when both have the same meaning.
-- Define a necessary technical term once. Use the same term after the definition.
-- Rewrite a sentence when a word replacement changes the grammar or meaning.
-
-Read the edited paragraph at speaking pace. Restore a transition or exact qualification if compression makes the paragraph mechanical.
-
-When you shorten a claim, keep every condition that decides whether it is true, such as *closed*, *idle*, *by default*, *opt-in*, or *on macOS*. Recheck absolute words such as *any*, *every*, *never*, and *always* against the source. A simpler sentence that is no longer true is worse than the original.
-
-Guides and briefs are held to the same standard. An example of good copy about a real product must be true of that product; check it like any other claim.
-
-Accuracy has priority over a local line-editing rule. Record a recurring exception in the closest canonical guide.
+- Target an average sentence length of 14 to 18 words. Vary rhythm naturally, and split or listify any sentence before it passes 28 words.
+- Delete stock metaphors, clichés, and decorative idioms. Keep an analogy only when it maps a novel mechanism onto a familiar mental model without distorting edge cases.
+- Choose the shortest word that keeps the exact technical distinction. Keep established systems terms (*daemon, socket, Keychain, worktree, ring buffer, idempotency key, exit code*) when casual substitutes blur behavior.
+- Delete every word that adds no fact, causal link, boundary, or spoken cadence.
+- Prefer active voice when the actor and action matter; use passive voice when the receiver of the action is the natural subject.
+- Define a necessary domain term once at first mention, then use that exact noun everywhere on the page.
+- Read edited prose aloud. Restore a transition or explicit conjunction if tight editing turned connected reasoning into telegraphic fragments.
+- Preserve every condition that governs whether a claim holds: *on macOS 14+*, *while unlocked*, *opt-in*, *by default*, *on Apple silicon*, *on loopback*. Audit every absolute word (*all, any, every, never, always, zero*) against current source code before shipping.
+- Hold style guides, fixtures, and prompt examples to the same standard. Every example about a shipped Vapor or studio product must match current source code.
 
 ## Support each claim
 
-- Give each headline, summary line (`dek`), callout, and marketing line one concrete claim.
-- Replace praise with observable behavior, a boundary, or evidence.
-- Treat “revolutionary,” “seamless,” “powerful,” “robust,” and similar words as requests for proof.
-- Use the swap test. If an unrelated product could publish the sentence unchanged, make it specific or delete it.
-- Remove self-congratulation from release notes, documentation, and product copy.
-- State what changed, why it changed, and what the reader can now do.
-- Put each qualification beside the claim that it limits.
-- Check each command, flag, version, license, price, and capability against current source or release output before you publish or edit it. Product pages go stale faster than code, so treat a claim on one as unverified until you check it.
-- Label historical evidence as historical. A proof frame, benchmark, or screenshot from an earlier build names its date and scope, and a command shown on a page must run on the current release.
-- Do not describe your own page, product, comparison, or caveat as *honest*, *plain*, *factual*, *checked*, *real*, or *clear*. Show the evidence and let the reader judge it. Title a limits section “Limits” or “Status”; “The landscape, honestly sorted” becomes “How they compare”.
-- Check every heading, tagline, share image, and background visual against the body and the product's own rules. A heading may not promise what the next sentence walks back, and a decorative visual may not show what the product forbids.
-- Check every promise on a pricing, purchase, or support page against the code that fulfills it.
-
-## Describe the product that exists now
-
-- Describe current behavior in the present tense. Words such as *now*, *no longer*, *still*, *remains unchanged*, *existing*, *retains*, and *this change* describe a diff; put them in release notes. Keep release history in `CHANGELOG.md` or GitHub Releases, not in a README or guide.
-- Write historical facts as history (“Added in v3.3.1”). Do not pin a claim about today to an old release after a newer one has shipped.
-- Derive every install command and version on a page from the package version or the release record, and test that they match. Type a version in one place only.
-- After a rename, pivot, retirement, or restructure, search every surface for the old name and for the nouns that described the old product, follow every internal link, and fix or remove what no longer exists. Update `AGENTS.md`, `CONTRIBUTING.md`, design briefs, and product lists on legal pages in the same change, so the next agent does not restore the old product.
-- Mention a retired product only in a redirect, a changelog, or a “formerly” note. Never name or link a retired prototype in public material, not even in a “formerly” note. Do not compare the current release with a retired product's release.
-
-## Keep one definition per product
-
-- Each product has one messaging record in the portfolio registry: a category, a tagline, and short, meta, medium, and long descriptions. [`MESSAGING.md`](https://github.com/hraness/.github/blob/main/MESSAGING.md) defines each field and the surfaces that use it. The page description, GitHub About text, package description, CLI introduction, README first paragraph, `llms.txt` summary, and sibling sites take their words from that record.
-- Shorten by cutting words from the original sentence. Do not replace plain words with house nouns: “a tool for creating a dossier on any person” should not become “evidence-backed dossiers and revisable models of people”.
-- Render repeated text from one constant: the visible FAQ and its JSON-LD, a page and its Markdown twin, a hidden agent layer and the visible page.
-- Describe a sibling product with its registry name and `short` line. Say what two products do together only when both support it in shipped code, and take that sentence from the registry's relationships file.
-- Do not paste a marketing sentence into several repositories. Put shared copy in a shared component or the registry.
-
-## Cite sources exactly
-
-- Resolve every DOI, PMID, PMCID, and arXiv ID before publishing, and confirm that the title, venue, and year at the link match the citation. A link that resolves does not show that the citation matches.
-- Put only verbatim text in quotation marks, with its speaker. Present a paraphrase as a paraphrase.
-- Take a number from the source's own results, not from its introduction or its account of other work. Keep the statistic (mean or median), the denominator, and the population.
-- Label evidence at the strength the source supports. A preprint is not a journal article, an interview study is not a cohort, and a paper, its preprint, and its press release are one study.
-- Do not present a sibling project's measurements as measurements of this product.
-- Give every third-party figure a primary source the reader can open.
+- Give every headline, summary (`dek`), feature card, callout, and launch beat one concrete, verifiable claim.
+- **Number-for-Adjective rule.** Replace adjectives (*fast, instant, smooth, reliable*) with a number, unit, mechanism, or boundary (`120 Hz ProMotion scroll`, `exits 3 when no TTY is attached`).
+- **Swap Test:** Rewrite or delete any sentence an unrelated tool could publish unchanged ("Built for modern engineering teams to move faster with confidence").
+- Remove self-congratulation from release notes, docs, and marketing pages. State what the software does, why it matters, and what the reader can run.
+- Place each qualification beside the claim it bounds. Never write a sweeping headline that the subhead or footnote quietly walks back.
+- Verify every command, flag, version, license, price, benchmark, and capability against current source or release artifacts before publishing. Marketing copy rots faster than code; treat an unverified page claim as a bug.
+- Date historical screenshots, traces, and benchmarks explicitly, and confirm that every copyable command runs on the current release.
 
 ## Write for the reader, not the build
 
-Most Hraness copy is drafted by agents working inside repository guides full of delivery and governance language. That language belongs in `AGENTS.md`. On a product page it tells the reader how carefully something was built instead of what it does for them.
+Repository instructions (`AGENTS.md`), CI workflows, and formal specs rely on compact governance and state-machine vocabulary. On a public page or README opening, those words describe internal process instead of what the tool does for the reader. Stripping them out carelessly produces the opposite flaw: folksy vagueness that sounds imprecise to engineers.
 
-- Treat the vocabulary of `AGENTS.md`, CI, admission ledgers, and data schemas as internal. On a page for readers outside the repository, define such a word where it first appears (a technical reference may) or say what the reader gets instead. The words that leak most often are *admission*, *admitted*, *qualification*, *qualified*, *custody*, *settlement*, *settled*, *receipt*, *attest*, *attested*, *evidence-backed*, *provenance* (as a label), *bounded*, *boundary*, *typed*, *contract*, *fenced*, *lease*, *manifest*, *promoted*, *gate*, *lane*, *workstream*, *surface*, *projection*, *foundation*, *substrate*, *authority*, *inert*, *canonical*, *retained*, *source pilot*, *source-bound*, *steel thread*, and *owns* (for a source or a record). “Every turn lands on one eligible account, bounded, with custody proven at settlement” becomes “Each task runs on one of your signed-in connections that is idle and not at a known quota limit, and xcb keeps that connection locked until the provider process exits.”
-- Do not stack precision words. *Exact*, *explicit*, *full*, *complete*, *independently*, and *retained* each have to change the meaning of their sentence. “Sign only the exact retained draft” becomes “Sign the draft you saved.”
-- Do not let one word become the page's signature. When most sections lean on the same framing word, keep it where it marks a real distinction and rewrite the rest.
-- Lead a product page with what the reader can do, then the mechanism. A hero that stacks four mechanisms into one sentence makes the reader do the work.
-- Write a sentence, not a slogan. Verbless fragments (“All your subscriptions. One router.”) and reflexive threes (“Compact, resume, and audit”) read as generated. List three things only when there are exactly three.
-- Keep a contrast only when readers actually hold the misconception it corrects. “A policy over your transcripts, not a new editor” argues with nobody; “You decide when to compact and how” says the same thing.
-- Remove unverifiable superlatives such as “the first” and “the only” unless a cited source supports them.
-- Keep repository instructions and tests from demanding reader-hostile copy. When a guide or test requires a status phrase on every page, change the requirement to the fact that must stay true and let the page say it plainly.
+- **Banned backstage governance words in public openings, heroes, and UI:**
+  *admission, admitted, qualification, qualified, custody, settlement, settled, receipt, attest, attested, evidence-backed, provenance* (as a badge), *bounded, boundary, typed, contract, fenced, lease, manifest, promoted, gate, lane, workstream, surface, projection, foundation, substrate, authority, inert, canonical, retained, source pilot, source-bound, steel thread,* and *owns* (for a record or file).
+- **Formal proof placement:** Keep formal invariant names (`NoStaleOriginalStop`, `JournalBeforeClick`, `EpochMonotonicity`) and escape codes (`OSC 7501`) out of opening paragraphs and marketing heroes. Introduce and define them in `## Verification & architecture`, reference tables, or engineering essays.
+- **Hold the technical precision floor** when translating internal terms into public prose:
 
-## Give marketing pages a readable path
+| Internal / backstage leak (avoid in openings) | Over-corrected folksy vagueness (never use) | Builder-to-builder public prose (use) |
+| --- | --- | --- |
+| `NoStaleOriginalStop` / `monotonic integer fences` | *"waits a bit before switching accounts"* | *"confirms the stalled CLI process has exited before starting your backup account"* |
+| `admission ledger` / `unqualified lane` | *"keeps Vapor off it"* | *"holds routing to an account that hit its quota limit"* |
+| `workspace routing classifier` | *"Auto works out the project"* | *"Auto infers the repository from your prompt"* |
+| `interactive DOM projection` / `JournalBeforeClick` | *"the things on a page that can be clicked"* | *"interactive elements, recording each target before clicking"* |
+| `cooldown window` / `rate-limit settlement` | *"comes back in 44 minutes"* | *"resets in 44m"* |
+| `substrate & surface matrix` | *"What needs what"* | *"System requirements"* |
+| `OSC 7501 telemetry projection` | *"talks to your terminal window"* | *"streams live session status over terminal escape sequences"* |
+| `500-seed DST suite` (in H1 or first sentence) | *"tested a bunch of ways"* | *"verified across 500 deterministic simulation seeds"* (placed under `## Verification & architecture`) |
 
-- Start with what the product helps someone do, who it is for, and a useful next action. Introduce implementation details only when they help that reader choose or use the product.
-- Make each section answer the next question a visitor is likely to have. Remove a section when it repeats the introduction or explains internal work without helping that decision.
-- Use a preview to show a recognizable task and a useful result. A CLI help dump, test log, checksum, or release-verification link does not show a product's value unless that is the product's actual task. Omit a preview that adds no useful example.
-- Keep release inspection, protocol contracts, configuration details, and maintainer evidence in the install guide or reference. Label links by what readers can do there, such as “Get started” or “See an example”.
-- Keep examples truthful. Use accurate accessible descriptions and recognizable sample content. Never present invented output, timings, customer data, or completion claims as a recorded run.
-- Render code and executable commands with the shared syntax highlighter and the correct language. Do not bypass it with a bare code block or manually colored text. Keep natural-language prompts and non-code output readable as text.
-- Use the shared terminal frame for shell commands and terminal interactions. Use a code block for source files and structured data; do not dress ordinary prose in terminal chrome. Apply the same treatment to equivalent examples across sites.
-- Copy controls copy executable input without shell prompts or displayed output. Preserve complete commands, keyboard access, readable colors in both themes, and horizontal scrolling for long lines on narrow screens.
-- Use shared foreground and surface pairs for interactive controls. Control text and glyphs must reach at least 4.5:1 contrast in both themes, including selected, hover, and focus states. Never assume white is readable on a brand accent.
-- Review the page as a new visitor at desktop and phone widths. Confirm that the headline, example, and next action make sense before reading the documentation, and that essential limits appear beside the claims they qualify.
+- Do not stack precision modifiers (*exact, explicit, full, complete, independently, retained*) unless removing the word makes the sentence false. "Sign only the exact retained draft" becomes "Sign the saved draft."
+- Do not let one repeated noun or framing verb become a page's tic. Keep the word where it marks a real technical distinction and rewrite surrounding echoes.
+- Write complete sentences rather than verbless ad fragments ("All your subscriptions. One router.") or automatic three-verb slogans ("Route, fence, and resume").
+- Ban rhetorical strawman contrasts ("A router for your sessions, not a new text editor"). Keep operational mechanism contrasts and contrasts that correct a real user assumption ("Isolated `WKWebView` profiles, not your personal Chrome").
+- Cut unverifiable superlatives (*the first, the only, the fastest*) unless a dated, linked primary source proves them.
+
+## Give marketing pages a readable path and hard budgets
+
+Every Vapor and studio landing page follows strict structural and character budgets so pages stay scannable at desktop and mobile widths:
+
+| Element | Hard budget | Job and rules |
+| --- | --- | --- |
+| **Eyebrow** | 2 to 4 words, `<= 32` chars | Category or doc group in sentence case with no period (`Menu bar app and CLI`, `How-to guide`). Ban `01 //` prefixes, slashes, and route history (`formerly /lab`). |
+| **Marketing H1** | 5 to 10 words, `<= 60` chars | Sentence case. One concrete capability or outcome. The first eight words tell a new visitor what they can do. |
+| **Hero subhead** | 20 to 40 words, `<= 240` chars | One or two complete sentences. Sentence 1 states the user job and outcome; sentence 2 names the core mechanism. Push secondary capabilities below the fold. |
+| **Hero CTAs** | 1 primary + at most 1 secondary | Sentence case, 2 to 4 words, verb + object (`Download for macOS`, `Install the CLI`, `Read the docs`). Optional quiet link below; never render three or more hero buttons. |
+| **Friction microcopy** | 1 line, `<= 75` chars | Placed beside download, install, or auth actions to state OS floor, chip, license, or local storage (`macOS 14+, Apple silicon, FSL-1.1-MIT`). |
+| **Section H2** | 4 to 9 words, `<= 65` chars | Sentence case. States what the section proves, shows, or teaches. Ban empty signposts (`Overview`, `Features`, `Details`). |
+| **Feature card** | Title `<= 5` words; body 18 to 35 words (`<= 180` chars) | One capability paired with one mechanism, boundary, or metric. Vary openings across sibling cards: mix `When...` triggers, imperative commands, and capability leads. |
+| **README lead** | H1 + 1 to 2 sentences (`<= 220` chars) | Durable product identity, primary outcome, and platform or license scope. Zero formal-proof or internal state identifiers above `## Verification & architecture`. |
+| **Doc quickstart** | `<= 3` commands | Numbered imperative steps to the first visible output, with zero OS or flag branching on the initial path. |
+| **Essay title & dek** | Title `<= 68` chars; dek `<= 180` chars | Sentence case, zero two-part clickbait colons. Title names the problem, mechanism, or result; dek states the thesis and measurable outcome. |
+
+- Order sections around the visitor's questions: what it lets them do, a real run, the core mechanism, installation, alternatives, and limits.
+- Show a recognizable developer task and its output above the fold: the real Rex-native interface, an interactive diagram, or an executable CLI run. Never use a `--help` dump, SHA-256 checksum table, or raw test log as a hero preview.
+- Render code with the shared syntax highlighter and an explicit language tag. Use terminal chrome strictly for shell commands and interactive terminal output; render config files, `TLA+` specs, and source code in code blocks.
+- Keep copy buttons strictly executable. Strip `$ ` or `% ` prompts and stdout from copied text, avoid `...` truncation, and support horizontal scroll on narrow screens.
+- Maintain at least 4.5:1 text and icon contrast across light and dark themes, including hover, focus, and selected states. Never assume white text passes contrast on a brand accent without checking luminance.
+
+## Present data and visuals with Tufte integrity
+
+Quantitative claims, benchmarks, architecture diagrams, and status charts follow Edward Tufte's principles of analytical design:
+
+- **Maximize the data-ink and fact-word ratio.** Every stroke in a graphic and every word in a benchmark caption carries information. Strip chartjunk: heavy gridlines, decorative frames, gradients, 3D bars, dual Y-axes, and ornamental icons.
+- **Maintain a Lie Factor of 1.0.** Visual magnitudes (bar lengths, areas, slope angles, timeline intervals) scale in exact 1:1 proportion to the underlying numbers. Start bar and area charts at a zero baseline; never crop an axis to make a 4% difference look like a 3x leap.
+- **Put denominators and exclusions beside every measurement.** Never publish a bare latency, speedup, or percentage. State `p50`/`p99`, sample count `n`, chip, OS, and exclusions (`p99 = 1.8 ms over n = 5,000 loopback calls on M3 Max; excludes startup`).
+- **Lock small multiples to shared axes.** Lock adjacent comparison panels to identical X and Y scales. Keep zero-count or unsupported rows visible so gaps and trade-offs remain legible.
+- **Separate enforced budgets from measured results.** Distinguish a CI ceiling (`<= 8.33 ms` 120 Hz frame budget) from an observed run (`3.1 ms measured p99 at commit 84459be`). Render a budget as a labeled threshold line or separate column, never inside the measured column.
+- **Label series directly.** Place series names and threshold values directly on the line, bar, or arrow instead of using a detached color legend. Never rely on color alone to distinguish series.
+
+## Describe the product that exists now
+
+- Write durable pages in the present tense. Diff words (*now, no longer, still, remains unchanged, existing, retains, formerly, v0.2*) belong in `CHANGELOG.md` and GitHub Releases, never in READMEs, docs, or landing pages.
+- Record historical facts with explicit versions or dates ("Added in v0.4.0") only when migration context requires it.
+- Derive every displayed version number and install snippet from a single release record or `package.json` / Cargo / Swift version source, and verify parity in automated checks.
+- On any rename, retirement, or split, update prose, CLI help, `AGENTS.md`, `CONTRIBUTING.md`, `llms.txt`, redirects, and legal pages together. All active Vapor repository links point to `github.com/vaportown/*` with zero stale `hraness/*` drift.
+- Mention a retired product only in a changelog, redirect notice, or registry `formerly` record. Never reference retired internal prototypes on public pages.
+
+## Keep one definition per product
+
+- Each product maintains one canonical messaging record in the portfolio registry (`category`, `tagline`, `short`, `meta`, `medium`, `long`), defined in [`MESSAGING.md`](MESSAGING.md). Homepages, GitHub About descriptions, package manifests, Homebrew formulas, CLI bare screens, README leads, and `llms.txt` summaries derive from that record.
+- Shorten descriptions by cutting clauses from the longer field, never by inventing compact house jargon.
+- Render repeated copy from one source constant across visible HTML, JSON-LD structured data, and raw `.md` twins.
+- Describe sibling integrations only when shipped code in both repositories supports the workflow, using the registered relation sentence.
+
+## Cite sources exactly
+
+- Open every external URL, DOI, arXiv ID, RFC, and vendor doc link before publishing. Confirm the author, title, year, and claim match the source.
+- Enclose only verbatim source text in quotation marks with its named speaker. Paraphrase everything else directly.
+- Cite numbers from a paper's or benchmark's own results section rather than secondary citations, preserving mean vs median, sample size, and population.
+- Match claim strength to source evidence. A preprint is a preprint, loopback latency is not WAN throughput, and a sibling tool's benchmark is not yours.
 
 ## Write evergreen explanations
 
-- Give an educational article one useful question, a clear answer, and a concrete example the reader can reason through or apply. Explain the cause, choice, or tradeoff; a feature list with an introduction is not an explanation.
-- Write about the enduring idea and the public behavior a reader can use. Keep implementation diaries, internal file paths, test totals, task records, deployment history, and plans out of the article body. Link to public reference material when exact syntax or architecture helps the reader go further.
-- Keep release chronology in release notes and current setup requirements beside the relevant command. Do not date an evergreen explanation with “as of”, “recently”, a build number, or the author's review date. Preserve real publication and review dates in their metadata; include a historical date in prose only when the event's timing is part of the explanation.
-- State claims at their supported scope. Remove repeated permissions language, generic disclaimers, and defensive lists of things the article does not establish. Keep a material limitation beside the decision it changes, and link to detailed policy or reference where needed.
-- Check product names, destination links, public behavior, and image credits together. Replace a stale explanation rather than adding a caveat about its age. Never relabel historical evidence or a tool-generated asset as if it came from a different source.
-- Improve the existing collection before adding articles. Add a post for a distinct reader question that existing pages do not answer, with its own example and sources. Do not create thin variations to fill a series or repeat the product's pitch.
+- Build each explanation or technique article around one specific engineering question, a reasoned answer, and a concrete example or artifact the reader can trace. See [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md) for deep-dive technical essays.
+- Focus on durable mechanisms and public interfaces. Keep agent task logs, internal file reorganizations, test-count bragging, and PR chronologies out of educational prose.
+- Keep "as of", "recently", and build numbers out of evergreen prose. Store `published`, `updated`, and `checkedOn` in metadata, using prose dates only for historical sequence.
+- Repair weak explanations, stale screenshots, and broken links in existing pages before adding new articles.
 
 ## State each limit once
 
-Readers trust a page that states its limits plainly. They skim a page that repeats them.
+Readers trust software that names its boundaries directly; they tune out pages that repeat defensive caveats in every paragraph.
 
-- State release status where it changes how someone can use the product. Keep the current version with installation instructions and explain an unavailable capability beside the affected action. Do not add a release label or status paragraph to every educational page.
-- Put each other limit beside the feature it limits, once. Link to the status or limits page instead of restating the caveat in each section. Never drop a true limit to make the copy read better.
-- Write a claim at its true scope instead of following it with what it does not prove. “Tests cover local networks only” replaces “These are tested local cases, not hosted private networking or evidence about independent devices.”
-- State a privacy or scope rule once, positively (“Only documents you choose to publish become public”), and keep the full list of exclusions on the privacy or security page.
-- Label a figure's evidence once, in plain words (“Stripe's own figure”).
-- Do not end a page or section with a list of claims the page does not support.
-- Keep notices about retired features on the status page, in the changelog, and in the messages a returning user sees. Keep them off the homepage, quick-start paths, and tutorials.
+- State version and platform status once beside installation, and state feature-specific limits once beside the control or workflow they affect.
+- Phrase scope boundaries positively at their true extent. Write "Benchmarks run over `127.0.0.1` loopback on macOS 15" rather than listing every untested network topology.
+- State credential rules once ("OAuth tokens stay in your Mac Keychain and go only to configured provider APIs"). Link the security page for full threat-model details.
+- Never close a page, README, or essay with a laundry list of disclaimers.
 
 ## Match the text to its reader
 
-- Keep agent protocol (acknowledgement rules, discovery output, reservation windows, closeout offers) in the Agent Skill or agent reference. A README, package page, or `llms.txt` gives people two plain sentences and a link.
-- Write any string that can reach a person to that person. Say “you”, not “the human” or “the operator”.
-- Keep maintainer runbooks, release checklists, submission evidence packs, and agent task plans out of user documentation.
-- Describe an editorial standard in the reader's terms (“Each figure links to its primary source”). Do not publish the repository's rules as imperatives.
-- Public setup steps never require internal tools a reader cannot get.
-- Treat decorative and ambient text as copy. Sample notes, hero backgrounds, fake terminals, and hidden text follow these rules: no invented quotations, metrics, or people.
-- Do not hide text from readers to give a page a heading or description for crawlers.
+- Keep agent-only orchestration protocols (reservation windows, acknowledgement handshakes, machine-only JSON schemas) inside Agent Skills or dedicated agent reference pages. Give human-facing READMEs and landing pages two sentences and a link.
+- Ensure public setup steps require only publicly installable tools and credentials the reader owns.
+- Treat ambient UI text, SVG labels, sample terminals, and fixtures as real copy. Never fabricate customer quotes, company endorsements, or unrecorded benchmarks.
+- Never hide crawler-targeted keyword text from human readers.
 
 ## Write titles and descriptions as sentences of their own
 
-- Write the page description as one or two complete sentences of 110 to 160 characters that name the thing and one concrete fact. Make each description unique on the site.
-- Never make a description by cutting body text at a character limit. Code that derives one cuts at a sentence boundary and falls back to a word boundary only when the first sentence is too long. A description never ends mid-word or with “.…”.
-- Do not list more than three parts in a description.
-- Separate the page name and the site name in `<title>` with the repository's separator: a middle dot, a pipe, or a colon. Name the brand once.
-- Make the share title and description match the page's own, or shorten them. An interior page does not inherit the homepage's share text.
-- Write social image alt text that describes the image, in 125 characters or fewer.
-- Keep each page's dates true to that page. Do not stamp one “updated” date on every page from a shared constant, and do not change a date because automation ran without changing the content.
+- Write `<meta name="description">` as one or two complete sentences totaling 110 to 160 characters that name the product or topic and state one concrete capability or fact. Keep every page description unique across the site.
+- Never generate meta descriptions by slicing body text mid-sentence or appending `...`.
+- Join the page title and brand name once in `<title>` using the site's separator (`·`, `|`, or `:`).
+- Keep Open Graph / social share titles and descriptions specific to each route rather than falling back to homepage metadata on interior pages.
+- Write social card `alt` descriptions in 125 characters or fewer describing what the graphic shows.
+- Advance `updated` timestamps only when substantive page content changes, never on automated rebuilds.
 
-## Use consistent text conventions
+## Use canonical naming and text conventions
 
-- Use sentence case for headings, buttons, tabs, labels, placeholders, and empty states.
-- Capitalize proper nouns according to their official form.
-- Put periods on full sentences, including callouts.
-- Omit periods from headings, buttons, and short labels. A full-sentence display heading in the editorial marketing preset may end with a period.
-- Use the Oxford comma.
-- Use natural contractions when they match the voice. Do not force them.
-- Use curly quotation marks in prose and straight quotation marks in code.
-- Put literal input and interface values in `code`.
-- Use an ellipsis glyph (`…`) only when an action opens another input step.
-- Do not use em dashes in authored text: prose, titles, meta descriptions, social text, alt text, captions, image credits, list separators, and the templates that generate them. Rewrite the sentence instead of substituting a spaced hyphen. Quoted third-party titles keep their own punctuation. Use parentheses only for a short, necessary explanation.
-- Use each product's prose name exactly as its messaging record spells it (`names.name`), including case. The all-capitals `names.catalog` form belongs only in designs that set every name in capitals. Do not use the repository slug or the domain as the name in prose, and do not use a product name as a common noun.
-- Give each destination one label across the header, footer, breadcrumbs, and Markdown twins.
-- Make interpolated counts agree with their nouns (“1 check”, “2 checks”), and test zero, one, and several.
-- Spell out zero through nine in prose. Use numerals for 10 or more, measurements, dates, and money.
+### Vapor product and command names
+
+| Kind | Canonical form | Rules |
+| --- | --- | --- |
+| Suite & core product | `Vapor` | Proper noun. Never write `VaporTown` (CamelCase) in prose, headings, or UI, and never use `Vapor` as a common noun. |
+| macOS app bundle | `Vapor.app` | Use when distinguishing the native macOS application bundle from the CLI or suite; otherwise `Vapor` suffices in UI. |
+| Sibling products | `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `Rex`, `ra` | Preserve exact capitalization (`ra` lowercase in prose unless set in an all-caps catalog; `Rex` capitalized for the native UI kit). |
+| Executables & daemons | `` `vapor` ``, `` `vapord` ``, `` `vapor-browser` ``, `` `ra` `` | Always set CLI binaries, daemons, flags, and config keys in inline `code`. |
+| GitHub org & web domain | `vaportown`, `vapor.town` | Use `vaportown` only when naming the GitHub organization (`vaportown/vapor`) and `vapor.town` only when naming the website domain or URL. |
+| Third-party platforms | `macOS`, `Apple silicon`, `WKWebView`, `Keychain`, `Claude Code`, `Codex`, `Antigravity`, `TLA+`, `Lean 4` | Use official vendor casing everywhere (`Apple silicon` uses lowercase `silicon`). |
+
+### Typography, punctuation, and numbers
+
+- **Sentence case** for new headings, nav links, buttons, tabs, table headers, form labels, menu items, and empty states. When quoting a macOS System Settings pane or shipped UI label verbatim, preserve its exact on-screen casing (`Privacy & Security`, `Open VaporBrowser`, `Claim Reset`).
+- **Periods:** End complete sentences (including callouts, table descriptions that form full sentences, and standalone `dek` lines) with a period. Omit periods from headings, eyebrows, buttons, menu items, badges, and short labels.
+- **Oxford comma:** Use the serial comma before the conjunction in every list of three or more items (`Rust, Swift, and TypeScript`).
+- **Zero em dashes in authored text:** Ban em dashes (U+2014) and spaced hyphens (` - `) in prose, titles, `dek` lines, metadata, UI strings, captions, and prompts. Rewrite with periods, colons, commas, or short parentheses; preserve original punctuation in quoted third-party titles, and use `Baseline`, `None`, or `n/a` in empty table cells.
+- **Zero exclamation marks** in public prose, UI copy, CLI output, docs, or social posts.
+- **Quotation marks:** Use curly quotation marks in rendered web prose and straight quotation marks in code, CLI output, JSON, and config literals.
+- **Ellipsis (`…`):** Append `…` on a UI control only when choosing it opens another input or confirmation step. Never use `...` for trailing mood in prose.
+- **Numbers.** Spell out standalone counts zero through nine in narrative prose (`three accounts`, `two processes`, `one-line banner`). Use numerals for 10+, hyphenated modifiers (`5-hour`, `8-character`, `2x2`), ranges (`1 to 2 seconds`), measurements, versions, exit codes, budgets, counts, dates, and money (`3 ms`, `v1.2.0`).
+- **Plural agreement:** Format dynamic UI and CLI counts with proper singular/plural agreement (`0 sessions`, `1 session`, `2 sessions`), and test zero, one, and plural cases.
 
 ## Write captions, alt text, and credits
 
-- Write alt text for what the image shows in its context. Do not repeat the headline or start with “Image of”.
-- Make visible captions optional. Add one only when it helps the reader understand a result, use a control, or make a decision. Remove generic “Illustration” labels, invented-fixture notices, and hints that repeat an obvious label.
-- Keep accessible descriptions accurate and specific to the rendered state. Use “example” when that distinction matters; it does not require a visible disclaimer.
-- Preserve meaningful evidence captions, legal notices, and actual feature limits. State each once beside the claim it qualifies.
-- Credit tools and models by their current names.
+- Describe what an image, diagram, or screenshot shows in context (`alt` `<= 125` chars for social cards; concise and literal for inline figures). Never repeat the surrounding heading verbatim or begin with "Image of" or "Screenshot of".
+- Include a visible caption only when it adds analytical context: the benchmark denominator, the state being demonstrated, or how to read the axes. Omit filler captions such as "Illustration" or "Product preview".
+- Credit generation tools and models by their exact current names when editorial artwork is used.
 
 ## Keep article illustrations coherent
 
-- Give a product's article collection one authored visual direction: consistent drawing technique, line weight, texture, framing, and degree of abstraction. Start with a reviewed image from the collection and the product's brand palette.
-- Use a quiet neutral ground, one dominant brand color, and at most one supporting accent. Keep the accent subordinate and use tonal variations for depth. Avoid unrelated bright colors, glossy stock-art treatments, and a different style for each topic.
-- Generate editorial artwork through [SlopCamera](https://slopcamera.com). Retain its authored prompt, reference assets, and generation record with the source. Inspect the image at article and card sizes in both page themes before accepting it.
-- Make each illustration explain the article's central idea through one clear visual relationship. Avoid generic technology collages, decorative interface fragments, and text baked into images. A diagram may use labels when those labels carry the explanation.
-- Give every illustrated article a complete, intentional card and lead-image treatment. Preserve the actual generation history when replacing an old asset; credit the tool that made the new image and link its current public site.
+- Give each article collection one visual language: shared line weight, neutral ground, one primary brand color, and at most one subordinate accent. Avoid stock-art gloss, neon gradients, and mismatched per-post styles.
+- Generate editorial illustrations with [SlopCamera](https://slopcamera.com) and commit the prompt, references, and generation record. Check legibility at full and card sizes in light and dark themes.
+- Make every diagram or lead illustration convey one structural relationship rather than generic floating UI chrome or decorative tech iconography.
 
 ## Write social text
 
-- Posts on X, Bluesky, Threads, and LinkedIn follow every rule here, including no em dashes and no exclamation marks.
-- Use no emoji, hashtags, or thread numbering unless a repository addition allows them for one channel.
-- Keep image alt text to 125 characters or fewer.
-- Link the canonical URL without tracking parameters.
-- Launch posts follow the launch beats and social posts addendum in [`GENERATION_STYLE.md`](GENERATION_STYLE.md), and channel limits are in [`MESSAGING.md`](MESSAGING.md).
+- Posts on X, Bluesky, Threads, and LinkedIn follow every rule here: sentence case, Oxford comma, zero em dashes (U+2014), and zero exclamation marks. Omit emoji, hashtags, and thread counters (`1/7`) unless a repository addition opts in for one channel.
+- Keep image alt text to 125 characters or fewer, and link canonical URLs without tracking query parameters.
+- Build launch threads from verified `LaunchFacts` records following [`GENERATION_STYLE.md`](GENERATION_STYLE.md) and [`MESSAGING.md`](MESSAGING.md).
 
 ## Write focused documentation
 
-- Decide whether a page is a tutorial, how-to guide, explanation, or reference.
-- Do not mix document modes when a link gives the reader a clearer path.
-- Lead with the outcome. Do not write “In this guide, we will.”
-- Make headings form a useful path through the page.
-- Give each paragraph one main topic. Let the argument determine its length.
-- Use numbered steps only for procedures. Start each step with an imperative verb.
-- Give one instruction per step. Put a prerequisite condition before its command.
-- Use notes, tips, warnings, and danger callouts according to consequence.
-- Keep essential information in text. Do not put essential information only in an image or diagram.
+- Assign every documentation page one primary Diátaxis job: tutorial, how-to guide, reference, or explanation ([`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md)).
+- Lead with what the reader accomplishes or learns. Never open with "In this document, we will explore...".
+- Start numbered steps with imperative verbs, one action per step, stating prerequisites first. Keep copyable code blocks free of `$ ` prompts and stdout.
+- Keep load-bearing facts in searchable text and tables, never trapped solely inside an image.
 
 ## Keep interface copy operational
 
-- Do not invent marketing copy to fill space.
-- Omit taglines, benefit claims, unsupported proof, and decorative labels unless they help the reader complete a task.
-- Use one literal heading for the object, task, data view, or state.
-- Add supporting text only for a distinct instruction, constraint, status, or scope.
-- Name the action, object, current state, limit, or recovery step.
-- Do not narrate the interface or repeat visible information. Omit labels announcing how many cards are on screen or describing an obvious preview; retain counts only when they help navigation, selection, or comparison.
-- Keep normal readiness silent. Show status text for pending work, important results, or problems that the reader can fix.
-- Add search only when the collection is too large or varied for direct selection.
-- Move secondary actions and settings out of persistent primary controls.
-- Use checkboxes for independent form choices that take effect on submission.
-- Use toggle buttons for immediate view, visibility, mute, solo, and mode changes.
-- Keep a unit label with its control. Put longer explanations in nearby text or a disclosure.
-- Put provenance, tuning, and methodology in a labeled disclosure when they compete with the primary task.
-- Use a specific verb and object on buttons. Write “Create project,” not “Submit” or “OK.”
-- Use “New noun” to open a creation flow. Use “Create noun” for the committing action.
-- Name the missing object in an empty state. Give one useful sentence and the primary action.
-- State the problem and the fix in an error. Do not blame the reader or write “Oops.”
-- Name the consequence in a confirmation. Repeat the exact verb and object for a destructive action.
-- Use nouns for labels. Use placeholders for a format or example, not a repeated label.
-- State the completed result in past tense in a toast notification.
-- Follow [`CLI_MENU_STYLE.md`](https://github.com/hraness/.github/blob/main/CLI_MENU_STYLE.md) for command-line output, the shared status and control commands, and macOS permission notices.
+- Never invent marketing taglines or decorative subtitle prose inside an application window, menu bar panel, or settings sheet.
+- Use one literal noun or state heading per view (`Accounts`, `Active sessions`, `Browser profiles`). Add helper text only when a constraint, side effect, or non-obvious behavior changes the user's choice.
+- Keep normal healthy operation quiet. Reserve banners, badges, and status callouts for active work, quota cooldowns, or recoverable errors.
+- Use specific `Verb + noun` labels on buttons and menu items (`Hold account`, `Close tab`, `Revoke token`), never `Submit`, `OK`, or `Yes`. Use `New <noun>` to open a creation sheet and `Create <noun>` to commit it.
+- In empty states, name what is absent in one sentence and provide the single primary action to create or connect it.
+- In errors, state what failed, why, and the exact recovery action or command without blaming the user or writing "Oops" or "Something went wrong".
+- Follow [`CLI_MENU_STYLE.md`](CLI_MENU_STYLE.md) for CLI output budgets, exit codes, JSON envelopes, macOS permission notices, and Rex-native macOS menu bar and overlay controls.
 
 ## Vary a generated series
 
-When agents write many pages from one schema or one first example, the first page's habits become every page's.
-
-- Give each page its own opening and ending. Do not repeat a title formula, a signpost opener (“This note answers three questions”), a closing heading, a closing checklist, or a disclaimer paragraph across the series.
-- Take structure from the schema and the prompt, not from an earlier page. Check the corpus for repeated headings, openings, and closers.
-- End a summary on its last supported fact. Write what an event means only when a source says it, and attribute it. Do not end with a sentence about what something signals, underscores, highlights, reflects, or represents, and do not end a paragraph on an aphorism.
-- Report what a source shows instead of grading it (“Its value is…”, “The useful lens is…”).
-- Do not narrate how the page was made: fetches, blocked pages, paywalls, captures, clip times, candidate pools, agent lanes, formulas, deduplication, date-precision notes, or who linked the source. State the evidence and its limits as facts about the world.
-- Name a quoted speaker and their role. Do not add a paraphrase of the quote to the attribution (“Name, stating the governing claim”).
+- Give each generated or templated page its own opening sentence, section headings, and ending based on its specific evidence rather than cloning the first entry's cadence.
+- Stop on the last supported fact, measurement, or runnable command. Never append a closing paragraph about what an event *signals, underscores, highlights, reflects,* or *represents*, and never end on an aphorism.
+- Never narrate the generation pipeline (fetches, crawls, paywalls, candidate rankings, prompt versions, or skipped feeds) inside reader-facing prose.
 
 ## Write prompts that produce public text
 
-A prompt, skill, or template that makes a model write published text is public copy one step removed. The model follows its instructions and copies its examples.
-
-- Point the prompt at this guide and `WRITING.md`, and state the reader, the form, and the length.
-- Give examples in the house voice. A template example becomes output: the placeholder attribution “Ada Example, stating the governing claim” reappeared verbatim in published reading notes.
-- Name the patterns to avoid, including em dashes, staged contrasts, and narration about how a source was fetched or blocked.
-- Ask for summaries and descriptions as complete sentences that fit their limit. Do not rely on truncation to make text fit.
-- Keep quoted source text and generated text distinguishable, and say who wrote the summary.
-- Read a sample of real outputs after every prompt change.
-- Tell the model who reads the output and that the reader has not seen the inputs or the instructions. Name every field that is published, including rationales and labels.
-- Set length limits as maximums. A minimum longer than the evidence forces padding.
-- Include the shared generation block from [`GENERATION_STYLE.md`](GENERATION_STYLE.md) and record its version with the prompt version.
-- Check the prompt, skill, and examples for the patterns they forbid; a prompt that uses em dashes and staged contrasts produces them.
+- Point any drafting prompt, skill, or template at `WRITING.md`, `STYLE.md`, and the versioned block in [`GENERATION_STYLE.md`](GENERATION_STYLE.md). State the target reader, surface, and maximum character or word budget.
+- Audit prompt instructions and few-shot examples against every rule they enforce: a prompt containing em dashes, staged contrasts, or placeholder attributions will reproduce them in output.
+- Set length budgets as ceilings rather than minimums so scarce evidence produces a short, accurate note instead of padded filler.
+- Inspect real generated outputs after every prompt revision before shipping.
 
 ## Keep tests and guides from freezing copy
 
-- Tests pin facts: commands, versions, counts, limits, prices, legal text, and links that resolve. They do not pin headings, taglines, or prose sentences. When a test protects a limit, it asserts the limit in plain words.
-- Assert the shape of a real value, such as a run URL that matches `/runs/\d{10,}/`, never a placeholder.
-- A test or validator may require that an essay or blog post's provenance note exists and matches its review record. No test requires an AI-drafting disclosure, a reviewer name, or a review claim on any other page.
-- Guides, briefs, examples, schemas, and fixtures are copy one step removed; agents copy them word for word. Keep taglines, slogans, and internal vocabulary out of them. Do not define a field every item must fill, such as a `closing` line, whose role invites a closer or a slogan. A product's messaging `tagline` is a sentence with one claim the page proves, defined in `MESSAGING.md`.
+- Automated tests pin objective contracts: commands, flags, versions, counts, URLs, JSON schemas, character budgets, zero stale `hraness/*` URLs, zero authored em dashes (U+2014), and zero slop words. Do not freeze marketing sentences unless testing a synced block.
+- Assert real patterns (such as `/^v\d+\.\d+\.\d+$/` or resolving relative links), never hardcoded filler strings.
+- Validate essay provenance notes from structured review records; do not add AI-disclosure badges to product pages, READMEs, or UI surfaces.
 
 ## Say who wrote and who checked
 
-- Hraness sites and products, hraness.com included, do not carry AI-drafting disclosures, labels, or badges. Essays and blog posts are the exception: on any Hraness site they show the provenance note from [`GENERATION_STYLE.md`](GENERATION_STYLE.md), naming the recorded reviewer.
-- Everywhere, keep a record of who drafted and who reviewed generated or agent-drafted text: the author, an independent human, or an AI agent, by name.
-- Never credit AI-drafted text to a person as its sole author, never describe AI review as human review, and never claim a review that has no record. A page without a review record makes no review claim.
-- Text an agent posts from a person's account does not claim that person wrote AI-drafted work.
+- Product websites, apps, READMEs, and docs carry no AI-drafting badges. Published essays and blog posts are the explicit exception: every essay renders the visible provenance note defined in [`GENERATION_STYLE.md`](GENERATION_STYLE.md) and [`ARTICLE_COPY.md`](ARTICLE_COPY.md), naming the recorded independent reviewer.
+- Record drafting and review provenance in source control: human-authored prose, AI-drafted prose, independent AI review (naming the model), and human review. Never call AI review human review or credit unedited AI prose to a sole human author.

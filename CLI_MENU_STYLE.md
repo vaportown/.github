@@ -1,356 +1,295 @@
-# CLI and control style
+# CLI, menu bar, and native control style
 
-This guide sets how every Hraness command-line tool looks, reads, and behaves, so a person who learns one product can use the next. [`STYLE.md`](STYLE.md) governs every sentence; this guide adds the layout, symbols, budgets, shared commands, and exit codes that sentences sit in.
+This guide sets how every `vaportown` and studio CLI, daemon, and Rex-native macOS app reads and behaves. [`STYLE.md`](STYLE.md) and [`WRITING.md`](WRITING.md) govern sentence craft; this guide sets stream rules, line budgets, exit codes, symbols, JSON envelopes, permission notices, and native UI microcopy.
 
-Hraness products have no menu bar. Since desktop-foundation 1.0 a person watches a product with `<product> tui`, a script or agent reads `<product> status --json`, and every action a menu used to offer is a command. The full specifications live in desktop-foundation: [headless control](https://github.com/hraness/desktop-foundation/blob/main/docs/control.md) (the envelope, error codes, verb registry, and owner process), [the human gate](https://github.com/hraness/desktop-foundation/blob/main/docs/human-gate.md), [permission notices](https://github.com/hraness/desktop-foundation/blob/main/docs/permissions.md), and [the 0.9 to 1.0 migration](https://github.com/hraness/desktop-foundation/blob/main/docs/migration-1.0.md). Use this page to write and review; use those pages to implement. For the envelope, error codes, exit codes, operation classes, and the human gate, desktop-foundation's contract files win and this page is fixed when they disagree. For text a person reads (help, errors, symbols, notices), this page is the standard, and output from the kits that misses it is a bug to fix in the kit. [Known gaps](#known-gaps-in-the-kits) lists the ones open today.
+The file retains the name `CLI_MENU_STYLE.md` so links across repositories remain stable:
+
+- **Headless CLI tools** expose inspection and control through `<tool> doctor --json`, `<tool> tui`, and explicit subcommands.
+- **Native Vapor macOS apps** (`Vapor.app`, `Vapor Browser`, `Vapor Music`) pair `vapor`, `vapord`, and `vapor-browser` with **Rex-native** menu bar panels, `VaporSmoothScrollView`, and `VaporOverlayCoordinator`. Vapor macOS apps never use stock Aqua `NSMenu`, `NSPopover`, `Picker`, `NSPopUpButton`, or `.contextMenu` controls for in-app chrome.
+
+For tools built on the `desktop-foundation` verb registry, its schema files (`contract/error-codes.json`, `contract/envelope.schema.json`) validate wire envelopes, exit codes, operation classes, and the human gate. This guide governs every human-readable string, layout budget, and native UI label.
 
 ## Who is reading
 
-Every tool decides who is reading before it prints anything, in this order:
+Every CLI decides who is reading before printing a byte, in this precedence order:
 
-1. `HRANESS_AUDIENCE` set to `human`, `agent`, or `quiet` (`off` means `quiet`).
-2. `agent` when any of `AI_AGENT`, `CLAUDECODE`, `CODEX_SANDBOX`, `CODEX_SANDBOX_NETWORK_DISABLED`, `CURSOR_AGENT`, or `GEMINI_CLI` is set to a nonempty value. Only these exact names count: `CODEX_HOME` and `DEVIN_API_KEY` are a person's settings.
-3. `human` when stderr is a terminal.
-4. `quiet` otherwise.
+1. `VAPOR_AUDIENCE` or `HRANESS_AUDIENCE` set to `human`, `agent`, or `quiet` (`off` maps to `quiet`).
+2. `agent` when any of `AI_AGENT`, `CLAUDECODE`, `CODEX_SANDBOX`, `CODEX_SANDBOX_NETWORK_DISABLED`, `CURSOR_AGENT`, or `GEMINI_CLI` is set to a non-empty value. Only these exact session variables count; user config paths such as `CODEX_HOME` do not switch output into agent mode.
+3. `human` when `stderr` is an interactive TTY.
+4. `quiet` otherwise (cron jobs, pipes without a TTY, background hooks).
 
-`--json` always produces JSON. Tools built on `hraness-cli-kit`, and the verb registry's `runCli` since desktop-foundation 1.1, also print JSON to an agent that did not pass `--json`. A registry on 1.0 prints JSON only with `--json`, so an agent should still pass it. `quiet` prints plain text: no color, progress, hints, or invitations, and it never waits for input. Use `detectAudience()` from `@hraness/desktop-foundation` or `audience::detect` from the `hraness-cli-kit` crate instead of writing the rule again.
+`--json` always emits machine-readable JSON on `stdout`. Tools on the shared verb registry also default to JSON when an agent environment is detected without `--json`; scripts and agents should still pass `--json` explicitly. `quiet` emits plain text with zero ANSI color, zero spinners, zero `Next:` hints, and zero interactive prompts.
 
-The audience chooses wording and format only. It never lets a command skip [the human gate](#c5-decisions-a-person-owns).
+Audience detection selects output format and phrasing only. It never bypasses [decisions a person owns (`C5`)](#c5-decisions-a-person-owns).
 
 ## Command-line tools
 
 ### D1. Streams and exit codes
 
-- The result goes to stdout. Errors, notices, progress, prompts, and `Next:` hints go to stderr.
-- `--json` writes exactly one JSON document to stdout, on one line (JSON Lines only for streaming commands), and nothing decorative to stderr.
-- Every product uses the same exit codes. `contract/error-codes.json` in desktop-foundation is the list both kits check against.
+- Primary command results write to `stdout`. Errors, warnings, progress lines, permission notices, prompts, and `Next:` hints write to `stderr`.
+- `--json` writes one single-line JSON object to `stdout` (or JSON Lines for streaming commands like `logs --follow --json`), with nothing decorative on `stderr`.
+- Every CLI uses the same exit code table:
 
-| Exit | Meaning | Error codes |
+| Exit | Meaning | Standard error codes |
 | --- | --- | --- |
-| 0 | Success | none |
-| 1 | Failure | `not-found`, `permission-denied`, `unsupported-platform`, `internal`, and the product's own codes |
-| 2 | Usage error: a malformed command line, an unknown command or option | `usage` |
-| 3 | A person has to decide. Nothing changed. | `human-required`, `gate-failed`, `gate-expired` |
-| 4 | The product's owner process is not running and could not be started | `owner-unavailable` |
-| 5 | Conflict: a second owner, a stale revision, or a changed digest. Nothing changed. | `control-already-running`, `conflict`, `digest-mismatch` |
-| 130 | Interrupted with Ctrl-C | none |
+| `0` | Success | none |
+| `1` | Operational failure | `not-found`, `permission-denied`, `unsupported-platform`, `internal`, plus product-prefixed codes (`vapor.quota-exhausted`) |
+| `2` | Usage error: malformed argv, unknown command, unknown flag, or missing required argument | `usage` |
+| `3` | Human decision required or declined; zero state changed | `human-required`, `gate-failed`, `gate-expired` |
+| `4` | Owner daemon (`vapord` or app helper) is not running and could not be started | `owner-unavailable` |
+| `5` | Concurrency or freshness conflict: duplicate daemon, stale `--epoch`, stale `--expected-revision`, or digest mismatch; zero state changed | `control-already-running`, `conflict`, `digest-mismatch`, `stale-epoch` |
+| `130` | Interrupted via `SIGINT` (`Ctrl-C`) | none |
 
-- A product adds error codes only under its own prefix, such as `ghostget.policy-locked`; they exit 1. Use no other exit code unless the product already documents it.
+- Product-specific error codes carry the binary prefix (`vapor.account-held`, `vapor-browser.webauthn-unsupported`) and exit `1` unless they represent a freshness conflict (`5`) or human gate (`3`).
 
-### D2. Running the tool with no arguments
+### D2. Running with no arguments (`<= 25` lines)
 
-At most 25 lines of at most 80 columns, on stdout, exit 0. Chat-first tools may open their interface on a terminal; without one they print this screen.
+Bare invocation prints at most 25 lines of 80 columns to `stdout` and exits `0`. Interactive wrappers may attach on a TTY, falling back to this screen without a TTY:
 
 ```text
-Textbutler answers your Messages chats for you, only in chats you turn on.
+Vapor routes Claude Code, Codex, and Antigravity sessions across your accounts.
 
 Start here
-  textbutler setup           Connect Messages and choose chats
-  textbutler status          See what Textbutler is doing
-  textbutler tui             Watch Textbutler in this terminal
+  vapor daemon install       Install and start the local pool daemon
+  vapor pool import          Import signed-in provider accounts
+  vapor tui                  Watch live sessions and quota resets
 
 Everyday
-  textbutler chats           List chats and their reply settings
-  textbutler pause           Pause automatic replies
+  vapor claude               Start a routed Claude Code session
+  vapor pool hold <id>       Hold routing to an account
 
-All commands: textbutler --help · Topics: textbutler help <topic>
-textbutler 1.4.0
+All commands: vapor --help · Topics: vapor help <topic>
+vapor 0.8.0
 ```
 
-- Line 1 is the product's `short` line from the portfolio registry ([`MESSAGING.md`](MESSAGING.md)).
-- "Start here" lists 3 to 5 commands in the order a new person runs them. Add at most one more group.
-- No support, credits, protocol, or maintainer lines. A banner counts toward the 25 lines.
+- Line 1 states what the tool does in one sentence from its canonical messaging record ([`MESSAGING.md`](MESSAGING.md)).
+- `Start here` lists 3 to 5 commands in first-run order, followed by at most one `Everyday` group.
+- Include zero promotional banners, maintainer notes, or internal protocol jargon. Every line counts toward the 25-line ceiling.
 
-### D3. Help
+### D3. Help (`<= 60` lines)
 
-- `-h`, `--help`, and `help` print grouped help to stdout and exit 0. Root help is at most 60 lines: the `Usage:` line, "Start here", titled groups of one-line summaries (long synopses collapse to `[options]`), an Options block (`-h, --help`, `-V, --version`, `--json`), then at most one support line such as `Optional support: textbutler support · Turn off: HRANESS_SUPPORT=off`.
-- Maintainer, agent-protocol, and advanced commands move to `help advanced`. They keep working; they leave root help. The shared commands in [C1](#c1-the-shared-commands) other than `status`, `tui`, and `doctor` usually belong there.
-- `<cmd> --help`, `<cmd> -h`, and `help <cmd>` print the same text to stdout and exit 0 for every command, including commands that need arguments. Asking for help never runs the command and never asks for the human gate. With `--json`, help is a `hraness.help/1` envelope holding the same descriptors as `commands --json`.
+- `-h`, `--help`, and `help` write grouped help to `stdout` and exit `0`.
+- Root `--help` stays within **60 lines**: `Usage:`, `Start here`, grouped one-line command summaries, global `Options` (`-h, --help`, `-V, --version`, `--json`), and at most one quiet footer line.
+- Move maintainer, internal IPC, and low-level diagnostic verbs to `<tool> help advanced` so they keep working without crowding root `--help`.
+- `<tool> <cmd> --help`, `<tool> <cmd> -h`, and `<tool> help <cmd>` print identical subcommand help to `stdout` and exit `0` without mutating state or triggering prompts:
 
 ```text
-Usage: textbutler chats add <contact> [options]
+Usage: vapor-browser click <tab-id> (<ref> --epoch <n> | --xy <x> <y>)
 
-Add a chat. Automatic replies stay off until you turn them on.
+Click an interactive element from the current snapshot epoch.
 
 Options
-  --auto        Turn on automatic replies now
-  --json        Print machine-readable output
+  --epoch <n>   Snapshot epoch returned by `vapor-browser snapshot`
+  --url <url>   Daemon base URL (default: http://127.0.0.1:7846)
 
 Example
-  textbutler chats add "+1 555 0100"
+  vapor-browser click tab_1 @e4 --epoch 3
 ```
 
-- Write summaries in sentence case: capitalize the first word and proper nouns only.
-- Keep delivery words out of help and errors: *admission*, *qualification*, *custody*, *receipt*, *lane*, *gate*, *surface*, *projection*, *habitat*, *organism*, *pin*. When one is the right word, explain it on the same line: `habitat (a folder of saved runs)`.
+- Write every option and command description in sentence case without trailing periods on short phrases.
+- Ban leaked governance vocabulary ([`STYLE.md`](STYLE.md#write-for-the-reader-not-the-build)) from help text and errors; use exact developer nouns (`account`, `session`, `snapshot epoch`, `endpoint`).
 
 ### D4. Version
 
-`--version` and `-V` print the name and version, `textbutler 1.4.0`, to stdout and exit 0. `-v` means version only in a tool without a verbose flag. With `--json`: `{"name":"textbutler","version":"1.4.0"}`.
+`--version` and `-V` print `<binary> <semver>` (`vapor 0.8.0`) to `stdout` and exit `0`. Reserve `-v` for `--verbose` whenever a tool has verbose output. With `--json`, print `{"name":"vapor","version":"0.8.0"}`.
 
-### D5. Errors
+### D5. Two-line error contract
+
+Human-mode errors print exactly two lines on `stderr` by default:
 
 ```text
-✗ No chat matches "Mom".
-→ textbutler chats list
+✗ Snapshot epoch 2 is stale for tab_1: page navigated to epoch 3.
+→ vapor-browser snapshot tab_1
 ```
 
-- Line 1 is `✗` and one sentence saying what happened, then `: why` when known. Line 2 is `→` and exactly one next command. Nothing else by default.
-- Never a stack trace, usage dump, error code, or JSON object in text mode. `--debug` or `HRANESS_DEBUG=1` adds the code and trace below. The verb registry's `runCli` supports `--debug` since desktop-foundation 1.1.1; 1.1.0 accepts only `HRANESS_DEBUG=1`.
-- A usage error names the input and suggests the closest match, then exits 2: `✗ Unknown command "stauts". Did you mean "status"?` and `→ textbutler --help`. A missing argument points at that command's help: `→ textbutler chats add --help`. An unknown option is a usage error too, and the command does not run.
-- With `--json`, the error goes to stdout as the error envelope in [C4](#c4-the-json-envelope), with the same exit code.
-- Commands not yet on the verb registry may still print the older `hraness-cli-kit` shape, `{"ok":false,"error":{"code":"…","message":"…","next":"…"}}`, and `permissionErrorJson` still prints that shape. Since desktop-foundation 1.1, a command on the registry can report a macOS permission failure in the envelope instead: the product sets the optional `error.permission` object, `{"kind","settingsUrl"}`, on the `HranessError` it throws. runCli never adds it on its own. Build it with `errorPermission(kind, settingsUrl)` in TypeScript or `ErrorPermission::new(kind).with_settings_url(url)` in Rust (passed to `ErrorBody::with_permission`). Both keep only the known System Settings panes and drop a kind outside `^[a-z][a-z0-9-]*$`. A 1.0 reader rejects an envelope that carries it.
+- **Line 1:** `✗ <What failed>: <why>.` State the failed object and concrete cause in one sentence, with zero blame, zero exclamation marks, and zero "Oops".
+- **Line 2:** `→ <Exact recovery command>` with concrete arguments filled in from the user's invocation so they can copy and run it immediately.
+- Never dump raw Rust panics, Swift/Node stack traces, full `--help` walls, or JSON blobs in human mode. Passing `--debug` (or `VAPOR_DEBUG=1` / `HRANESS_DEBUG=1`) appends the structured error code and stack trace below Line 2.
+- Usage errors suggest the closest valid command or flag and exit `2`:
+  ```text
+  ✗ Unknown command "docotr". Did you mean "doctor"?
+  → vapor --help
+  ```
+- Missing required arguments point directly to the subcommand's help (`→ vapor-browser click --help`) and exit `2`.
 
-### D6. Symbols, color, and terminals
+### D6. Symbols, color, and terminal hygiene
 
-| Symbol | Meaning | Color | ASCII |
+| Symbol | Meaning | ANSI color | ASCII fallback |
 | --- | --- | --- | --- |
-| ✓ | done, healthy | green | `OK` |
-| ✗ | failed | red | `FAIL` |
-| ⚠ | needs attention (no U+FE0F) | yellow | `WARN` |
-| → | next step | dim | `->` |
-| ● | running, on | green | `*` |
-| ○ | idle, off | none | `o` |
-| – | skipped | dim | `-` |
-| ↻ | in progress | none | `...` |
-| 🔐 | permission notice, only there | none | `NOTE` |
+| `✓` | Completed, healthy | green | `OK` |
+| `✗` | Failed | red | `FAIL` |
+| `⚠` | Needs attention (plain U+26A0, no U+FE0F) | yellow | `WARN` |
+| `→` | Exact next command | dim | `->` |
+| `●` | Running, active, connected | green | `*` |
+| `○` | Idle, held, off | none | `o` |
+| `–` | Skipped (U+2013) | dim | `-` |
+| `↻` | In-flight operation (`> 2` s) | none | `...` |
+| `🔐` | macOS permission notice only | none | `NOTE` |
 
-- Color the symbol, never the sentence.
-- Color only when the stream is a terminal, `TERM` is not `dumb`, and `NO_COLOR` is unset or empty. `FORCE_COLOR=1` forces color. `NO_COLOR` removes color and keeps the symbols.
-- Use the ASCII column when `TERM=dumb`, when none of `LC_ALL`, `LC_CTYPE`, or `LANG` names UTF-8, or when `HRANESS_ASCII=1`.
-- When output is not a terminal: no color, no spinners or redrawn progress, and no prompts. Fail with the next command instead of waiting.
-- Work that takes over 2 seconds shows one progress line on a terminal's stderr, such as `↻ Downloading the helper (1.8 MB)…`, replaced by the result.
+- Color the leading symbol only, never the prose sentence.
+- Emit ANSI color only when the target stream is a TTY, `TERM` is not `dumb`, and `NO_COLOR` is unset or empty. `FORCE_COLOR=1` overrides TTY detection; `NO_COLOR=1` strips ANSI sequences while keeping Unicode symbols.
+- Switch to the ASCII fallback column when `TERM=dumb`, when locale variables (`LC_ALL`, `LC_CTYPE`, `LANG`) lack `UTF-8`, or when `VAPOR_ASCII=1` / `HRANESS_ASCII=1`.
+- On non-TTY streams, disable spinners, cursor-up redraws, and interactive stdin waits; fail fast with exit code `2` or `3` and the exact `→` command.
+- Operations over 2 seconds on a TTY show one transient `stderr` line (`↻ Downloading helper (3.4 MB)…`), replaced by the final `✓` or `✗` line.
 
-### D7. Success and next steps
+### D7. Confirmations and `doctor` checks
+
+Mutations print one past-tense `✓` confirmation and at most one `Next:` line on `stderr` in human mode:
 
 ```text
-✓ Added Mom. Automatic replies are off.
-Next: textbutler chats on Mom
+✓ Held routing to acct_work. Active session s_14 will finish its turn.
+Next: vapor pool unhold acct_work
 ```
 
-- A command that changes something ends with one `✓` line saying what changed.
-- At most one `Next:` hint, on stderr, for a person. An agent gets it in the envelope's `next` list; `quiet` gets nothing.
-- Status and doctor output use `●` and `○` for state and `✓`, `⚠`, `✗`, `–` per check, end with a one-line count, and give one `→` step when anything failed.
+Health checks (`doctor` and verb-registry `status`) show live state with `●` / `○` and per-check `✓` / `⚠` / `✗` / `–` lines. End with a one-line count and a single `→` command when action is needed:
 
 ```text
-✓ Background service is running
-⚠ Messages access isn't set up yet
-  Turn on Textbutler in System Settings › Privacy & Security › Full Disk Access.
-– Contacts (skipped)
+● Daemon running (vapord 0.8.0 at http://127.0.0.1:7845)
+✓ 2 accounts ready (acct_personal, acct_team)
+⚠ acct_work held: 5-hour quota resets in 44m
+– Linux container check (skipped on macOS)
 
 1 warning.
-→ textbutler setup
+→ vapor doctor --json
 ```
 
 ### D8. Pipes and interrupts
 
-- `<cli> --help | head -1` ends quietly: no panic, trace, or `EPIPE`. In Rust, restore `SIGPIPE` to its default at the top of `main` or treat a broken pipe as a quiet exit. In Node and Bun, exit 0 on `EPIPE` from stdout.
-- Ctrl-C restores the terminal and exits 130, printing at most `✗ Stopped.` The interactive `tui` is the exception: there Ctrl-C, `q`, and Esc are keys that quit, restore the terminal, and exit 0.
+- `<cli> --help | head -n 1` must exit `0` silently with zero broken-pipe panic or traceback. Restore default `SIGPIPE` handling at the top of `main` in Rust/Swift or catch `EPIPE` on `stdout` in Node/Bun.
+- `Ctrl-C` (`SIGINT`) restores raw terminal state, cleans up child leases or temporary sockets, prints at most `✗ Stopped.` to `stderr`, and exits `130`. Inside an interactive `tui`, `q`, `Esc`, and `Ctrl-C` restore the terminal and exit `0`.
 
-### D9. Golden tests
+### D9. Golden CLI tests
 
-Each tool keeps tests that capture: the no-argument screen, root `--help`, one `<cmd> --help` per command group, `--version`, output with `NO_COLOR=1`, output to a pipe, output with `TERM=dumb`, `--help | head -1`, one error per class (usage, not found, permission, network), the `--json` error, and every permission notice and recovery message the tool prints.
+Keep snapshot tests for every CLI surface:
 
-A product with the shared commands also keeps:
+- bare invocation (`<= 25` lines, `<= 80` cols), root `--help` (`<= 60` lines), one `<cmd> --help` per command group, and `--version`;
+- `NO_COLOR=1`, `TERM=dumb`, piped `stdout`, and `--help | head -n 1`;
+- one error per exit code (`1`, `2`, `3`, `4`, `5`), `--json` schema validation, and macOS permission notices.
 
-- `commands --json`, checked against `contract/envelope.schema.json`, with an operation class on every verb and a gate on every `decide` verb;
-- `tui --snapshot` at widths 40, 80, and 120, and `tui --json`, for every state the product can show, including each state its retired menu bar had a fixture for;
-- a check that `tui --json` equals `status --json` apart from `generatedAt`;
-- every `decide` verb run with no terminal, a private `HOME`, and `--json`, exiting 3 with `human-required` and changing nothing.
+## Shared `desktop-foundation` verb-registry commands
 
-## Shared commands
+Tools built on the `desktop-foundation` verb registry expose a shared set of inspection and control verbs. Standalone Rust and Swift binaries (`vapor`, `vapor-browser`) keep their own daemon verbs (`vapor daemon install`, `vapor-browser serve`) while following the stream, exit-code, and `doctor --json` contracts above.
 
-Every product offers the same few commands for health, discovery, watching, and decisions, built from the verb registry in desktop-foundation (`./registry` in TypeScript, `hraness-control-kit` in Rust). The product's own commands keep their names and sit beside them.
-
-### C1. The shared commands
+### C1. Standard verbs on `desktop-foundation` tools
 
 ```text
-<p> status            [--json]                          read     one screen of health; the same data as tui
-<p> commands          --json                            read     every verb: path, class, schema, summary, gate
-<p> tui               [--snapshot | --json] [--width N] read     a live view on a terminal; a snapshot otherwise
-<p> doctor            [--json]                          read     platform, release, helper, owner, login items, retired items
-<p> control serve     [--foreground]                    operate  owner products only; runs the owner
-<p> control status    [--json]                          read     whether an owner answers; never signals
-<p> control stop      [--json]                          operate  asks the owner to stop over its socket
-<p> control install | uninstall [--json]                decide   an opt-in login item that starts the owner
-<p> approvals list | show <id> [--json]                 read     products with approvals
-<p> approvals decide <id> --digest <d> deny             operate
-<p> approvals decide <id> --digest <d> allow-once       decide
-<p> permissions list [--json]                           read     products with permissions
-<p> permissions set <…> --expected-revision <n>         operate to tighten, decide to loosen
+<p> status            [--json]                          read     live health summary; matches tui --json
+<p> commands          --json                            read     verb descriptors, operation classes, schemas
+<p> tui               [--snapshot | --json] [--width N] read     live terminal monitor or plain-text snapshot
+<p> doctor            [--json]                          read     daemon, endpoint, Keychain, permissions, login items
+<p> control serve     [--foreground]                    operate  runs the background owner daemon
+<p> control status    [--json]                          read     probes owner endpoint without sending signals
+<p> control stop      [--json]                          operate  requests shutdown over the owner endpoint
+<p> control install | uninstall [--json]                decide   configures or removes opt-in macOS login item
 ```
-
-- Every product has `status`, `commands`, `tui`, and `doctor`. A product has `control` only when it runs an owner process, and `approvals` and `permissions` only when it holds those decisions.
-- Every command takes `--json`, except `control serve` and the interactive `tui`, which own the terminal and print no envelope.
-- `status` shows pending decisions, such as approvals waiting for a person, instead of a desktop notification.
-- `control status` reads the owner's files and probes its socket; it never sends a signal. `control stop` asks over the owner's socket and never signals a process either. A second `control serve` exits 5 with `control-already-running`.
-- `doctor` finds a login item an earlier menu bar release left behind and says how to set it aside. Setting it aside renames the exact item the product installed to `*.retired-<timestamp>`; nothing is deleted, and `doctor` prints how to rename it back.
-- Each product keeps `docs/cli-parity.md`, a table from every former menu bar action and state to the command that replaces it. A test fails when an action or state has no command.
 
 ### C2. Operation classes
 
-Every verb declares one class. `commands --json` lists it, and the registry refuses to build a verb without one.
+Every registered verb declares one operation class:
 
-| Class | What it may do | Gate |
+| Class | Scope | Human gate |
 | --- | --- | --- |
-| `read` | Looks. Never changes anything. | none |
-| `operate` | Changes state an agent may change on its own: deny, cancel, pause, stop, tighten. | none |
-| `decide` | A decision a person owns: allow a request, loosen a permission, install a login item. | required |
-| `decide-legacy` | A decision the product has always let any caller make. Listed so the gap is visible. | optional |
+| `read` | Inspects state without mutating disk, Keychain, or processes. | none |
+| `operate` | Performs safe operational mutations an authorized agent may trigger: hold, stop, close tab, deny request, tighten scope. | none |
+| `decide` | Executes decisions reserved for the user: loosen permissions, approve external spend/send, install persistent login items. | required |
 
-A verb whose class depends on its input, such as `approvals decide`, is registered as `decide` with a test for the input that runs as `operate` (`deny`). Every other input still needs a person.
+### C3. Terminal monitor (`tui`)
 
-### C3. `tui`
+- Interactive `tui` uses a single consistent footer: `Tab next · Shift-Tab back · r reload · q quit`.
+- With `--snapshot` or non-TTY `stdout`, print each panel once at 80 columns (or `--width N`) prefixed by `== <Panel title> ==` and exit `0`.
+- Sanitize control bytes and OSC/CSI escape sequences from untrusted session titles or page text before rendering, and measure column widths by Unicode display width.
 
-- On a terminal, `tui` opens a live view. Tab and Shift-Tab switch views, `r` reloads, and `q`, Esc, or Ctrl-C quit. The footer says so in one line: `Tab next · Shift-Tab back · r reload · q quit`.
-- Without a terminal, or with `--snapshot`, it prints each view once as plain text, 80 columns wide unless `--width N` says otherwise, and exits. Each view starts with `== Title ==`.
-- `tui --json` prints the same envelope as `status --json`.
-- Put the product's state first, in the words a status line uses: "Running · 3 chats on", "Needs Full Disk Access", "Textbutler isn't running". Follow it with at most one next command.
-- Keep IDs, paths, digests, and timestamps out of the first view. Show them in a detail view or in `--json`.
-- Remove escape sequences and control characters from product data before drawing it (`clean` in `./tui`), and fit every line to the width in terminal columns, not characters.
+### C4. Machine-readable JSON envelope
 
-### C4. The JSON envelope
-
-Every command that takes `--json` prints exactly one JSON object, on one line, on stdout:
+Commands on the shared envelope schema write one single-line JSON object:
 
 ```json
-{"ok":true,"schema":"textbutler.status/1","generatedAt":"2026-09-28T00:00:00.000Z","data":{}}
-{"ok":false,"schema":"hraness.error/1","generatedAt":"2026-09-28T00:00:00.000Z","error":{"code":"not-found","message":"No approval a1."}}
+{"ok":true,"schema":"vapor.doctor/1","generatedAt":"2026-12-06T00:00:00.000Z","data":{"daemon":"running","accounts":3}}
+{"ok":false,"schema":"vapor.error/1","generatedAt":"2026-12-06T00:00:00.000Z","error":{"code":"stale-epoch","message":"Snapshot epoch 2 is stale for tab_1.","next":[{"command":"vapor-browser snapshot tab_1","why":"Capture the current DOM epoch before clicking.","audience":"agent"}]}}
 ```
-
-- `schema` names the shape of `data` as `<product>.<noun>/<n>`. Raise `<n>` when the shape changes in a way a reader would notice.
-- `generatedAt` is UTC with milliseconds.
-- `next`, when present, lists follow-up commands as `{command, why, audience}`, where `audience` is `agent` or `human`. A step for a person keeps every argument, with flags written as `--flag=value`, so it runs back to the same input.
-- `error.code` is one of the codes in [D1](#d1-streams-and-exit-codes) or a product code. `error.detail` holds extra text, such as the underlying message of an unexpected `internal` failure.
-- The exit code matches `error.code`, as in the table in D1.
 
 ### C5. Decisions a person owns
 
-A `decide` verb asks for a person through the human gate: the command needs a foreground terminal, shows what will change and its digest, prints a one-time code on `/dev/tty`, and reads it back from `/dev/tty` within 120 seconds. Piped input cannot answer it.
+A `decide` command reads a one-time token directly from `/dev/tty` within 120 seconds, or hands off to an interactive prompt (`vapor-browser login <profile> <url> --message "..."`). Without a foreground TTY, it changes nothing, exits `3` (`human-required`), and returns the exact command for the user to run. Describe this check as protection against accidental or prompt-injected agent execution, not a kernel boundary against same-UID local binaries.
 
-- With no terminal, or a terminal in the background, the verb exits 3 with `human-required`. A wrong code exits 3 with `gate-failed`; no answer in time exits 3 with `gate-expired`. In every case nothing changed.
-- Run with `--json` by an agent or a quiet audience, a `decide` verb never prompts. It exits 3 with `human-required` and a `next` step whose audience is `human`, naming the exact command to run:
+## Native macOS menu bar and Rex window copy
 
-```json
-{"ok":false,"schema":"hraness.error/1","generatedAt":"2026-09-28T00:00:00.000Z","error":{"code":"human-required","message":"`textbutler approvals decide` is a decision for a person. Nothing changed.","next":[{"command":"textbutler approvals decide a1 allow-once --digest=3f2a","why":"Run this in your own terminal to decide.","audience":"human"}]}}
-```
+In Vapor macOS apps (`Vapor.app`, `Vapor Browser`, `Vapor Music`), every control uses custom **Rex-native** GPU-composited views (`wantsLayer = true`, `VaporSmoothScrollView` at 120 Hz, `VaporMenuTrigger`, `VaporOverlayCoordinator`). Stock Aqua controls (`NSMenu`, `NSPopover`, `Picker`, `NSPopUpButton`, `.contextMenu`) are never used for in-app chrome.
 
-- `HRANESS_AUDIENCE=human`, and `--confirm` on a verb that declares it, change wording only. They never satisfy the gate.
-- The owner checks the digest again when it applies the decision. If the thing being decided changed in between, the verb exits 5 with `digest-mismatch`. A stale `--expected-revision` exits 5 with `conflict`.
-- The gate stops an agent making a person's decision by accident or because a prompt told it to. It is not a boundary against a determined program running as the same user; [the human gate](https://github.com/hraness/desktop-foundation/blob/main/docs/human-gate.md#threat-model) says what it does and does not stop. Do not describe it as more.
+Apply rules `M1` through `M5` to every native UI string:
 
-## Permission notices
+### M1. Menu bar header and quiet readiness
 
-Before macOS shows a permission prompt, say what it will ask and why. After a denial, say it was a denial, name the pane, and give one next step. The permission kit in desktop-foundation (`hraness-cli-kit` in Rust) renders this copy from presets; products pass their name and, where a preset asks, the reason.
+- **Lead with live operational state in `<= 40` characters:** write `Running · 2 active sessions`, `Held · resets in 44m`, or `Daemon stopped`. Never waste the top row of a menu bar panel on a marketing tagline or version advertisement.
+- **Keep healthy readiness quiet.** Do not display green "Everything is working" banners or decorative badges. Surface inline status rows only for active runs, approaching quota ceilings, pending handoffs, or actionable warnings.
+- **Use tabular numerals (`monospacedDigit`) for timers and counts.** Write `resets in 44m`, `12s ago`, `0 active sessions`, `1 active session`, and `2 active sessions` without jitter.
 
-- Name the product, and name the requester as macOS will show it. Before the product has its own app, the requester is the terminal app or executable: `{forProduct}` becomes " for {product}" and `{thatsProduct}` becomes ". That's how {product} starts in the background". Once the requester is the product, both are empty.
-- Ask for Enter only when macOS will show a dialog that needs a decision. A login-item notice needs no confirmation.
-- Never wait for input unless stdin and stderr are both terminals.
-- An agent gets one JSON line on stderr instead: `{"type":"permission-notice","product","kind","message"}`. `quiet` gets nothing.
+### M2. Rex menu items, triggers, and shortcuts
+
+- **Author new items in sentence case, 1 to 4 words, `Verb + noun`:** `Hold account`, `Open session log`, `New isolated tab`, `Check for updates…`, `Quit Vapor`. When referencing an existing shipped control or System Settings pane in docs, quote its exact on-screen capitalization (`Open VaporBrowser`, `Claim Reset`, `Privacy & Security`).
+- **Ellipsis (`…`, U+2026) discipline:** Append `…` if and only if selecting the item opens a secondary sheet, modal, or text-entry overlay before taking effect (`Remove account…`, `Export diagnostics…`). Omit `…` on actions that execute immediately or focus a window (`Open VaporBrowser`, `Hold routing`).
+- **Keyboard shortcuts:** Align glyphs flush right in standard Apple modifier order (`⌃` Control, `⌥` Option, `⇧` Shift, `⌘` Command: `⌥⌘Space`, `⌘,`, `⌘Q`). Omit plus signs in macOS chrome.
+
+### M3. Selectors, toggles, and mode descriptions
+
+- **Name toggles by the behavior they govern**, never with `Enable` or `Disable`: write `Rotate account on quota limit` or `Launch Vapor at login`. Use immediate Rex toggle controls when the change applies live without a Save button, and checkboxes only inside multi-field forms submitted together.
+- **Hold the technical precision floor in helper subtext (`<= 70` chars):** When a Rex selector offers routing or profile modes (`Auto`, `Pinned`, `Ephemeral`), write crisp developer English:
+  - Write `Infers the repository from your prompt` (never `Works out the project`).
+  - Write `Holds routing until the 5-hour window resets` (never `Keeps Vapor off it`).
+  - Write `Discards cookies, cache, and storage when the tab closes` (never `Fresh throwaway mode`).
+
+### M4. Confirmations, human handoffs, and empty states
+
+- **Destructive confirmations repeat the exact verb and object** on the primary button (`Remove work@acme.com`, `Delete profile staging`, never `OK`, `Confirm`, or `Yes`), paired with `Cancel`. State in one sentence what data stays untouched (`Local transcripts stay on disk`).
+- **Browser login handoffs** (`vapor-browser login` / `show --wait`) show one `--message` sentence naming the needed step. Never ask an agent to enter passwords, payment cards, or CAPTCHAs.
+- **Empty states** fit in two elements: one literal sentence naming what is missing (`No provider accounts imported.`) and one primary Rex button (`Import accounts`).
+
+### M5. Native UI and CLI vocabulary parity
+
+Every noun and state shown in `Vapor.app` or `Vapor Browser` matches the corresponding CLI (`vapor`, `vapor-browser`):
+
+| Concept | Canonical UI & CLI noun | Avoid |
+| --- | --- | --- |
+| Imported provider login | `account` | *connection, credential lane, tenant, seat* |
+| Watched agent process | `session` | *run lease, organism, worker lane* |
+| Browser cookie/storage container | `profile` | *context jar, persona, sandbox* |
+| Numbered DOM interaction state | `snapshot` (`--epoch`) | *surface projection, clickable list* |
+| Rate-limit cooldown | `quota reset` (`resets in 44m`) | *settlement window, comes back in 44m* |
+
+## macOS permission notices
+
+Before triggering a macOS privacy or Keychain prompt from CLI or helper UI, state what macOS will ask and why. After a denial, name the exact System Settings pane and recovery step.
 
 ### Before the prompt
 
-When macOS asks:
-
 ```text
-🔐 macOS will ask to let {requester} {ask}{forProduct}.
-   {why} Change this any time in {path}.
+🔐 macOS will ask to let Vapor read its Keychain item.
+   OAuth tokens stay in your Mac Keychain. Enter your Mac password if asked, then choose Always Allow.
    Press Enter to continue · s to skip
 ```
 
-When the person must turn it on in System Settings (Full Disk Access):
+When the user must toggle a Privacy & Security switch manually:
 
 ```text
-🔐 {product} needs {pane} to {ask}.
-   macOS doesn't ask for this. Turn on {requester} in {path}. {why}
+🔐 Yaptake needs Screen Recording to capture your selected window.
+   macOS doesn't prompt automatically. Turn on Yaptake in System Settings › Privacy & Security › Screen Recording.
    Press Enter to open Settings · s to skip
 ```
 
-When macOS only shows a notice (login items):
+When macOS displays a passive login-item banner:
 
 ```text
-🔐 macOS will show a notice that {requester} can open at login{thatsProduct}.
-   {why} Turn it off any time in {path}.
+🔐 macOS will show a notice that Vapor can open at login.
+   vapord starts in the background when you log in. Turn this off any time in System Settings › General › Login Items.
 ```
-
-For the keychain, the second line ends "Enter your Mac password if asked, then choose Always Allow so macOS doesn't ask again."
 
 ### After a denial
 
 ```text
-✗ {product} can't {ask}: macOS access is off for {requester}.
-  Turn on {requester} in {path}.
-→ {next} · press o to open Settings
+✗ Vapor couldn't control Rex: macOS Automation access is off.
+  Turn on Rex under Vapor in System Settings › Privacy & Security › Automation.
+→ vapor doctor · press o to open Settings
 ```
 
-```text
-✗ {product} couldn't {ask}. macOS may be blocking {requester}.
-  Check {path}.
-→ {next}
-```
-
-"press o to open Settings" appears only when stdin and stderr are terminals and the permission has a System Settings pane. A keychain denial says "the keychain request was denied" and asks the person to run the command again and choose Always Allow. Missing command line tools print `✗ {product} needs Apple's command line tools. Nothing was installed.` and `→ xcode-select --install`.
-
-### Without a terminal
-
-When a prompt is coming and there is no terminal, the helper shows one native dialog (`hraness-helper --notice`): the title `{product} needs access to {target}` (or `{product} needs {pane}`), the notice's first two lines as one paragraph, and "Continue" or "Open System Settings" beside "Not now". A login item shows no dialog: running the product's command that installs it, such as `control install`, is the consent.
-
-In `status`, `tui`, and `doctor`, a missing permission is a `⚠` line naming the pane, with the command that fixes it as the next step. No kit renders these lines yet; products write them from this table:
-
-| State | Line | Next step |
-| --- | --- | --- |
-| Not set up | ⚠ "Needs {pane} to {ask}" | the product's setup or doctor command |
-| Denied | ⚠ "{pane} is off. Turn on {requester} to {ask}" | the product's setup or doctor command |
-| Granted | none | none |
-
-### Presets
-
-| Preset | Example |
-| --- | --- |
-| `LOGIN_ITEM` | macOS will show a notice that Textbutler can open at login. It starts in the background when you log in and shows no window or icon. |
-| `MESSAGES_FDA` | Textbutler needs Full Disk Access to read your Messages. Only the chats you pick are read. |
-| `AUTOMATION` | macOS will ask to let Textbutler control Messages. |
-| `CONTACTS` | macOS will ask to let PeopleBlade see your contacts. PeopleBlade reads names and numbers on this Mac. |
-| `CHROME_SAFE_STORAGE` | macOS will ask to let security use "Chrome Safe Storage" from your keychain for Ghostget. |
-| `LOCAL_NETWORK` | macOS will ask to let Valhalla find and connect to devices on your local network. |
-| `INCOMING_CONNECTIONS` | macOS will ask to let vhalla accept incoming network connections for Valhalla. |
-| `SCREEN_RECORDING` | macOS will ask to let Slopcamera record your screen. |
-| `XCODE_TOOLS` | algal needs Apple's command line tools to build a small helper. macOS will offer to install them (about 1 GB). |
-| `LOCAL_SIGNING` | macOS will ask to let codesign use your "Hraness Local Signing" key for Textbutler. |
-
-The [permission notices page](https://github.com/hraness/desktop-foundation/blob/main/docs/permissions.md#presets) has each preset's full text and parameters.
-
-## Check your product in CI
-
-hraness/build-governance has two reusable workflows. Both start as advisory: findings appear as warnings on the pull request and in the job summary, and never fail the build.
-
-```yaml
-jobs:
-  cli-golden:
-    uses: hraness/build-governance/.github/workflows/cli-golden.yml@v0.3.0
-    with:
-      build: bun install --frozen-lockfile
-      cli: bun src/cli.ts
-      name: textbutler
-      commands: setup,status,chats add
-
-  ux-copy:
-    uses: hraness/build-governance/.github/workflows/ux-copy.yml@v0.3.0
-    with:
-      bare-golden: test/golden/bare.txt
-      help-golden: test/golden/help.txt
-      command-goldens: test/golden/*.help.txt
-```
-
-- `cli-golden.yml` runs the built tool with no arguments, `--help`, each `<cmd> --help`, `--version`, an unknown command, `--json` and `AI_AGENT=1` errors, `NO_COLOR=1` on a terminal, `TERM=dumb`, a pipe, and `--help | head -1`, then checks D2 through D6 and the pipe rule in D8. Ctrl-C handling is not checked.
-- `ux-copy.yml` checks captured help for sentence case, unexplained delivery words, and line budgets. Leave its `menu-fixtures` input unset: there are no menus to check.
-- Neither workflow checks the shared commands yet, and `cli-golden.yml` v0.3.0 still expects the older error shape: it warns that a C4 envelope has no `error.next` command. Keep the goldens in D9 in the product's own tests, and treat that warning as known, until build-governance catches up.
-
-To make a check required once its findings are fixed, pass `mode: required` and add the calling job to the `needs` list of the workflow's `Required` job.
-
-## Known gaps in the kits
-
-desktop-foundation 1.1.1 meets D3 and D5 in the verb registry's `runCli`: one `✗` sentence and one `→` line, `Did you mean` for a near miss, sentence-case `Usage:`, `help <cmd>`, no "gate" in text, the JSON envelope for an agent without `--json`, and `--debug`. A script (no terminal, no agent) still gets the error envelope on stdout and `FAIL <code>: <message>` on stderr, as in 1.0. Products on 1.0 keep their own handling of unknown commands and options until they move to 1.1. One gap is still open:
-
-- Registry help has no `help advanced` form.
-
-desktop-foundation 1.1.0 also lacks `--debug`: it rejects the flag as an unknown option, and only `HRANESS_DEBUG=1` adds the code and detail. 1.1.1 closes that gap.
+- Show `press o to open Settings` only when both `stdin` and `stderr` are interactive TTYs.
+- In agent mode, emit one structured JSON line on `stderr`: `{"type":"permission-notice","product":"vapor","kind":"keychain","message":"..."}`. In `quiet` mode, emit nothing interactive and exit with the appropriate error code.

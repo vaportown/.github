@@ -1,155 +1,110 @@
 # Messaging
 
-This guide decides what Hraness says about itself and its products, and where each line goes. [`STYLE.md`](STYLE.md) governs how every sentence is written. This guide governs the story, the names, and the tiers of copy each product carries. The [README guidelines](README_GUIDELINES.md) and [documentation guidelines](DOCUMENTATION_GUIDELINES.md) govern the pages built around them.
+This guide defines how `vaportown` and studio products name themselves, structure value propositions, and map one verified messaging record onto every surface. [`STYLE.md`](STYLE.md) and [`WRITING.md`](WRITING.md) govern sentence craft; [`README_GUIDELINES.md`](README_GUIDELINES.md), [`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md), [`ARTICLE_COPY.md`](ARTICLE_COPY.md), and [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md) govern page shapes.
 
-Each product's messaging lives in one record in the portfolio registry, published at [hraness.com/portfolio.json](https://hraness.com/portfolio.json). Sites, READMEs, package manifests, CLI help, and listing submissions take their words from that record. To change a line, change the record and let every surface follow it.
+Each product carries one canonical messaging record in the portfolio registry (`vapor.town` product metadata and [hraness.com/portfolio.json](https://hraness.com/portfolio.json)). Landing pages, GitHub descriptions, package manifests, Homebrew formulas, CLI bare screens, README leads, and `/llms.txt` summaries derive from that record. Change the record first and let downstream surfaces follow it.
 
 ## Who is speaking
 
-Hraness is a software studio. It makes tools for AI agents and for people, and it publishes what it learns building them.
+We build developer tools, native macOS software, and agent infrastructure, and we publish what we learn building them.
 
-- The studio is the maker on every product surface. Write “Hraness” or “we”.
-- Name Ben Guo, the founder, on the about page and on his own essays. Do not present a product as one person's project.
-- Do not claim a large team or hand-made work. Hraness builds with AI agents; let the work show the care.
-- Product sites carry the attribution “by Hraness”, linked to hraness.com. The studio describes itself with its own record in the registry, like any product.
+- Speak as the product suite (`Vapor`) or the studio (`Hraness`, or `we`) according to the host site.
+- Name Ben Guo on the studio about page and on personally authored essays. Never present a multi-repo suite as a hobby script, and never pretend a small studio is a 500-person enterprise.
+- Show care through inspectable artifacts: runnable quickstarts, `TLA+` and simulation suites, 120 Hz Rex-native views, signed Sparkle releases, `.md` twins, and denominated benchmarks.
 
-## Voice
+## Voice principles
 
-Hraness writes like a small, exacting studio that is excited about what people can build now. The voice is precise, warm, and a little intellectual: curious about the history of computing, the internet, and online business, and optimistic about where they go next. Aim for the care of the best product writing you know, and earn it with evidence instead of adjectives.
+Write with quiet, builder-to-builder authority: direct, technically exact, curious about the lineage of computing, and free of hype.
 
-1. **Lead with the category and the outcome.** Nobody knows a Hraness product name yet, so no hero can rest on the name. The eyebrow names the kind of thing in words a buyer would search for; the heading says what the reader gets.
-2. **Show one real thing.** Put the most real object the product can show above the fold: its interface on sample data, real command output, a file it made, or a recorded run. Generate it from the product when you can, label it once, and link to something the reader can inspect.
-3. **Use numbers instead of adjectives.** When a sentence wants an adjective, give it a number, a limit, or a date. Take every number from the product's build, release record, or source.
-4. **Name the job.** Many software companies now put “agents” or “AI” in their hero, so the word no longer tells a reader which product this is. Say what the agent does with this product that it could not do without it.
-5. **Explain through one familiar model.** When a new idea needs a comparison, use something the reader already understands, introduce it once, and keep it. Do not borrow a sibling's comparison or metaphor.
-6. **Use one noun per thing.** Choose the word for each concept and use it on every surface. Define a necessary term at first use.
-7. **Practice confident restraint.** Say less. State each limit once, beside the claim it limits. Tell the reader when the product is the wrong choice; that sentence costs nothing and earns trust.
-8. **Argue optimism from a mechanism.** State what a reader can now build or learn and what makes it possible. Present open questions as the interesting part of the work, never as disclaimers.
-9. **Credit the ideas you extend.** Name at most one precedent per product, one it extends, with its primary source. Put it in the idea section or an essay, never in a heading.
-10. **Show craft through artifacts.** A dated release line, docs whose commands run on the current release, a changelog, a Markdown twin for agent readers, an essay on how it was built. Never call the work crafted, careful, or beautiful.
+1. **Lead with category and capability.** Use a 2-to-4-word eyebrow (`Menu bar app and CLI`), and state what a stranger can do in the H1's first eight words.
+2. **Show one real artifact above the fold.** Render the actual Rex-native interface on representative state, an interactive protocol timeline, or a real CLI run. Never use a `--help` dump, checksum block, or marketing illustration in place of the product.
+3. **Substitute numbers for adjectives.** Replace hype words with numbers, units, and boundaries from the build or benchmarks (`120 Hz ProMotion scroll`, `p99 = 1.8 ms loopback`).
+4. **Name the exact job.** Saying "for AI agents" distinguishes nothing. State the exact operation the developer or agent completes (`routes Claude Code, Codex, and Antigravity across your signed-in accounts without mid-edit collisions`).
+5. **Hold the technical precision floor.** Translate internal governance words into exact developer English, never into folksy vagueness ([`STYLE.md`](STYLE.md#write-for-the-reader-not-the-build)).
+6. **Keep one noun per concept.** Use `account`, `session`, `profile`, and `snapshot` consistently across marketing pages, native UI, CLI help, and docs.
+7. **State each limit once, positively.** Say when the product is the wrong choice (`macOS 14+ on Apple silicon for native UI; Linux hosts run vapord headless`). Candor costs one sentence and makes every other claim believable.
+8. **Credit precedents sparingly.** Cite at most one primary paper per product when directly extending it, inside an explanation or essay rather than a hero.
 
 ### Precedents worth knowing
 
-Use one only when the product extends it, and verify the citation at the source before publishing.
+Cite one only when the product directly extends the idea, and verify author, title, venue, and date at the primary source:
 
 | Idea | Primary work | Fits a product that |
 | --- | --- | --- |
-| Memex and associative trails | Vannevar Bush, “As We May Think,” *The Atlantic Monthly*, July 1945 | keeps a personal library, links, or research trails |
-| Man-computer symbiosis | J. C. R. Licklider, “Man-Computer Symbiosis,” *IRE Transactions on Human Factors in Electronics*, March 1960 | pairs a person and a machine on one task |
-| Augmenting human intellect | Douglas Engelbart, “Augmenting Human Intellect: A Conceptual Framework,” Stanford Research Institute, October 1962 | amplifies a person's thinking or knowledge work |
-| Personal dynamic media | Alan Kay and Adele Goldberg, “Personal Dynamic Media,” *Computer*, March 1977 | makes the computer a medium people shape |
-| Small tools that compose | M. D. McIlroy, E. N. Pinson, and B. A. Tague, “UNIX Time-Sharing System: Foreword,” *Bell System Technical Journal*, July–August 1978 | is a command-line tool meant to combine with others |
-| The web | Tim Berners-Lee, “Information Management: A Proposal,” CERN, March 1989 | publishes, links, or addresses things by URL |
-| Working in public | Nadia Eghbal, *Working in Public*, Stripe Press, 2020 | is open source or maintained in public |
+| Memex and associative trails | Vannevar Bush, "As We May Think," *The Atlantic Monthly*, July 1945 | maintains a personal research graph or linked trail |
+| Man-computer symbiosis | J. C. R. Licklider, "Man-Computer Symbiosis," *IRE Transactions on Human Factors in Electronics*, March 1960 | pairs human judgment and machine execution on one shared task |
+| Augmenting human intellect | Douglas Engelbart, "Augmenting Human Intellect: A Conceptual Framework," Stanford Research Institute, October 1962 | builds high-bandwidth interactive instruments for technical work |
+| Personal dynamic media | Alan Kay and Adele Goldberg, "Personal Dynamic Media," *Computer*, March 1977 | turns the computer into an inspectable, malleable medium |
+| Composable CLI tools | M. D. McIlroy, E. N. Pinson, and B. A. Tague, "UNIX Time-Sharing System: Foreword," *Bell System Technical Journal*, July-August 1978 | exposes narrow, scriptable command-line primitives |
+| Universal linked documents | Tim Berners-Lee, "Information Management: A Proposal," CERN, March 1989 | addresses state and documents cleanly by URL |
+| Working in public | Nadia Eghbal, *Working in Public*, Stripe Press, 2020 | ships open-source software and verified engineering notes |
 
-## Names
+## Canonical names
 
-- Each messaging record holds the product's names: `names.name`, the prose name with its exact case; `names.catalog`, the all-capitals display form that hraness.com lists and the organization profile use; `names.command`, the command or package name; and `names.formerly`, its retired names.
-- Use `names.name` in every sentence, title, heading, and metadata field, on the product's own site and on its siblings'. Use `names.catalog` only where a design sets every name in capitals, and `names.command` only in code.
-- On a page that stands alone, say what kind of thing the product is at its first mention, using its category.
-- Do not use a domain or a repository slug as a name in prose, and do not use a product name as a common noun.
-- Mention a retired name only in a redirect, a changelog, or a “formerly” note.
+Every product record defines exact name forms:
+
+- `names.name`: canonical prose name (`Vapor`, `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `Rex`, `ra`, `DAWN`, `Yaptake`, `Textmock`). Use `Vapor.app` when distinguishing the macOS application bundle from the CLI or suite.
+- `names.catalog`: uppercase display token (`VAPOR`, `RA`, `DAWN`) used strictly in catalog tables that set every entry in all-caps.
+- `names.command`: executable binary or daemon token (`vapor`, `vapord`, `vapor-browser`, `ra`), always formatted in inline `` `code` ``.
+- `names.formerly`: retired historical names, surfaced only in redirects, changelogs, or explicit migration notes.
+
+### Naming prohibitions
+
+- **Never write `VaporTown` (CamelCase) in prose, headings, UI labels, or metadata.** `Vapor` is the product suite; `vaportown` is the GitHub organization (`github.com/vaportown/*`); `vapor.town` is the web domain.
+- Never use a repository slug (`vapor-mac`, `vapor-plugin-claude-reset`) or domain name as a prose product noun when a canonical name exists.
+- Never leave stale `hraness/*` GitHub repository URLs in Vapor install snippets, badges, or documentation links.
 
 ## The messaging record
 
-Each product has one record with these fields. Limits are maximums; write less when less is true.
+Limits are character ceilings; write shorter lines whenever fewer words carry the full fact:
 
-| Field | Limit | Form | Job |
+| Field | Budget | Form and rules | Surfaces |
 | --- | --- | --- | --- |
-| `category` | 30 characters, 4 words | A noun phrase in sentence case, singular where possible, without a period: the words a buyer would search for. | Hero eyebrow, listing category, App Store subtitle |
-| `tagline` | 60 | One sentence with a verb and one claim a reader could check. No product name. It is a promise the page proves, not a slogan. | Default hero heading, share card, home page title, Product Hunt tagline, footer |
-| `short` | 80 | A phrase with no leading article, no product name, and no final period. It reads after the name: “{name}: {short}”. | hraness.com cards, sibling cards, CLI about, Homebrew, organization profile, LinkedIn tagline |
-| `meta` | 110 to 160 | One or two sentences that name the product and give one concrete fact. | Home page meta and share description, JSON-LD, GitHub About, package and crate descriptions, `llms.txt` summary |
-| `medium` | 240 | Two sentences. The first starts with the name and stands alone. | README first paragraph, default hero summary, Product Hunt and directory descriptions |
-| `long` | 1,000 | One paragraph of about 100 to 160 words: the reader's problem, what the product does, how it does it, and one proof. | Long listing descriptions, App Store and LinkedIn descriptions, press, `llms.txt` introduction |
-| `hero` | heading 60, summary 240, each action 32 | Optional. The heading and summary default to `tagline` and `medium`. | The product home page hero and closing call to action |
-| `channels` | per channel | Optional overrides for a channel whose rules make the default unfit. | See [Listing sites](#listing-sites) |
+| `category` | `<= 32` chars, 2 to 4 words | Noun phrase in sentence case, no period, zero `01 //` numbering or slashes. | Hero eyebrow, listing category, App Store subtitle |
+| `tagline` | `<= 60` chars, 5 to 10 words | Complete sentence or verb-led capability statement with one verifiable claim, no product name, no period in H1 display. | Default hero H1, `<title>` suffix, share card, Product Hunt tagline |
+| `short` | `<= 80` chars | Verb or noun phrase with no leading article, no product name, and no trailing period (`{name}: {short}`). | Portfolio cards, sibling cards, CLI bare line 1, Homebrew `desc`, GitHub org profile |
+| `meta` | 110 to 160 chars | One or two complete sentences naming the product and one concrete capability or boundary. | `<meta name="description">`, Open Graph description, JSON-LD, GitHub About, npm/Cargo description, `/llms.txt` summary |
+| `medium` | `<= 220` chars (20 to 40 words) | One or two complete sentences: Sentence 1 states user job and outcome; Sentence 2 names the core mechanism or platform scope. | README opening lead, default hero subhead, directory listings |
+| `long` | `<= 1,000` chars (100 to 160 words) | Single paragraph stating the developer problem, what the product does, its mechanism, platform scope, and one concrete proof. | App Store / Chrome Web Store body lead, `/llms.txt` introduction, press kits |
+| `hero` | H1 `<= 60`, subhead `<= 240`, CTAs `<= 28` | Optional route override: 1 primary CTA + at most 1 secondary CTA (`Verb + object` in sentence case) + 1 friction-reducing microcopy line. | Product homepage hero |
 
-- Write `long` first, then cut. Each shorter field keeps the longer field's nouns. Shorten by cutting words, never by swapping in house nouns.
-- Every field follows `STYLE.md`: no em dashes, hype words, internal vocabulary, verbless slogans, reflexive threes, or unsupported superlatives.
-- Each `tagline` and `short` is unique across the portfolio, and no two fields of the same product are identical.
-- Status, version, price, and platforms are facts, not messaging. Render them from the release record beside the copy. A field may state a stable fact such as “free and open source”.
-- Store sentence case with proper nouns and acronyms intact. hraness.com lowercases lines at its own display boundary; every other surface uses the stored case.
-- Each field records its author: `authored` when the owner wrote or approved it, `proposed` when an agent drafted it. Replace an authored line only when a reviewer who did not write the new line agrees it is better, and keep the old line in the record as `superseded` so every replacement can be listed and reversed.
+- Draft `long` first, then cut down to `medium`, `meta`, `short`, and `tagline` using the exact same nouns.
+- Every field obeys [`STYLE.md`](STYLE.md): zero authored em dashes (U+2014), zero exclamation marks, Oxford comma, sentence case, zero slop words, and zero governance leaks.
+- Keep `tagline` and `short` unique across the portfolio. Render dynamic facts (`vX.Y.Z`, binary size, OS floor, license) from release metadata rather than hardcoding versions in prose.
 
-## Where each field goes
+## Listing and social channel budgets
 
-| Surface | Field |
-| --- | --- |
-| hraness.com cards and project list | `names.catalog` and `short` |
-| Product home page `<title>` | `names.name` and `tagline`, joined with the site's separator |
-| Home page meta, share description, and JSON-LD | `meta` |
-| Share card | `names.name` over `tagline` |
-| Hero | eyebrow `category`; heading `hero.heading` or `tagline`; summary `hero.summary` or `medium`; action labels from `hero` |
-| Sibling cards | the sibling's `names.name` and `short`; a relationship sentence only for a registered relation |
-| “Who made it?” | the Hraness record's `medium` |
-| README | H1 `names.name`; first paragraph `medium`; status from the release record |
-| `llms.txt` | summary `meta`; introduction `long` |
-| GitHub About, npm, crates.io | `meta`, or its channel override |
-| Homebrew `desc` and CLI about | `short` |
-| Organization profile | emoji, `names.catalog`, and `short` |
-| Interior pages | written for each page under the description rules in `STYLE.md` |
-
-Import these fields from the published record instead of typing them. When a repository cannot import, sync them into the file with a check that fails when the file and the record differ.
-
-## Listing sites
-
-| Channel | Field | Take | Limit |
+| Channel | Field | Source field | Limit |
 | --- | --- | --- | --- |
-| Product Hunt | Tagline | `tagline` | 60 |
-| Product Hunt | Description | `medium` | 260 |
-| Product Hunt | Launch tags | `category` words | 3 tags |
-| Homebrew | `desc` | `short`, starting with a capital letter | 79 |
-| Chrome Web Store | Summary | `meta`, cut to fit | 132 |
-| Chrome Web Store | Description | `long`, then a feature list | none published |
-| App Store | Subtitle | `category` | 30 |
-| App Store | Promotional text | `meta` | 170 |
-| App Store | Description | `long`, then features | 4,000 |
-| AlternativeTo, SaaSHub, BetaList, Indie Hackers | Description | `medium` or `long`; tagline fields take `tagline` | not published |
-| X profile | Bio | `meta` | 160 |
-| LinkedIn page | Tagline | `short` | 120 |
+| Product Hunt | Tagline / Description / Tags | `tagline` / `medium` / `category` | `60` / `260` chars / `3` tags |
+| Homebrew | `desc` | `short` (capitalized first letter, no trailing period) | `79` chars |
+| App Store | Subtitle / Promotional / Description | `category` / `meta` / `long` + features | `30` / `170` / `4,000` chars |
+| X | Launch thread post / Profile bio | Beat `post` / `meta` | `280` weighted chars (`23` per URL) / `160` chars |
+| Bluesky | Launch post | Beat `post` | `300` chars |
+| Threads | Launch post | Beat `post` | `500` chars |
+| LinkedIn | Launch post / Page tagline | Combined beats / `short` | `3,000` chars (`210` above fold) / `120` chars |
+| Video captions (9:16) | Per-beat caption | Beat `post` | `2` lines of `42` chars |
+| Image `alt` text | Every channel | Beat `alt` | `<= 125` chars |
 
-- The X and LinkedIn limits come from secondary sources. Check the field's own counter when you submit.
-- A person writes the Show HN title and text and the Product Hunt first comment. Agents supply checked facts for them, not prose.
-- Launch-day social posts use the product's campaign beats. See [Launch posts](#launch-posts).
-- Submit the canonical URL without tracking parameters.
-- Record the exact text submitted to each field and the record field it came from, so a later audit can find listings that no longer match.
+- Show HN titles/bodies and Product Hunt maker comments are written directly by a person from a verified `LaunchFacts` sheet, never auto-posted by an agent.
+- Strip tracking query parameters (`utm_*`) from all canonical links.
 
-## Launch posts
+## Landing page anatomy
 
-Launch-day social posts use campaign beats drawn from the same verified product facts as the evergreen “Introducing” guide. The [launch beats and social posts addendum](GENERATION_STYLE.md#launch-beats-and-social-posts-addendum) gives the writing rules. Each beat carries a standalone post, one visual, and alt text, so every channel below takes the same claims in the same order. The `limits` beat and any caveat, negative finding, audit or review line, or disclaimer stay in the launch post, the docs, and the site; social posts and the fact sheet carry claims only, each accurate on its own. The organization account posts them.
+1. **Hero:**
+   - Eyebrow (`category`, 2 to 4 words, zero `01 //` slashes) and H1 (5 to 10 words, `<= 60` chars).
+   - Subhead (20 to 40 words, 1 to 2 sentences: outcome then mechanism) plus 1 primary and at most 1 secondary CTA (`Download for macOS`, `Install the CLI`).
+   - One friction-microcopy line (`macOS 14+, Apple silicon, FSL-1.1-MIT · Credentials stay in Keychain`) and one real rendered interface or CLI run.
+2. **Core capabilities:** 3 to 4 feature cards (`<= 5`-word title, 18-to-35-word body) with varied sentence openings pairing one developer outcome with one mechanism or metric.
+3. **How it works:** Progressive walkthrough of a real workflow (`<= 3` steps or interactive state diagram).
+4. **Verification and performance:** Denominated Tufte benchmarks (`p50`/`p99`, `n`, chip/OS, budget vs measured) and links to `TLA+` / DST suites where applicable.
+5. **Comparison and limits:** Decision matrix against real alternatives, plus explicit platform and scope boundaries stated once positively.
+6. **Get started footer:** Single repeatable install or download CTA and clean navigation links matching header/Markdown labels.
 
-| Channel | Take | Limit per post |
-| --- | --- | --- |
-| X thread | one post per social beat | 280 weighted characters; a link counts as 23 |
-| Bluesky | one post per social beat | 300 characters |
-| Threads | one post per social beat | 500 characters |
-| LinkedIn post | the first social beat as the opening, then the others as short paragraphs | 3,000 characters; the first 210 show before “see more” |
-| 9:16 video captions | one beat per card | 2 lines of 42 characters |
-| Image alt text, every channel | the beat's alt text | 125 characters |
+## Pre-ship messaging audit
 
-- The social kit also emits a fact sheet for the Show HN post and the Product Hunt first comment: names, status, numbers, and links, with their sources, and no caveats or limits. A person writes those posts from it.
-- The last post in every channel links the canonical URL of the launch post, without tracking parameters.
-- Check each limit against the platform's own counter when you post. Record the exact text posted to each channel and the beat it came from.
-
-## Page anatomy
-
-The product home page follows one pattern, so a reader who learns one Hraness site can read the next.
-
-**Hero.** Eyebrow (`category`); heading (a full sentence, which may break at a phrase boundary onto two lines); a summary of two sentences, the first saying what the reader does and gets, the second giving the one mechanism or proof; a primary action that reaches first value on the site; a secondary action that opens the proof; one status line (label, version, platforms, license); and the proof object, with a caption only when it adds useful context. The first 12 words say what the product is or what the reader gets. Allow at most one coined term above the fold, and define it. Keep version strings, digests, and schema names out of the heading and summary.
-
-**Sections, in order.** Who it is for; the idea (the belief, one precedent if one applies, and the open question); what it does; how it works, shown with one real example; get started; how it compares, when real alternatives exist; limits, including when the product is the wrong choice; and the footer, with the tagline and one label per destination. The status label lives in the hero status line only. Each section has a short eyebrow, a heading that is a sentence, an introduction of no more than two sentences, and one object.
-
-**What not to copy between products.** A programming language may put code, spec identifiers, and a spec sheet above the fold; an app shows its interface instead. Do not borrow another product's metaphor, lineage, or proof device. Do not put caveats in every section, a terminal as the get-started object for an app, a founder letter on a product page, anonymous testimonials, or puns in display lines.
-
-## Before you ship
-
-- Every claim is true of the current release, and every number traces to a source.
-- No other product could publish the line unchanged.
-- The hero's first 12 words say what the product is or what the reader gets.
-- Names match the record's `names`, and each concept has one noun.
-- Shorter fields are cut from longer ones and make no different claim.
-- The status appears once.
-- The copy passes `STYLE.md`, including the internal vocabulary list.
-- Someone read the hero and the first two sections aloud.
-- A reviewer who did not write the copy rechecked every absolute word (*any*, *every*, *never*, *always*) against the source.
+- [ ] First eight words of the hero H1 tell a stranger what they can do.
+- [ ] Eyebrow uses 2 to 4 words (`<= 32` chars) with zero `01 //` slashes. Hero shows at most two `Verb + noun` CTAs plus friction microcopy.
+- [ ] Every claim passes the Swap Test, uses numbers instead of adjectives, and avoids both leaked governance terms and folksy vagueness.
+- [ ] Canonical Vapor naming holds everywhere (zero `VaporTown` CamelCase in prose; zero stale `hraness/*` GitHub links).
+- [ ] Zero authored em dashes (U+2014), zero exclamation marks, sentence case, and Oxford commas across all fields.
