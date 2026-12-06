@@ -28,6 +28,10 @@ on:
         description: macOS application bundle name without .app (e.g. Vapor, VaporBrowser)
         required: true
         type: string
+      use_macos_26:
+        description: Build on macOS 26 for packages requiring Swift 6.3 and the matching Apple SDKs
+        type: boolean
+        default: false
       bundle_script:
         description: Path to the repository script that builds and bundles the .app
         required: false
@@ -98,7 +102,7 @@ permissions:
 jobs:
   release:
     name: Release ${{ inputs.app_name }} v${{ inputs.version }}
-    runs-on: macos-15 # cost-lint: native-surface
+    runs-on: ${{ inputs.use_macos_26 && 'macos-26' || 'macos-15' }} # cost-lint: native-surface
     timeout-minutes: 30
     permissions:
       contents: write
