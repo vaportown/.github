@@ -32,6 +32,10 @@ on:
         description: Build on macOS 26 for packages requiring Swift 6.3 and the matching Apple SDKs
         type: boolean
         default: false
+      extended_ml_build_timeout:
+        description: Allow 60 minutes for the Vapor Mac ML build and notarization
+        type: boolean
+        default: false
       bundle_script:
         description: Path to the repository script that builds and bundles the .app
         required: false
@@ -103,7 +107,7 @@ jobs:
   release:
     name: Release ${{ inputs.app_name }} v${{ inputs.version }}
     runs-on: ${{ inputs.use_macos_26 && 'macos-26' || 'macos-15' }} # cost-lint: native-surface
-    timeout-minutes: 30
+    timeout-minutes: ${{ github.repository == 'vaportown/vapor-mac' && inputs.extended_ml_build_timeout && 60 || 30 }}
     permissions:
       contents: write
     # One group per app and version, without the commit SHA, so two runs for
