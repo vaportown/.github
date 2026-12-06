@@ -53,7 +53,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Check the marked current-product list
-        uses: hraness/product-skills/actions/check-profile@d1066e69ae6a62c8cdbe68f3ce99ff9068adc0ba # retires Sponge from active products
+        uses: vaportown/product-skills/actions/check-profile@b6fdfa4c5cb8813691467e2d2fcbb93374107b3d # retires Sponge from active products
       - name: npm visibility action tests
         run: node --test actions/npm-visible/index.test.mjs
       - name: Dependency audit action tests
