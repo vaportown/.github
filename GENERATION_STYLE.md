@@ -1,15 +1,15 @@
 # Generation style
 
-This file holds the shared instructions for any model that writes text Hraness publishes: news summaries, reading notes, dossiers, essays and blog posts, release notes, replies, alerts, and descriptions. It applies [`STYLE.md`](STYLE.md) to prompts.
+This file holds the shared prompt contract for models that draft published text across `vaportown` and studio repositories. It translates [`WRITING.md`](WRITING.md) and [`STYLE.md`](STYLE.md) into direct model instructions for pages, docs, essays, release notes, summaries, alerts, and replies.
 
-Include the block below in the prompt verbatim, then add the addendum for the form you generate. Consumers that vendor the block into code export it with its version and SHA-256 and test the hash against this file, so a change here is visible in every consumer's prompt version.
+Include the versioned block below verbatim at the top of any public-copy generation prompt, followed by the form-specific addendum. Consumers that vendor `hraness-generation-style/v1` into application code verify its SHA-256 against the markers below so prompt drift is caught in CI.
 
 ## Using the block
 
-- Put the block before the task-specific instructions, so later instructions can narrow it but not undo it.
-- Record `hraness-generation-style/v1` (or the block's hash) with your prompt version wherever you record prompt versions.
-- Skills and agent instructions link to this file and paste the block into their writing section.
-- After a prompt change, read a sample of real outputs before you ship it widely.
+- Place the block before task-specific prompt instructions so task instructions narrow scope without overriding style rules.
+- Record `hraness-generation-style/v1` (and its SHA-256 hash when vendored) alongside your prompt version.
+- Point writing skills and editorial review agents to [`WRITING.md`](WRITING.md), [`STYLE.md`](STYLE.md), and this file.
+- Read a sample of real model outputs after every prompt change before deploying broadly.
 
 ## Block: hraness-generation-style/v1
 
@@ -37,68 +37,42 @@ When a field names a language, write only that language. Keep names, product nam
 
 ## Addenda by form
 
-Add the one that matches your output after the block. Essays and blog posts, and launch beats and social posts, have their own addenda below.
+Append the matching addendum after the core block:
 
-**News summary and ranking rationale.** The title states the event in plain words; the summary gives who, what, where, when, and the source in two or three sentences. A published rationale is one sentence about consequences beyond the story, taken from the input. It never mentions the candidates, duplicates, scores, rankings, or comments that produced it.
+**Technical product and documentation copy.** Use the Oxford comma and sentence case on new headings, labels, and CTAs, preserving verbatim casing when quoting existing controls. Follow the [translation table](STYLE.md#write-for-the-reader-not-the-build), [banned lexicon](STYLE.md#banned-ai-slop-and-self-grading-lexicon), [canonical Vapor names](STYLE.md#vapor-product-and-command-names), and [Tufte denominator rules](STYLE.md#present-data-and-visuals-with-tufte-integrity) in `STYLE.md`.
 
-**Alert or advisory brief.** Restate only the signals listed in the input, each with its issuing source, level, and time. Never raise or lower a level, never merge separate advisories, and never say conditions are calm, normal, or safe. When the input has no active signals, say that no active alerts were listed and when the list was checked.
+**News summary and ranking rationale.** The title states the event in plain words; the summary gives who, what, where, when, and the source in two or three sentences. A published rationale is one sentence about consequences beyond the story, taken from the input, without mentioning candidates, duplicates, scores, or rankings.
 
-**Digest or gist.** The first sentence is 155 characters or fewer, names the source and its central finding, and works as the page description. Define each technical term at first use. An attribution names the speaker and role without paraphrasing the quote.
+**Alert or advisory brief.** Restate only the signals listed in the input, each with its issuing source, level, and timestamp. Never raise or lower an official level, merge separate advisories, or declare conditions normal or safe. When no active signals exist, state that none were listed and give the check timestamp.
 
-**Writing about a real person.** Every evaluative claim about a named person needs a named source that makes the evaluation. Do not assign scores or archetypes. End on the last supported fact, and do not use a stock closing heading.
+**Digest or gist.** Make the first sentence 155 characters or fewer, naming the source and its central finding so it works standalone as a meta description. Define unfamiliar technical terms on first mention.
 
-**Reply to a person.** Match the length and register of the conversation. Use no Markdown, and no greeting or sign-off the sender does not use. Do not write “Happy to help” or offer more help. Follow the product's disclosure rule.
+**Writing about a real person.** Every evaluative claim about a named person requires an attributed source that makes that evaluation. Assign no numeric scores or personality archetypes, and stop on the last supported fact.
 
-**Support or credits sentence.** Write “Optional: {value proposition}” and the returned links, nothing else.
+**Reply to a person.** Match the length and register of the thread. Omit Markdown formatting, canned greetings, and "Happy to help" closers.
 
-**Report to the user at closeout.** Say what changed, what was checked, and what remains unverified, in the user's words. Do not use repository proof vocabulary.
+**Support or updates line.** Output `Optional: {value proposition}` followed by the returned links, with zero urgency or adjectives.
 
-**Alt text and captions.** Follow the captions section of `STYLE.md`.
+**Closeout report to the user.** State what changed, what passed (with exact test counts and commands), and what remains unverified in developer English rather than repo governance jargon.
+
+**Alt text and captions.** Follow [`STYLE.md`](STYLE.md#write-captions-alt-text-and-credits): describe what the rendered state shows in `<= 125` characters without "Image of" prefixes.
 
 ## Essay and blog post addendum
 
-This addendum covers the “Introducing” essay on a product's own site, the technique series about how Hraness builds software, product posts about one technique, and “How X uses Y” posts about one product's use of another. The article guide, [`ARTICLE_COPY.md`](ARTICLE_COPY.md), holds the detailed rules for titles, summary lines, layout, and review records. Paste the block above into the drafting prompt, then this addendum.
+Use this addendum when drafting or reviewing product introductions, integration posts, or deep-dive engineering essays. Follow [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md) for foundational technical posts and [`ARTICLE_COPY.md`](ARTICLE_COPY.md) for layout, admission records, and launch beats.
 
-**Shapes.**
-
-- “Introducing {product}” runs on the product's own site. It explains what the product is for and why it exists, demonstrates a recognizable task, and links to installation and documentation instead of repeating the feature list.
-- A technique post answers one useful question from primary sources, explains the reasoning, and develops a concrete example. A product example earns its place by clarifying the method. Link to public reference for details; do not turn the article into a tour of source files, tests, or release work.
-- “How {consumer} uses {provider}” runs on the consumer's site and exists only for a registered relation between the two products. Explain the reader's task, what passes between the products, and the result, using the relation's own description. Keep implementation details in reference documentation.
-- A provider's hub page lists the “How {consumer} uses {provider}” posts for that provider, one line each, taken from the registered relations.
-- The “Introducing” and “How X uses Y” title formulas may repeat across a series. Every other title states the post's claim as a sentence.
-
-**Facts.** Take product names, one-line descriptions, addresses, status labels, and relations from the portfolio registry described in [`MESSAGING.md`](MESSAGING.md). Take versions from the release record. Take every number from source code, test output, or a cited primary source with the date it was checked. Invent no number, benchmark, user, customer, quotation, or anecdote.
-
-**Voice and byline.** The byline is “Hraness”. Do not write in the first person as the owner or any other person, and do not attribute opinions, motives, habits, or experiences to a named person without a source that states them. Never credit an AI-drafted post to a person. If a person later rewrites and adopts a post, the byline and the note below change to match what that person did.
-
-**Provenance note.** Every post, on every Hraness site, shows this note where readers can see it: “Drafted with AI and reviewed by {reviewer}.” The page renders the note from the post's review record; the drafting model does not write it into the body. The record retains the sources actually used; do not claim the post came from source code unless that is true. The reviewer is a separate run or person from the one that drafted the post, and the record gives its identity and type. An AI reviewer is named as an AI, for example “Claude Opus 5.5 (claude-opus-5-5) editorial review”. Never call an AI review a human review, and do not publish a post that has no review record.
-
-**Series.** Give each post its own opening, first heading, and ending. Do not reuse an opening sentence pattern, a signpost opener, a closing heading, a closing checklist, or a disclaimer paragraph across the series. Check earlier posts in the series before drafting the next one.
-
-**Evergreen prose.** Keep educational bodies about enduring concepts and useful public behavior. Leave build numbers, review dates, “as of” framing, internal paths, test counts, and deployment history out of the explanation. Keep real publication and review dates in metadata. Retain only limitations that change the reader's decision, beside the affected claim. Repair existing articles before expanding the collection, and add only a distinct question with a substantive example.
-
-**Illustrations.** Follow the product's reviewed illustration style and brand palette: a neutral ground, one dominant brand color, and at most one supporting accent. Generate through SlopCamera, retain the prompt and generation record, and inspect both the article image and card crop. Use one clear visual idea per article and accurate tool credits. The detailed illustration rules are in `STYLE.md`.
-
-**Links.** Link to another post or product only where it is the reader's next step: along a registered relation between two products, or between a technique post on hraness.com and a product's post about the same technique. Add no link lists, reciprocal links, or related-post sections to reach a count.
-
-**Style.** Everything in the block applies, including no em dashes and dates written as dates. End each post on its last supported point.
+- **Shapes:**
+  - **Engineering essays** ([`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md)) open within 150 words on a production scar, refute naive fixes, and layer the state model progressively. Excerpt 15 to 35 lines of commit-pinned code or `TLA+`/`Lean 4`, include denominated Tufte benchmarks, state explicit trade-offs, and stop on a runnable receipt.
+  - **`Introducing {Product}`** ([`ARTICLE_COPY.md`](ARTICLE_COPY.md#introducing-a-product)) demonstrates a real workflow from initial problem to observable output and links installation and quickstart docs.
+  - **`How {Consumer} uses {Provider}`** documents a registered portfolio integration with exact commands or RPC boundaries, measured benefit, and scope limits.
+- **Facts and naming:** Pull product names, descriptions, and relations from the portfolio registry ([`MESSAGING.md`](MESSAGING.md)) and versions from release metadata. Every benchmark states statistic, `n`, hardware/OS, and exclusions. Never fabricate numbers, quotes, anecdotes, or customer names.
+- **Byline and visible provenance.** Use the host's organization byline (`Vapor` or `Hraness`) and render `Drafted with AI and reviewed by {reviewer}.` from metadata. An independent AI review names the exact model (`Claude Opus 4.6 editorial review`); never call AI review human review or publish without a review record.
+- **Series variation and evergreen hygiene:** Give every essay a distinct opening, heading path, and ending. Keep build diaries, PR counts, and "as of" timestamps out of evergreen explanations, and stop on the last supported fact or runnable verification command.
 
 ## Launch beats and social posts addendum
 
-Use this addendum for campaign materials made from launch beats, including social posts and vertical video captions. For the evergreen article, apply the essay addendum and the guide under [Introducing a product](ARTICLE_COPY.md#introducing-a-product). It shows one task in one or two captioned examples and ends with the reader's next step. The article guide also defines the campaign beats. `MESSAGING.md` gives each channel's limits.
+Apply this addendum to campaign beats and social posts defined in [`ARTICLE_COPY.md`](ARTICLE_COPY.md#launch-beats-and-launchfacts) and [`MESSAGING.md`](MESSAGING.md):
 
-**One claim per post.** Each beat is also a post, and each post stands alone: a reader who sees only that post learns one true thing about the product. Do not continue a sentence across posts or refer to “above” or “the next post”.
-
-**Claims only.** Social posts, the Show HN and Product Hunt fact sheet, and the Product Hunt fields carry no caveats, limits, candid negative findings, audit or review lines, or disclaimers. The `limits` beat and any caveat stay in the launch post, the docs, and the site, including legally required disclaimers such as “not investment advice”. Every post must still be true on its own: when a caveat is what keeps a claim accurate, write a narrower claim that is accurate without it, or leave that beat out of the social posts.
-
-**First post.** The first post says what the product does, in the words of its messaging record. Do not open with a question, a teaser, “here's why”, a cliffhanger, or a promise of what the thread will reveal.
-
-**Facts.** Take every number, version, size, rate, and status from the product's launch facts module, which the post, its social posts, the film captions, and the store listing all import. Do not type a number into a post.
-
-**Visuals.** Each post carries at most one visual, taken from the beat it came from, with accurate alt text. Include a visible caption only when it adds useful context.
-
-**Last post.** The last post gives the status label and the canonical URL of the launch post, without tracking parameters. Add an install link only when the release record shows a public install.
-
-**Defaults.** No hashtags, no emoji, and no thread numbering or thread markers. No competitor names; comparisons stay in companion posts and comparison pages.
-
-**Consumer-friendly.** Write for a person who has never heard of the product: plain words, second person, short sentences, and one concrete case they would recognize. Consumer-friendly never means hype. Everything in the block and in `STYLE.md` still applies.
+- **One standalone truth per post:** Each beat (`<= 250` chars, headline `<= 68` chars) states one self-contained, verifiable product claim without relying on "above", "below", or external caveats. Exclude the `limits` beat from standalone social posts, using `socialPost` to narrow any claim that would overpromise without its boundary.
+- **Zero social clutter:** Open Beat 1 with what the product does in plain developer English. Use zero rhetorical questions, zero cliffhangers, zero hashtags, zero emoji, zero thread numbers (`1/8`), zero em dashes (U+2014), and zero exclamation marks.
+- **Single source for numbers:** Interpolate every metric, version, frame rate, and size from `LaunchFacts`; link the canonical URL without tracking parameters only in the final post.
