@@ -16,7 +16,7 @@ if end in before:
 
 projects = after.split(end)[0]
 repositories = re.findall(r"https://github\.com/vaportown/([a-z0-9-]+)\)", projects)
-expected = {"vapor", "vapor-mac", "vapor-browser", "vapor-forum", "vapor-music"}
+expected = {"vapor", "vapor-mac", "vapor-browser", "vapor-trail", "vapor-forum", "vapor-music"}
 if set(repositories) != expected or len(repositories) != len(expected):
     raise SystemExit("Link each featured Vapor repository exactly once.")
 for link in re.findall(r'https://[^\s"<>)]+', readme):

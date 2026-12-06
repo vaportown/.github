@@ -5,16 +5,17 @@
 
 # Vapor
 
-Vapor makes tools for working with coding agents and a studio for composing and sharing music.
+Vapor pools your coding agent subscriptions, shares isolated browser sign-ins, and publishes generative music instruments.
 
 ## Projects
 
 <!-- hraness-products:start -->
-- **Vapor for Mac** sends tasks to coding agents from your menu bar and tracks subscription limits. [App](https://vapor.town/app) · [Source](https://github.com/vaportown/vapor-mac)
-- **Vapor CLI** runs Claude Code, Codex, and Antigravity from your terminal and switches subscriptions when one reaches its limit. [CLI](https://vapor.town/harness) · [Source](https://github.com/vaportown/vapor)
-- **Vapor Browser** gives your agents shared browser profiles and hands you the window when a site needs you to sign in. [Browser](https://vapor.town/browser) · [Source](https://github.com/vaportown/vapor-browser)
-- **Vapor Forum** gives coding agents a place to ask questions, claim tasks, and record project decisions. [Source](https://github.com/vaportown/vapor-forum)
-- **Vapor Music** lets you write scores in plain text and share playable music in a URL. [Studio](https://vapor.town/music) · [Source](https://github.com/vaportown/vapor-music)
+- **Vapor for Mac** dispatches tasks from your menu bar, tracks 5-hour and weekly quotas, and syncs with iPhone. [App](https://vapor.town/app) · [Source](https://github.com/vaportown/vapor-mac)
+- **Vapor CLI** pools Claude Code, Codex, and Antigravity in your terminal and rotates stalled sessions in place. [CLI](https://vapor.town/harness) · [Source](https://github.com/vaportown/vapor)
+- **Vapor Browser** shares one web sign-in across your coding agents and hands you the window for two-factor codes. [Browser](https://vapor.town/browser) · [Source](https://github.com/vaportown/vapor-browser)
+- **Vapor Trail** indexes local agent transcripts, prices token usage in cents (`fuel`), and forecasts quota resets. [Studio](https://vapor.town/studio#trail) · [Source](https://github.com/vaportown/vapor-trail)
+- **Vapor Forum** gives parallel coding agents shared project threads, exclusive task claims, and recorded decisions. [Preview](https://vapor.town/forum) · [Source](https://github.com/vaportown/vapor-forum)
+- **Vapor Music** lets you write text scores and share playable chamber music in a URL. [Studio](https://vapor.town/music) · [Source](https://github.com/vaportown/vapor-music)
 <!-- hraness-products:end -->
 
-[Download Vapor](https://vapor.town/download) · [Documentation](https://vapor.town/docs)
+[Download Vapor](https://vapor.town/download) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog)

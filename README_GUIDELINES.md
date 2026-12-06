@@ -22,6 +22,7 @@ A focused library or plugin may compress Steps 4 through 7 into compact sections
 
 Agent-authored systems READMEs often dump formal-proof names, wire-protocol codes, and governance jargon into the first screen before explaining what the software does.
 
+- **Step down the three-altitude ladder.** Follow [progressive disclosure](STYLE.md#step-down-the-three-altitude-ladder): open on the felt workflow problem and benefit before naming implementation nouns, structs, or localhost ports.
 - **Strict front-door rule.** Keep `TLA+` or `Lean 4` invariants (`NoStaleOriginalStop`), DST counts, escape codes (`OSC 7501`), diff tags (`(v0.2)`), and [governance words](STYLE.md#write-for-the-reader-not-the-build) out of openings.
 - **Hold the precision floor:** Translate mechanisms into exact developer English, never casual filler. Write *"Vapor confirms a rate-limited session has exited before starting your backup account"*, not `NoStaleOriginalStop` on line 1 and not *"Vapor waits and switches"*.
 - **Put formal receipts in Step 6 (`## Verification & architecture`).** Once engineers know the user job, show the `TLA+` link, `vapor-sim` command, and `p99` benchmark. Define each invariant in one sentence beside its identifier and link directly to `specs/` or `tests/`.
@@ -30,11 +31,12 @@ Agent-authored systems READMEs often dump formal-proof names, wire-protocol code
 
 - Use a single `# <Product Name>` H1 matching canonical Vapor naming (`Vapor`, `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `ra`; never `VaporTown` in prose).
 - Write a one- or two-sentence lead (`<= 220` characters) aligned with the registry's `medium` field ([`MESSAGING.md`](MESSAGING.md)). Sentence 1 names the product and user job; Sentence 2 states the core mechanism or platform scope (`macOS 14+, Apple silicon, FSL-1.1-MIT`).
+- **Put benefit before implementation noun** in README leads and sibling-suite tables. Introduce sibling tools (`Rex`, `Vapor Browser`, `ra`) by job on first mention, and explain background services (`vapord`) by role before naming ports.
 - Keep GitHub About text, package manifests (`package.json`, `Cargo.toml`), Homebrew `desc`, CLI bare output, and website metadata factually aligned with this opening.
 
 ## Make "Why" bullets earn their space
 
-- Write three or four concise items. Each item names one concrete outcome, the mechanism behind it, and any non-obvious scope boundary.
+- Write three or four concise items. Lead each capability bullet with the user benefit before naming the implementation mechanism (*"Switch rate-limited sessions across accounts without losing context"*, then name `vapord`).
 - Apply the **Swap Test** and **Number-for-Adjective** rule from [`STYLE.md`](STYLE.md#support-each-claim): replace hype adjectives with exact behaviors, latencies, or failure guarantees.
 - Never end every bullet with a defensive non-claim ("does not replace X"). Put broad scope exclusions once in `## Limits`.
 

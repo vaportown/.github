@@ -16,7 +16,7 @@ We build developer tools, native macOS software, and agent infrastructure, and w
 
 Write with quiet, builder-to-builder authority: direct, technically exact, curious about the lineage of computing, and free of hype.
 
-1. **Lead with category and capability.** Use a 2-to-4-word eyebrow (`Menu bar app and CLI`), and state what a stranger can do in the H1's first eight words.
+1. **Lead with category and capability.** Use a 2-to-4-word eyebrow (`Mac app and CLI`), and state what a stranger can do in the H1's first eight words ([`STYLE.md`](STYLE.md#step-down-the-three-altitude-ladder)).
 2. **Show one real artifact above the fold.** Render the actual Rex-native interface on representative state, an interactive protocol timeline, or a real CLI run. Never use a `--help` dump, checksum block, or marketing illustration in place of the product.
 3. **Substitute numbers for adjectives.** Replace hype words with numbers, units, and boundaries from the build or benchmarks (`120 Hz ProMotion scroll`, `p99 = 1.8 ms loopback`).
 4. **Name the exact job.** Saying "for AI agents" distinguishes nothing. State the exact operation the developer or agent completes (`routes Claude Code, Codex, and Antigravity across your signed-in accounts without mid-edit collisions`).
@@ -43,9 +43,9 @@ Cite one only when the product directly extends the idea, and verify author, tit
 
 Every product record defines exact name forms:
 
-- `names.name`: canonical prose name (`Vapor`, `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `Rex`, `ra`, `DAWN`, `Yaptake`, `Textmock`). Use `Vapor.app` when distinguishing the macOS application bundle from the CLI or suite.
+- `names.name`: canonical prose name (`Vapor`, `Vapor Browser`, `Vapor Trail`, `Vapor Forum`, `Vapor Music`, `Rex`, `ra`, `DAWN`, `Yaptake`, `Textmock`). Use `Vapor.app` when distinguishing the macOS application bundle from the CLI or suite.
 - `names.catalog`: uppercase display token (`VAPOR`, `RA`, `DAWN`) used strictly in catalog tables that set every entry in all-caps.
-- `names.command`: executable binary or daemon token (`vapor`, `vapord`, `vapor-browser`, `ra`), always formatted in inline `` `code` ``.
+- `names.command`: executable binary or daemon token (`vapor`, `vapord`, `vapor-browser`, `trail`, `ra`), always formatted in inline `` `code` ``.
 - `names.formerly`: retired historical names, surfaced only in redirects, changelogs, or explicit migration notes.
 
 ### Naming prohibitions
