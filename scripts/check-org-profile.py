@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 profile = Path(__file__).resolve().parents[1] / "profile" / "README.md"
 readme = profile.read_text(encoding="utf-8")
@@ -18,5 +19,9 @@ repositories = re.findall(r"https://github\.com/vaportown/([a-z0-9-]+)\)", proje
 expected = {"vapor", "vapor-mac", "vapor-browser", "vapor-forum", "vapor-music"}
 if set(repositories) != expected or len(repositories) != len(expected):
     raise SystemExit("Link each featured Vapor repository exactly once.")
-if "github.com/hraness/" in readme or "https://hraness.com" in readme:
-    raise SystemExit("Use current Vapor links in the organization profile.")
+for link in re.findall(r'https://[^\s"<>)]+', readme):
+    url = urlsplit(link)
+    if url.hostname == "hraness.com" or (
+        url.hostname == "github.com" and url.path.split("/")[1:2] == ["hraness"]
+    ):
+        raise SystemExit("Use current Vapor links in the organization profile.")
