@@ -35,7 +35,7 @@ jobs:
       contents: read
       checks: read
     steps:
-      - uses: hraness/product-skills/actions/sync-profile@913643420b291f02ed7e5638f1b43b14464c0bcd # v0.1.145: accepts OH on ohputer.com and oh.computer
+      - uses: hraness/product-skills/actions/sync-profile@d1066e69ae6a62c8cdbe68f3ce99ff9068adc0ba # retires Sponge from active products
         with:
           mode: ${{ github.event_name == 'workflow_run' && 'deliver' || 'refresh' }}
           check-workflow: ci.yml
