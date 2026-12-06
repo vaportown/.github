@@ -74,16 +74,16 @@ vapor 0.8.0
 - `<tool> <cmd> --help`, `<tool> <cmd> -h`, and `<tool> help <cmd>` print identical subcommand help to `stdout` and exit `0` without mutating state or triggering prompts:
 
 ```text
-Usage: vapor-browser click <tab-id> <target> --epoch <n> [options]
+Usage: vapor-browser click <tab-id> (<ref> --epoch <n> | --xy <x> <y>)
 
 Click an interactive element from the current snapshot epoch.
 
 Options
   --epoch <n>   Snapshot epoch returned by `vapor-browser snapshot`
-  --url <url>   Require the tab URL to match before clicking
+  --url <url>   Daemon base URL (default: http://127.0.0.1:7846)
 
 Example
-  vapor-browser click tab_1 @e4 --epoch 3 --url https://app.example.com
+  vapor-browser click tab_1 @e4 --epoch 3
 ```
 
 - Write every option and command description in sentence case without trailing periods on short phrases.
@@ -286,9 +286,9 @@ When macOS displays a passive login-item banner:
 ### After a denial
 
 ```text
-✗ Vapor Browser can't capture audio: macOS microphone access is off.
-  Turn on Vapor Browser in System Settings › Privacy & Security › Microphone.
-→ vapor-browser doctor · press o to open Settings
+✗ Vapor couldn't control Rex: macOS Automation access is off.
+  Turn on Rex under Vapor in System Settings › Privacy & Security › Automation.
+→ vapor doctor · press o to open Settings
 ```
 
 - Show `press o to open Settings` only when both `stdin` and `stderr` are interactive TTYs.

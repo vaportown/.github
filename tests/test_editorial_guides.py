@@ -92,7 +92,7 @@ class EditorialGuidesTest(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertNotIn("Apple Silicon", text, f"use lowercase 'Apple silicon' in {name}")
                 self.assertIsNone(re.search(r"(?<!FSL-1\.1-)\bMIT\b", text), f"use FSL-1.1-MIT for Vapor in {name}")
-                for fabricated in ("vapor run", "vapor pause", "vapord.sock", "specs/Handoff.tla", "dst_handoff", "handoff_dst"):
+                for fabricated in ("vapor run", "vapor pause", "vapord.sock", "specs/Handoff.tla", "dst_handoff", "handoff_dst", "vapor-browser doctor"):
                     self.assertNotIn(fabricated, text, f"fabricated example '{fabricated}' in {name}")
 
         style = (ROOT / "STYLE.md").read_text(encoding="utf-8")
