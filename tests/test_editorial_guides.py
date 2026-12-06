@@ -96,8 +96,26 @@ class EditorialGuidesTest(unittest.TestCase):
                     self.assertNotIn(fabricated, text, f"fabricated example '{fabricated}' in {name}")
 
         style = (ROOT / "STYLE.md").read_text(encoding="utf-8")
-        for required in ("Lie Factor", "Vapor Browser", "vapord", "VaporTown", "Oxford comma", "FSL-1.1-MIT", "Apple silicon", "Open VaporBrowser"):
+        for required in (
+            "Lie Factor",
+            "Vapor Browser",
+            "vapord",
+            "VaporTown",
+            "Oxford comma",
+            "FSL-1.1-MIT",
+            "Apple silicon",
+            "Open VaporBrowser",
+            "## Step down the three-altitude ladder",
+            "Altitude 1:",
+            "Altitude 2:",
+            "Altitude 3:",
+            "Dual-audience rule",
+        ):
             self.assertIn(required, style)
+        writing = (ROOT / "WRITING.md").read_text(encoding="utf-8")
+        self.assertIn("STYLE.md#step-down-the-three-altitude-ladder", writing)
+        self.assertIn("ENGINEERING_ESSAYS.md#offload-dense-definitions-into-tufte-margin-notes", writing)
+        self.assertIn("<= 10", writing)
         cli = (ROOT / "CLI_MENU_STYLE.md").read_text(encoding="utf-8")
         self.assertIn("Rex-native", cli)
         self.assertIn("vapor daemon install", cli)
@@ -105,8 +123,23 @@ class EditorialGuidesTest(unittest.TestCase):
         self.assertIn("http://127.0.0.1:7845", cli)
         self.assertNotIn("products have no menu bar", cli)
         essays = (ROOT / "ENGINEERING_ESSAYS.md").read_text(encoding="utf-8")
-        self.assertIn("specs/InPlaceRotation.tla", essays)
-        self.assertIn("cargo test -p vapor-sim -- --nocapture", essays)
+        for required in (
+            "specs/InPlaceRotation.tla",
+            "cargo test -p vapor-sim -- --nocapture",
+            "## Offload dense definitions into Tufte margin notes",
+            "<MarginNote>",
+            "<TakeawayCard>",
+            ">= 1120px",
+            "< 1120px",
+            "> **Note (<term>):**",
+            "> **Why this matters:**",
+        ):
+            self.assertIn(required, essays)
+        readme = (ROOT / "README_GUIDELINES.md").read_text(encoding="utf-8")
+        self.assertIn("STYLE.md#step-down-the-three-altitude-ladder", readme)
+        self.assertIn("Put benefit before implementation noun", readme)
+        docs = (ROOT / "DOCUMENTATION_GUIDELINES.md").read_text(encoding="utf-8")
+        self.assertIn("STYLE.md#step-down-the-three-altitude-ladder", docs)
 
     def test_zero_self_grading_calm_or_honest_outside_banned_list(self):
         for name in EDITORIAL_GUIDES:

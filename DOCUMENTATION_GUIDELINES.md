@@ -29,6 +29,7 @@ A [tutorial](https://diataxis.fr/tutorials/) builds confidence through one repea
 - **State prerequisites up front** in one compact line before Step 1: OS version, hardware, required local runtime, and whether an active provider login is needed.
 - **Show checkpoint output** immediately after the command so the learner can confirm their terminal or window matches a healthy run without guessing.
 - **Identify side effects and cleanup** before commands that write config files, store Keychain items, or start background daemons (`vapord`).
+- **Explain background services by job first.** Introduce `vapord` by what it manages before naming config paths, and keep localhost ports (`127.0.0.1:7845`) in reference tables or trust-boundary notes rather than step titles.
 
 ### How-to guides (goal-oriented recipes)
 
@@ -56,7 +57,7 @@ A [how-to guide](https://diataxis.fr/how-to-guides/) solves one real task an exp
 
 [Explanation](https://diataxis.fr/explanation/) answers *why* the system is shaped the way it is:
 
-- **Open with the design tension or failure mode** the architecture resolves (for example, why naive PID polling loses races during quota handoffs).
+- **Step down the [three-altitude ladder](STYLE.md#step-down-the-three-altitude-ladder).** Open on the user-visible failure mode (Altitude 1) and trace the everyday cause-and-effect model (Altitude 2) before introducing wire frames or formal specs (Altitude 3).
 - **Connect formal models to runtime behavior.** Explanations, `## Verification & architecture` sections, and [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md) house `TLA+` invariants, `Lean 4` theorems, simulation suites, and `OSC 7501`. Define each formal identifier in developer English on first mention and link its source file.
 - **State explicit trade-offs and non-goals:** explain what the design sacrifices (platform scope, extra `fsync` latency, `WKWebView` hardware-key constraints) and when an alternative tool fits better.
 

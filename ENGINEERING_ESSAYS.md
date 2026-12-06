@@ -26,17 +26,17 @@ An engineering essay is **not**:
 
 ## The six-beat architecture
 
-Structure foundational technical essays along six narrative beats. Adapt section titles to the subject, never copying the beat names literally as headings:
+Step down the [three-altitude ladder](STYLE.md#step-down-the-three-altitude-ladder) across six narrative beats. Adapt section titles to the subject, never copying the beat names literally as headings:
 
 ### 1. Open on the concrete production or developer scar
 
-Start *in media res* within 150 words on the exact bug, race condition, frame drop, or protocol ambiguity a systems programmer recognizes. Show the concrete symptom immediately:
+Start *in media res* within 150 words at **Altitude 1** on the everyday failure a builder shipping with AI recognizes immediately:
 
-- two CLI sessions writing to one Git worktree after an HTTP `429`;
-- a clicked `@e4` reference hitting a newly mounted Delete button after a React re-render;
-- an `NSPopover` stalling ProMotion scrolling to 42 fps.
+- hitting a 96% quota cliff mid-refactor or watching two sessions corrupt one Git worktree after an HTTP `429`;
+- a clicked `@e4` button deleting the wrong row after a React re-render;
+- a menu popover stalling ProMotion scrolling to 42 fps.
 
-Delete every throat-clearing preamble about the state of the AI industry, "modern developer workflows", or why reliability matters in general.
+Follow the 3-to-4-paragraph opening hook with a `<TakeawayCard>` bridging Altitude 1 to Altitude 3. Delete every throat-clearing preamble about the AI industry or "modern developer workflows".
 
 ### 2. Show why naive fixes fail
 
@@ -80,6 +80,19 @@ Every diagram, interactive stepper, and benchmark table obeys the visual integri
 - **Include an explicit scope and trade-offs subsection** (`Where this breaks down`, `Costs and non-goals`). Name what the guarantee costs (an extra `fsync` per click journal entry, `WKWebView` rejecting WebAuthn hardware keys with `NotAllowedError`, or single-host loopback scope).
 - **Stop on the last supported fact or receipt.** End with a runnable local command (`cargo test -p vapor-sim -- --nocapture`, `tlc specs/InPlaceRotation.tla`) or final trade-off.
 - **Zero summary closers.** Never write a concluding recap paragraph, never write "This underscores / highlights / signals...", and never end on a philosophical aphorism.
+
+## Offload dense definitions into Tufte margin notes
+
+Altitude 3 prose stalls when one sentence carries three parenthetical definitions. Offload first-mention glosses and brief design asides into `<MarginNote>` components, and bridge openings with `<TakeawayCard>`:
+
+- **When to use `<MarginNote>`.** Attach a note on first mention of low-level OS, terminal, browser, database, cryptographic, or formal-methods terms. Common examples include `PTY`, `SIGWINCH`, `DEC 2026`, `DA1`, `TLA+`, `Lean 4`, `Kani`, `CBMC`, `PRNG`, `HLC`, `CRDT`, `UUIDv5`, `WKWebsiteDataStore`, `Compare-And-Swap`, `CDP`, `ASN`, and `D1`. Use notes as well for short *"Why not X?"* trade-offs and compact operator keys beside a `TLA+` block.
+- **When not to use `<MarginNote>`.** Never place required procedural steps, destructive-action warnings, or primary figure denominators inside a margin note.
+- **Keep main prose self-sufficient.** The anchor sentence must read naturally as complete grammar even if the reader skips the margin note.
+- **Word and density budget.** Keep each `<MarginNote>` between 20 and 55 words (`1 to 3` sentences, `<= 28` words per sentence). Attach at most one `<MarginNote>` per paragraph, leaving at least one unannotated block or 80 words between notes.
+- **Desktop layout (`>= 1120px`).** Render a `66ch` main prose column paired with a `250px` right margin rail (`38px` gap). Align each note to the top of its anchor paragraph inside a shared grid row so adjacent notes never overlap vertically.
+- **Mobile and tablet layout (`< 1120px` down to `320px`).** Collapse `<MarginNote>` into a tucked note block immediately below its anchor paragraph with zero horizontal overflow (`scrollWidth <= innerWidth`).
+- **Raw Markdown twin (`/blog/<slug>.md`).** Render each `<MarginNote>` as a standalone single-paragraph blockquote immediately below its anchor paragraph: `> **Note (<term>):** <20 to 55 word explanation.>`.
+- **Bridge Altitude 1 to Altitude 3 with `<TakeawayCard>`.** Place one `<TakeawayCard>` after the 3-to-4-paragraph opening hook in `2 to 3` bullets (`<= 70` words total). Summarize why the engineering problem changes daily AI product work, and render its `.md` twin as `> **Why this matters:** ...`.
 
 ## Before and after patterns
 

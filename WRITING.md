@@ -33,6 +33,8 @@ These rules target rhetorical habits rather than necessary grammar. Keep a contr
 
 - Preserve facts, names, numbers, quotations, links, code, commands, units, and necessary qualifications.
 - Use one stable noun for each concept across code notes, plans, CLI output, and docs. Define an unfamiliar term at its first use.
+- Step down the [three-altitude progressive-disclosure ladder](STYLE.md#step-down-the-three-altitude-ladder): open on the felt workflow problem and outcome, state the cause-and-effect model, then show code or proof depth.
+- Cap inline parenthetical definitions at one short gloss (`<= 10` words) per paragraph. Move longer definitions into a separate sentence, a glossary table, or a [`<MarginNote>`](ENGINEERING_ESSAYS.md#offload-dense-definitions-into-tufte-margin-notes).
 - Keep exact code identifiers, interface values, proper product names, and approved repository vocabulary.
 - Prefer a shorter familiar word only when it preserves the exact technical distinction.
 - Hold the technical precision floor. Never trade internal governance jargon for casual vagueness; use exact developer English (see the [translation table in `STYLE.md`](STYLE.md#write-for-the-reader-not-the-build)):
