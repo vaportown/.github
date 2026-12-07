@@ -18,4 +18,4 @@ Vapor pools your coding agent subscriptions, shares isolated browser sign-ins, a
 - **Vapor Music** lets you write text scores and share playable chamber music in a URL. [Studio](https://vapor.town/music) · [Source](https://github.com/vaportown/vapor-music)
 <!-- hraness-products:end -->
 
-[Download Vapor](https://vapor.town/download) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog)
+[Download Vapor](https://vapor.town/download) · [Interactive tools](https://vapor.town/tools) · [Comparisons](https://vapor.town/compare) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog) · [Buildlog](https://vapor.town/buildlog) · [llms-full.txt](https://vapor.town/llms-full.txt)
