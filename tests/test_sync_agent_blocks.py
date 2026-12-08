@@ -1,7 +1,7 @@
 import io
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from helpers import ROOT, load_script
@@ -94,6 +94,20 @@ class SyncAgentBlocksTest(unittest.TestCase):
                 self.assertEqual(sync.main(["--check", "--canonical", str(canonical), "--path", str(current), "--path", str(stale)]), 1)
             self.assertIn("stale", out.getvalue())
             self.assertIn("| drift |", out.getvalue())
+
+    def test_unknown_organization_fails_instead_of_reporting_nothing(self):
+        original = sync.gh_api
+        sync.gh_api = lambda path, paginate=False: None
+        try:
+            with redirect_stderr(io.StringIO()) as error, redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(sync.main(["--check", "--org", "hraness"]), 2)
+        finally:
+            sync.gh_api = original
+        self.assertIn("organization hraness was not found", error.getvalue())
+        self.assertEqual(out.getvalue(), "")
+
+    def test_report_points_at_the_current_canonical_repository(self):
+        self.assertEqual(sync.CANONICAL_REPO, "vaportown/.github")
 
     def test_canonical_file_has_the_distributed_blocks(self):
         names = set(sync.blocks((ROOT / "AGENTS.md").read_text()))

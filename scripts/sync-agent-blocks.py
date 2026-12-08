@@ -47,6 +47,7 @@ BROWSER = re.compile(r"<!-- browser-automation:start -->\n(.*?)<!-- browser-auto
 ALWAYS = ("hraness-delivery", "hraness-public-copy", "browser-automation")
 DEVIN_INSTRUCTION_BYTES = 16 * 1024
 SELF = ".github"
+CANONICAL_REPO = "vaportown/.github"
 
 
 def normalize(text: str) -> str:
@@ -136,7 +137,11 @@ def local_target(root: Path) -> tuple[str | None, dict[str, bool | None]]:
 
 def org_repos(org: str, visibility: str, include_forks: bool = False, include_self: bool = False) -> list[str]:
     kind = {"public": "public", "private": "private", "all": "all"}[visibility]
-    repos = gh_api(f"orgs/{org}/repos?type={kind}&per_page=100", paginate=True) or []
+    repos = gh_api(f"orgs/{org}/repos?type={kind}&per_page=100", paginate=True)
+    if repos is None:
+        # A renamed or mistyped organization answers 404. Treat it as an error so
+        # the check cannot pass after reading no repositories.
+        raise RuntimeError(f"organization {org} was not found")
     return sorted(r["full_name"] for r in repos if not r.get("archived") and (include_forks or not r.get("fork")) and (include_self or r["name"] != SELF))
 
 
@@ -188,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
             for target, result in sorted(drifted.items()):
                 note = "" if result["agents_md"] else " (no AGENTS.md)"
                 print(f"| {target}{note} | " + " | ".join(result["blocks"][n] for n in names) + " |")
-            print("\nCopy each drifted or missing block verbatim from hraness/.github AGENTS.md. Put browser-automation first so hosted agents receive it; use register-browser-policy.py --repo for that scoped update. Keep other repository-specific lines after their `<!-- hraness-<name>:additions -->` line.")
+            print(f"\nCopy each drifted or missing block verbatim from {CANONICAL_REPO} AGENTS.md. Put browser-automation first so hosted agents receive it; use register-browser-policy.py --repo for that scoped update. Keep other repository-specific lines after their `<!-- hraness-<name>:additions -->` line.")
     return 1 if drifted else 0
 
 

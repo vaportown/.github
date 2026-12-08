@@ -3,7 +3,7 @@
 # Report-only: it never writes
 # to another repository. The job token cannot read private repositories; check
 # those from a signed-in machine with
-#   scripts/sync-agent-blocks.py --check --org hraness --visibility private
+#   scripts/sync-agent-blocks.py --check --org vaportown --visibility private
 name: Agent block drift
 
 on:
@@ -28,6 +28,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Check public repositories
+        # pipefail makes the step fail when the check fails, even though tee
+        # copies the report to the job summary and exits 0.
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/sync-agent-blocks.py --check --org hraness --visibility public --include-forks --include-self | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python3 scripts/sync-agent-blocks.py --check --org vaportown --visibility public --include-forks --include-self | tee -a "$GITHUB_STEP_SUMMARY"

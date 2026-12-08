@@ -50,10 +50,15 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "templates" / "dependency-audit.yml"
 LOCKFILES = ROOT / "actions" / "dependency-audit" / "lockfiles.json"
 WORKFLOW = ".github/workflows/dependency-audit.yml"
-ACTION = "hraness/.github/actions/dependency-audit"
+# The GitHub organization that owns this repository and the action. Installed
+# workflows that still name the old login, hraness, count as outdated so --apply
+# repins them.
+ORG = "vaportown"
+SOURCE_REPO = f"{ORG}/.github"
+ACTION = f"{SOURCE_REPO}/actions/dependency-audit"
 PLACEHOLDER = "__ACTION_SHA__"
 VERSION_PLACEHOLDER = "__ACTION_VERSION__"
-USES = re.compile(r"^(\s*- uses: hraness/\.github/actions/dependency-audit@)[0-9a-f]{40} # v\d+\.\d+\.\d+$", re.MULTILINE)
+USES = re.compile(r"^(\s*- uses: )(?:hraness|vaportown)/\.github/actions/dependency-audit@[0-9a-f]{40} # v\d+\.\d+\.\d+$", re.MULTILINE)
 CHECKOUT = re.compile(r"^(\s*- uses: actions/checkout@)[0-9a-f]{40} # v\d+(?:\.\d+)*$", re.MULTILINE)
 CHECKOUT_PIN = re.compile(r"actions/checkout@([0-9a-f]{40}) # (v\d+(?:\.\d+)*)\s*$", re.MULTILINE)
 SHA = re.compile(r"^[0-9a-f]{40}$")
@@ -127,20 +132,24 @@ def classify(current: str | None, expected: str, applicable: bool) -> str:
 
 
 def action_release(version: str | None = None) -> tuple[str, str]:
-    tags = gh_api("repos/hraness/.github/tags?per_page=100", paginate=True) or []
+    tags = gh_api(f"repos/{SOURCE_REPO}/tags?per_page=100", paginate=True) or []
     releases = {t["name"]: t["commit"]["sha"] for t in tags if VERSION.match(t.get("name", ""))}
     if version is not None:
         if version not in releases:
-            raise RuntimeError(f"hraness/.github has no {version} tag")
+            raise RuntimeError(f"{SOURCE_REPO} has no {version} tag")
         return releases[version], version
     if not releases:
-        raise RuntimeError("hraness/.github has no vX.Y.Z tag for the dependency audit action")
+        raise RuntimeError(f"{SOURCE_REPO} has no vX.Y.Z tag for the dependency audit action")
     newest = max(releases, key=lambda name: tuple(int(part) for part in VERSION.match(name).groups()))
     return releases[newest], newest
 
 
 def org_repos(org: str, visibility: str, include_forks: bool) -> list[dict]:
-    repos = gh_api(f"orgs/{org}/repos?type={visibility}&per_page=100", paginate=True) or []
+    repos = gh_api(f"orgs/{org}/repos?type={visibility}&per_page=100", paginate=True)
+    if repos is None:
+        # A renamed or mistyped organization answers 404; reading no repositories
+        # must not pass the check.
+        raise RuntimeError(f"organization {org} was not found")
     return sorted((r for r in repos if not r.get("archived") and (include_forks or not r.get("fork"))), key=lambda r: r["full_name"])
 
 
@@ -184,7 +193,7 @@ def inspect(repo: dict, sha: str, version: str, globs: list[str]) -> dict:
 PR_TITLE = "Run the shared dependency audit"
 PR_BODY = """## Summary
 
-- Adds or updates `.github/workflows/dependency-audit.yml` from `templates/dependency-audit.yml` in hraness/.github, pinned to the `{version}` release of the action.
+- Adds or updates `.github/workflows/dependency-audit.yml` from `templates/dependency-audit.yml` in {source}, pinned to the `{version}` release of the action.
 - The audit scans every tracked lockfile with a pinned OSV-Scanner on pull requests that change a lockfile, on pushes to `main`, daily, and on demand.
 - A pull request fails the audit only when it adds a known vulnerability. The run on `main` keeps one `dependency-audit` issue current with every known vulnerability and closes it when none remain.
 - The check is advisory: do not add it to required checks.
@@ -206,13 +215,13 @@ def open_pull_request(entry: dict, version: str) -> str:
     if gh_api(f"repos/{name}/git/ref/heads/{quote(branch)}") is None:
         gh_api(f"repos/{name}/git/refs", method="POST", body={"ref": f"refs/heads/{branch}", "sha": head["object"]["sha"]})
     current = gh_api(f"repos/{name}/contents/{WORKFLOW}?ref={quote(branch)}")
-    body = {"message": f"{PR_TITLE}\n\nInstall the dependency audit workflow from hraness/.github {version}.",
+    body = {"message": f"{PR_TITLE}\n\nInstall the dependency audit workflow from {SOURCE_REPO} {version}.",
             "content": base64.b64encode(content.encode()).decode(), "branch": branch}
     if isinstance(current, dict) and current.get("sha"):
         body["sha"] = current["sha"]
     gh_api(f"repos/{name}/contents/{WORKFLOW}", method="PUT", body=body)
     pull = gh_api(f"repos/{name}/pulls", method="POST",
-                  body={"title": PR_TITLE, "head": branch, "base": base, "body": PR_BODY.format(version=version)})
+                  body={"title": PR_TITLE, "head": branch, "base": base, "body": PR_BODY.format(version=version, source=SOURCE_REPO)})
     url = pull["html_url"]
     merge = run([gh(), "pr", "merge", "--auto", "--squash", url])
     if merge.returncode != 0:
@@ -237,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--visibility", choices=["public", "private", "all"], default="public")
     ap.add_argument("--repo", action="append", default=[])
     ap.add_argument("--include-forks", action="store_true", help="include active forks in organization discovery")
-    ap.add_argument("--action-version", help="pin this vX.Y.Z tag of hraness/.github instead of the newest one")
+    ap.add_argument("--action-version", help=f"pin this vX.Y.Z tag of {SOURCE_REPO} instead of the newest one")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if not a.org and not a.repo:

@@ -3,7 +3,7 @@ import io
 import json
 import re
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from urllib.parse import unquote
 
 from helpers import ROOT, load_script
@@ -20,7 +20,8 @@ OLD_VERSION = "v1.1.0"
 class Template(unittest.TestCase):
     def test_render_pins_one_full_commit_with_its_release(self):
         text = sync.render(SHA, VERSION)
-        self.assertIn(f"- uses: hraness/.github/actions/dependency-audit@{SHA} # {VERSION}", text)
+        self.assertIn(f"- uses: vaportown/.github/actions/dependency-audit@{SHA} # {VERSION}", text)
+        self.assertNotIn("hraness", text)
         self.assertNotIn(sync.PLACEHOLDER, text)
         self.assertNotIn(sync.VERSION_PLACEHOLDER, text)
         with self.assertRaises(ValueError):
@@ -109,10 +110,12 @@ class FakeGitHub:
             if path.endswith("/pulls"):
                 return {"html_url": f"https://github.com/{path.split('/')[1]}/{path.split('/')[2]}/pull/1"}
             return {}
-        if path.startswith("repos/hraness/.github/tags"):
+        if path.startswith("repos/vaportown/.github/tags"):
             return [{"name": VERSION, "commit": {"sha": SHA}}, {"name": OLD_VERSION, "commit": {"sha": OLD}}, {"name": "v1.10", "commit": {"sha": "f" * 40}}]
+        if path.startswith("orgs/") and not path.startswith("orgs/vaportown/"):
+            return None
         if path.startswith("orgs/"):
-            return [{"full_name": f"hraness/{name}", "default_branch": "main", "archived": False, "fork": name == "fork"} for name in self.repos]
+            return [{"full_name": f"vaportown/{name}", "default_branch": "main", "archived": False, "fork": name == "fork"} for name in self.repos]
         name = path.split("/")[2]
         repo = self.repos.get(name, {})
         if "/git/trees/" in path:
@@ -159,28 +162,42 @@ class Main(unittest.TestCase):
         }
 
     def test_check_reports_every_status_and_fails_on_gaps(self):
-        code, out = self.run_main(FakeGitHub(self.repos()), "--check", "--org", "hraness", "--json")
+        code, out = self.run_main(FakeGitHub(self.repos()), "--check", "--org", "vaportown", "--json")
         self.assertEqual(code, 1)
         results = {r["repo"]: r for r in json.loads(out)["results"]}
         self.assertEqual({name: r["status"] for name, r in results.items()}, {
-            "hraness/absent": "missing", "hraness/current": "ok", "hraness/custom": "drifted",
-            "hraness/docs": "not-applicable", "hraness/stale": "outdated",
+            "vaportown/absent": "missing", "vaportown/current": "ok", "vaportown/custom": "drifted",
+            "vaportown/docs": "not-applicable", "vaportown/stale": "outdated",
         })
-        self.assertEqual(results["hraness/current"]["issue"]["number"], 3)
-        self.assertEqual(results["hraness/current"]["run"]["conclusion"], "failure")
+        self.assertEqual(results["vaportown/current"]["issue"]["number"], 3)
+        self.assertEqual(results["vaportown/current"]["run"]["conclusion"], "failure")
+
+    def test_install_that_names_the_old_org_login_is_outdated(self):
+        old = sync.render(OLD, OLD_VERSION).replace("vaportown/.github/actions/", "hraness/.github/actions/")
+        self.assertIn("- uses: hraness/.github/actions/dependency-audit@", old)
+        self.assertEqual(sync.classify(old, sync.render(SHA, VERSION), True), "outdated")
+        self.assertEqual(sync.ACTION, "vaportown/.github/actions/dependency-audit")
+
+    def test_unknown_organization_fails_instead_of_passing_empty(self):
+        fake = FakeGitHub(self.repos())
+        with redirect_stderr(io.StringIO()) as error:
+            code, out = self.run_main(fake, "--check", "--org", "hraness")
+        self.assertEqual(code, 2)
+        self.assertIn("organization hraness was not found", error.getvalue())
+        self.assertEqual(fake.writes, [])
 
     def test_check_passes_when_every_applicable_repository_is_current(self):
         repos = {"current": {"files": ["bun.lock"], "workflow": sync.render(SHA, VERSION)}, "docs": {"files": []}}
-        code, out = self.run_main(FakeGitHub(repos), "--check", "--org", "hraness")
+        code, out = self.run_main(FakeGitHub(repos), "--check", "--org", "vaportown")
         self.assertEqual(code, 0)
         self.assertIn("1 ok, 0 outdated, 0 drifted, 0 missing, 1 not-applicable", out)
 
     def test_apply_opens_pull_requests_only_for_gaps(self):
         fake = FakeGitHub(self.repos())
-        code, _ = self.run_main(fake, "--apply", "--org", "hraness", "--include-forks")
+        code, _ = self.run_main(fake, "--apply", "--org", "vaportown", "--include-forks")
         self.assertEqual(code, 0)
         pulls = sorted(path for method, path, _ in fake.writes if path.endswith("/pulls"))
-        self.assertEqual(pulls, ["repos/hraness/absent/pulls", "repos/hraness/custom/pulls", "repos/hraness/fork/pulls", "repos/hraness/stale/pulls"])
+        self.assertEqual(pulls, ["repos/vaportown/absent/pulls", "repos/vaportown/custom/pulls", "repos/vaportown/fork/pulls", "repos/vaportown/stale/pulls"])
         puts = {path.split("/")[2]: body for method, path, body in fake.writes if method == "PUT"}
         self.assertTrue(all(body["branch"] == f"hraness/dependency-audit-{VERSION}" for body in puts.values()))
         self.assertEqual(base64.b64decode(puts["absent"]["content"]).decode(), sync.render(SHA, VERSION, ("9" * 40, "v7.0.0")))
