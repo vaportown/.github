@@ -40,23 +40,23 @@ Audience detection selects output format and phrasing only. It never bypasses [d
 | `5` | Concurrency or freshness conflict: duplicate daemon, stale `--epoch`, stale `--expected-revision`, or digest mismatch; zero state changed | `control-already-running`, `conflict`, `digest-mismatch`, `stale-epoch` |
 | `130` | Interrupted via `SIGINT` (`Ctrl-C`) | none |
 
-- Product-specific error codes carry the binary prefix (`vapor.account-held`, `vapor-browser.webauthn-unsupported`) and exit `1` unless they represent a freshness conflict (`5`) or human gate (`3`).
+- Product-specific error codes carry the binary prefix (`vapor.harness-held`, `vapor-browser.webauthn-unsupported`) and exit `1` unless they represent a freshness conflict (`5`) or human gate (`3`).
 
 ### D2. Running with no arguments (`<= 25` lines)
 
 Bare invocation prints at most 25 lines of 80 columns to `stdout` and exits `0`. Interactive wrappers may attach on a TTY, falling back to this screen without a TTY:
 
 ```text
-Vapor routes Claude Code, Codex, and Antigravity sessions across your accounts.
+Vapor routes Claude Code, Codex, and Antigravity sessions across your harnesses.
 
 Start here
   vapor daemon install       Install and start the local pool daemon
-  vapor pool import          Import signed-in provider accounts
+  vapor pool import          Add harnesses from signed-in provider logins
   vapor tui                  Watch live sessions and quota resets
 
 Everyday
   vapor claude               Start a routed Claude Code session
-  vapor pool hold <id>       Hold routing to an account
+  vapor pool hold <id>       Hold routing to a harness
 
 All commands: vapor --help · Topics: vapor help <topic>
 vapor 0.8.0
@@ -87,7 +87,7 @@ Example
 ```
 
 - Write every option and command description in sentence case without trailing periods on short phrases.
-- Ban leaked governance vocabulary ([`STYLE.md`](STYLE.md#write-for-the-reader-not-the-build)) from help text and errors; use exact developer nouns (`account`, `session`, `snapshot epoch`, `endpoint`).
+- Ban leaked governance vocabulary ([`STYLE.md`](STYLE.md#write-for-the-reader-not-the-build)) from help text and errors; use exact developer nouns (`harness`, `session`, `snapshot epoch`, `endpoint`).
 
 ### D4. Version
 
@@ -145,8 +145,8 @@ Health checks (`doctor` and verb-registry `status`) show live state with `●` /
 
 ```text
 ● Daemon running (vapord 0.8.0 at http://127.0.0.1:7845)
-✓ 2 accounts ready (acct_personal, acct_team)
-⚠ acct_work held: 5-hour quota resets in 44m
+✓ 2 harnesses ready (claude-personal, codex-team)
+⚠ codex-work held: 5-hour quota resets in 44m
 – Linux container check (skipped on macOS)
 
 1 warning.
@@ -204,7 +204,7 @@ Every registered verb declares one operation class:
 Commands on the shared envelope schema write one single-line JSON object:
 
 ```json
-{"ok":true,"schema":"vapor.doctor/1","generatedAt":"2026-12-06T00:00:00.000Z","data":{"daemon":"running","accounts":3}}
+{"ok":true,"schema":"vapor.doctor/1","generatedAt":"2026-12-06T00:00:00.000Z","data":{"daemon":"running","harnesses":3}}
 {"ok":false,"schema":"vapor.error/1","generatedAt":"2026-12-06T00:00:00.000Z","error":{"code":"stale-epoch","message":"Snapshot epoch 2 is stale for tab_1.","next":[{"command":"vapor-browser snapshot tab_1","why":"Capture the current DOM epoch before clicking.","audience":"agent"}]}}
 ```
 
@@ -226,13 +226,13 @@ Apply rules `M1` through `M5` to every native UI string:
 
 ### M2. Rex menu items, triggers, and shortcuts
 
-- **Author new items in sentence case, 1 to 4 words, `Verb + noun`:** `Hold account`, `Open session log`, `New isolated tab`, `Check for updates…`, `Quit Vapor`. When referencing an existing shipped control or System Settings pane in docs, quote its exact on-screen capitalization (`Open VaporBrowser`, `Claim Reset`, `Privacy & Security`).
-- **Ellipsis (`…`, U+2026) discipline:** Append `…` if and only if selecting the item opens a secondary sheet, modal, or text-entry overlay before taking effect (`Remove account…`, `Export diagnostics…`). Omit `…` on actions that execute immediately or focus a window (`Open VaporBrowser`, `Hold routing`).
+- **Author new items in sentence case, 1 to 4 words, `Verb + noun`:** `Hold harness`, `Open session log`, `New isolated tab`, `Check for updates…`, `Quit Vapor`. When referencing an existing shipped control or System Settings pane in docs, quote its exact on-screen capitalization (`Open VaporBrowser`, `Claim Reset`, `Privacy & Security`).
+- **Ellipsis (`…`, U+2026) discipline:** Append `…` if and only if selecting the item opens a secondary sheet, modal, or text-entry overlay before taking effect (`Remove harness…`, `Export diagnostics…`). Omit `…` on actions that execute immediately or focus a window (`Open VaporBrowser`, `Hold routing`).
 - **Keyboard shortcuts:** Align glyphs flush right in standard Apple modifier order (`⌃` Control, `⌥` Option, `⇧` Shift, `⌘` Command: `⌥⌘Space`, `⌘,`, `⌘Q`). Omit plus signs in macOS chrome.
 
 ### M3. Selectors, toggles, and mode descriptions
 
-- **Name toggles by the behavior they govern**, never with `Enable` or `Disable`: write `Rotate account on quota limit` or `Launch Vapor at login`. Use immediate Rex toggle controls when the change applies live without a Save button, and checkboxes only inside multi-field forms submitted together.
+- **Name toggles by the behavior they govern**, never with `Enable` or `Disable`: write `Switch harness at usage limit` or `Launch Vapor at login`. Use immediate Rex toggle controls when the change applies live without a Save button, and checkboxes only inside multi-field forms submitted together.
 - **Hold the technical precision floor in helper subtext (`<= 70` chars):** When a Rex selector offers routing or profile modes (`Auto`, `Pinned`, `Ephemeral`), write crisp developer English:
   - Write `Infers the repository from your prompt` (never `Works out the project`).
   - Write `Holds routing until the 5-hour window resets` (never `Keeps Vapor off it`).
@@ -242,7 +242,7 @@ Apply rules `M1` through `M5` to every native UI string:
 
 - **Destructive confirmations repeat the exact verb and object** on the primary button (`Remove work@acme.com`, `Delete profile staging`, never `OK`, `Confirm`, or `Yes`), paired with `Cancel`. State in one sentence what data stays untouched (`Local transcripts stay on disk`).
 - **Browser login handoffs** (`vapor-browser login` / `show --wait`) show one `--message` sentence naming the needed step. Never ask an agent to enter passwords, payment cards, or CAPTCHAs.
-- **Empty states** fit in two elements: one literal sentence naming what is missing (`No provider accounts imported.`) and one primary Rex button (`Import accounts`).
+- **Empty states** fit in two elements: one literal sentence naming what is missing (`No harnesses yet.`) and one primary Rex button (`Add harness`).
 
 ### M5. Native UI and CLI vocabulary parity
 
@@ -250,8 +250,9 @@ Every noun and state shown in `Vapor.app` or `Vapor Browser` matches the corresp
 
 | Concept | Canonical UI & CLI noun | Avoid |
 | --- | --- | --- |
-| Imported provider login | `account` | *connection, credential lane, tenant, seat* |
-| Watched agent process | `session` | *run lease, organism, worker lane* |
+| AI subscription set up on this machine | `harness` | *account, profile, connection, credential lane, tenant, seat* |
+| Login at the provider that a harness uses | `account` | *harness, credential, identity* |
+| Conversation with a harness | `session` | *task, run lease, organism, worker lane* |
 | Browser cookie/storage container | `profile` | *context jar, persona, sandbox* |
 | Numbered DOM interaction state | `snapshot` (`--epoch`) | *surface projection, clickable list* |
 | Rate-limit cooldown | `quota reset` (`resets in 44m`) | *settlement window, comes back in 44m* |

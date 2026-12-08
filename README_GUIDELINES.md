@@ -24,7 +24,7 @@ Agent-authored systems READMEs often dump formal-proof names, wire-protocol code
 
 - **Step down the three-altitude ladder.** Follow [progressive disclosure](STYLE.md#step-down-the-three-altitude-ladder): open on the felt workflow problem and benefit before naming implementation nouns, structs, or localhost ports.
 - **Strict front-door rule.** Keep `TLA+` or `Lean 4` invariants (`NoStaleOriginalStop`), DST counts, escape codes (`OSC 7501`), diff tags (`(v0.2)`), and [governance words](STYLE.md#write-for-the-reader-not-the-build) out of openings.
-- **Hold the precision floor:** Translate mechanisms into exact developer English, never casual filler. Write *"Vapor confirms a rate-limited session has exited before starting your backup account"*, not `NoStaleOriginalStop` on line 1 and not *"Vapor waits and switches"*.
+- **Hold the precision floor:** Translate mechanisms into exact developer English, never casual filler. Write *"Vapor confirms a rate-limited session has exited before starting your backup harness"*, not `NoStaleOriginalStop` on line 1 and not *"Vapor waits and switches"*.
 - **Put formal receipts in Step 6 (`## Verification & architecture`).** Once engineers know the user job, show the `TLA+` link, `vapor-sim` command, and `p99` benchmark. Define each invariant in one sentence beside its identifier and link directly to `specs/` or `tests/`.
 
 ## Open with the durable product (`<= 220` characters)
