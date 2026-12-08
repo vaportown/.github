@@ -13,7 +13,7 @@ from helpers import load_script
 
 
 policy = load_script("apply-delivery-policy")
-REPO = "hraness/policy-example"
+REPO = "vaportown/policy-example"
 ROOT = f"repos/{REPO}"
 
 
@@ -270,7 +270,7 @@ class PolicyTests(unittest.TestCase):
         api = FakeGitHub()
         other = ruleset(102, "Other branch policy")
         inherited = ruleset(103, "Organization policy")
-        inherited.update(source_type="Organization", source="hraness")
+        inherited.update(source_type="Organization", source="vaportown")
         tag = ruleset(104, "Release tags")
         tag.update(target="tag", conditions={"ref_name": {"include": ["refs/tags/v*"], "exclude": []}})
         api.rulesets.extend([other, inherited, tag])
@@ -305,7 +305,7 @@ class PolicyTests(unittest.TestCase):
                 if protection in ("other", "inherited"):
                     item = ruleset(111, "Separate policy")
                     if protection == "inherited":
-                        item.update(source_type="Organization", source="hraness")
+                        item.update(source_type="Organization", source="vaportown")
                     api.rulesets.append(item)
                 elif protection == "classic_pr":
                     api.classic = {"required_pull_request_reviews": {"required_approving_review_count": 0}}
@@ -332,7 +332,7 @@ class PolicyTests(unittest.TestCase):
                 if case == "duplicate":
                     api.rulesets.append(ruleset(102))
                 elif case == "inherited":
-                    item.update(source_type="Organization", source="hraness")
+                    item.update(source_type="Organization", source="vaportown")
                 elif case == "tag":
                     item["target"] = "tag"
                 elif case == "wildcard":
@@ -360,7 +360,7 @@ class PolicyTests(unittest.TestCase):
                     if source != "managed":
                         api.rulesets.append(item)
                     if source == "inherited":
-                        item.update(source_type="Organization", source="hraness")
+                        item.update(source_type="Organization", source="vaportown")
                     rule_of(item, "required_status_checks")["parameters"]["required_status_checks"][0]["integration_id"] = 99999
                 with self.assertRaisesRegex(policy.PolicyError, "conflicting integration"):
                     self.plan(api)
@@ -498,7 +498,7 @@ class PolicyTests(unittest.TestCase):
                 policy.repository_name(repo)
         self.assertEqual(policy.repository_name("policy-example"), REPO)
         self.assertEqual(policy.repository_name(REPO), REPO)
-        self.assertEqual(policy.repository_name(".github"), "hraness/.github")
+        self.assertEqual(policy.repository_name(".github"), "vaportown/.github")
         for args in (["policy-example", "--mode", "checked-pr"],
                      ["policy-example", "--mode", "checked-pr", "--expect-plan", "bad"]):
             api = FakeGitHub()
@@ -526,6 +526,52 @@ class PolicyTests(unittest.TestCase):
                 with self.assertRaises(policy.PolicyError):
                     self.plan(api)
                 self.assertEqual(api.writes, [])
+
+    def test_org_login_is_the_current_organization(self):
+        # The organization was renamed; the old login redirects and fails the
+        # identity check, so it must not come back as the constant.
+        self.assertEqual(policy.ORG, "vaportown")
+        self.assertNotEqual(policy.ORG, "hraness")
+
+    def test_repository_names_resolve_to_the_current_organization(self):
+        for value, expected in (("x", "vaportown/x"), ("vaportown/x", "vaportown/x"),
+                                ("VaporTown/x", "vaportown/x"), ("vapor-mac", "vaportown/vapor-mac")):
+            with self.subTest(value=value):
+                self.assertEqual(policy.repository_name(value), expected)
+        for value in ("hraness/x", "other/x", "vaportown/", "/x", "vaportown/x/y"):
+            with self.subTest(value=value), self.assertRaises(policy.PolicyError) as caught:
+                policy.repository_name(value)
+            self.assertNotIn("hraness", str(caught.exception))
+
+    def test_identity_check_accepts_the_current_login_and_rejects_a_redirect(self):
+        api = FakeGitHub()
+        self.assertEqual(policy.read_state(api, policy.repository_name("policy-example"))["repo"], REPO)
+        api = FakeGitHub()
+        api.metadata["full_name"] = "VaporTown/Policy-Example"
+        self.assertEqual(policy.read_state(api, REPO)["repo"], "VaporTown/Policy-Example")
+        for redirected in ("hraness/policy-example", "other/policy-example"):
+            with self.subTest(full_name=redirected):
+                api = FakeGitHub()
+                api.metadata["full_name"] = redirected
+                with self.assertRaisesRegex(policy.PolicyError, "Repository identity changed"):
+                    policy.read_state(api, REPO)
+                self.assertEqual(api.writes, [])
+
+    def test_dry_run_for_org_and_bare_names_reaches_a_plan_without_writes(self):
+        for value in ("policy-example", "vaportown/policy-example"):
+            with self.subTest(value=value):
+                api = FakeGitHub()
+                with redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(policy.main([value, "--mode", "checked-pr", "--dry-run"], api=api), 0)
+                document = json.loads(output.getvalue())
+                self.assertEqual(document["repo"], REPO)
+                self.assertRegex(document["plan_hash"], r"^[0-9a-f]{64}$")
+                self.assertEqual(api.writes, [])
+        api = FakeGitHub()
+        with redirect_stderr(io.StringIO()) as error:
+            self.assertEqual(policy.main(["hraness/policy-example", "--mode", "checked-pr", "--dry-run"], api=api), 1)
+        self.assertIn("Only repositories in vaportown are supported.", error.getvalue())
+        self.assertEqual(api.calls, [])
 
     def test_import_has_no_api_or_cli_side_effects(self):
         with patch.object(subprocess, "run") as run, redirect_stdout(io.StringIO()) as output:

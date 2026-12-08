@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report an organization's GitHub billing usage: where the money goes and how fast.
 
-usage: scripts/actions-cost-report.py [--org hraness] [--year Y] [--month M] [--json]
+usage: scripts/actions-cost-report.py [--org vaportown] [--year Y] [--month M] [--json]
                                       [--usage-file F] [--summary-file F] [--budgets-file F]
                                       [--visibility-file F]
                                       [--top N]
@@ -176,7 +176,7 @@ def markdown(report: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     now = dt.datetime.now(dt.timezone.utc)
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--org", default="hraness")
+    ap.add_argument("--org", default="vaportown")
     ap.add_argument("--year", type=int, default=now.year)
     ap.add_argument("--month", type=int, default=now.month, choices=range(1, 13), metavar="MONTH")
     ap.add_argument("--usage-file")

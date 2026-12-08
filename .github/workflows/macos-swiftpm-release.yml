@@ -7,7 +7,7 @@
 #
 #   jobs:
 #     release:
-#       uses: hraness/.github/.github/workflows/macos-swiftpm-release.yml@main
+#       uses: vaportown/.github/.github/workflows/macos-swiftpm-release.yml@main
 #       with:
 #         app_name: Vapor
 #         version: 0.2.0

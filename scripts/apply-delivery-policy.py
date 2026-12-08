@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan and apply the Hraness main-delivery policy with the existing gh session.
+"""Plan and apply the main-delivery policy with the existing gh session.
 
 First run: REPO --mode checked-pr --dry-run
 Apply the reviewed result: REPO --mode checked-pr --expect-plan PLAN_HASH
@@ -36,7 +36,9 @@ from urllib.parse import quote
 
 
 GH = "/opt/homebrew/bin/gh"
-ORG = "hraness"
+# The GitHub organization login. The organization was renamed from hraness, and
+# the old login now redirects, so the identity check in read_state rejects it.
+ORG = "vaportown"
 MANAGED_NAME = "Protect main delivery"
 REQUIRED_APP = 15368
 PAGE_SIZE = 100
@@ -119,9 +121,9 @@ def clean_string(value):
 
 def repository_name(value):
     parts = value.split("/")
-    require(len(parts) in (1, 2), "Use a repository name or hraness/REPO.")
+    require(len(parts) in (1, 2), f"Use a repository name or {ORG}/REPO.")
     if len(parts) == 2:
-        require(parts[0].lower() == ORG, "Only repositories in hraness are supported.")
+        require(parts[0].lower() == ORG, f"Only repositories in {ORG} are supported.")
     name = parts[-1]
     require(
         re.fullmatch(r"[A-Za-z0-9._-]{1,100}", name) is not None and name not in (".", ".."),

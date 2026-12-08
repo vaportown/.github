@@ -179,7 +179,7 @@ To report browser-rule drift on accessible active repositories, including
 owner-controlled forks and this policy repository:
 
 ```sh
-python3 scripts/sync-agent-blocks.py --check --block browser-automation --org hraness --visibility all --include-forks --include-self
+python3 scripts/sync-agent-blocks.py --check --block browser-automation --org vaportown --visibility all --include-forks --include-self
 ```
 
 The checker reports missing, different, duplicate, malformed, or too-late
@@ -200,7 +200,7 @@ permission changes.
 After reviewing the merged source, install it with the installed Devin CLI:
 
 ```sh
-devin plugins install --yes 'hraness/.github#plugins/browser-automation'
+devin plugins install --yes 'vaportown/.github#plugins/browser-automation'
 devin plugins list
 devin plugins info hraness-browser-automation
 devin rules list

@@ -25,4 +25,6 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/sync-dependency-audit.py --check --org hraness --visibility public --include-forks | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python3 scripts/sync-dependency-audit.py --check --org vaportown --visibility public --include-forks | tee -a "$GITHUB_STEP_SUMMARY"

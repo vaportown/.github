@@ -14,7 +14,7 @@ action pinned to the commit of this repository's newest `vX.Y.Z` tag and that
 version as the pin's comment. Install or update it with:
 
 ```sh
-scripts/sync-dependency-audit.py --apply --repo hraness/<name>
+scripts/sync-dependency-audit.py --apply --repo vaportown/<name>
 ```
 
 The script opens a pull request with the rendered workflow and enables auto-merge.
@@ -86,5 +86,5 @@ runs it weekly over public repositories, forks included. Check private repositor
 from a signed-in machine:
 
 ```sh
-scripts/sync-dependency-audit.py --check --org hraness --visibility private
+scripts/sync-dependency-audit.py --check --org vaportown --visibility private
 ```
