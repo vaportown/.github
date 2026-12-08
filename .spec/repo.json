@@ -1,0 +1,19 @@
+{
+  "components": ["guides"],
+  "exceptions": [
+    {"name": "task", "path": "templates/*.mjs", "reason": "identifiers, wire names, and interface strings here are renamed in a later layer of the rename plan; remove this exception when that layer lands"},
+    {"name": "account", "path": "tests/test_editorial_guides.py", "reason": "the tests quote the retired word on purpose: they assert that the guides list it as a refused synonym and no longer use the old interface labels"},
+    {"name": "task", "path": "tests/test_editorial_guides.py", "reason": "the tests quote the retired word on purpose: they assert that the guides list it as a refused synonym"},
+    {"name": "account", "path": "AGENTS.md", "reason": "every use is an account outside Vapor, a sense the glossary keeps: a provider or cloud account, an account-wide Devin plugin, and account two-factor authentication"},
+    {"name": "account", "path": "ARTICLE_COPY.md", "reason": "the user's own accounts at websites, an account outside Vapor that the glossary keeps"},
+    {"name": "account", "path": "BROWSER_AUTOMATION.md", "reason": "every use is a Devin account, an account outside Vapor that the glossary keeps"},
+    {"name": "account", "path": "SUPPORT_INVITATIONS.md", "reason": "every use is the shared Accounts service or an account outside Vapor, such as an email account, which the glossary keeps"},
+    {"name": "task", "path": "AGENTS.md", "reason": "every use is a unit of work an agent takes on in the delivery and browser rules (task-owned, task scope, task checkouts), not a conversation with a harness"},
+    {"name": "task", "path": "BROWSER_AUTOMATION.md", "reason": "a task-owned browser snapshot: a unit of work an agent takes on, not a conversation with a harness"},
+    {"name": "task", "path": "plugins/browser-automation/AGENTS.md", "reason": "copy of the browser rule: a task-owned browser snapshot is a unit of work an agent takes on, not a conversation with a harness"},
+    {"name": "task", "path": "templates/AGENTS.md", "reason": "copy of the browser rule: a task-owned browser snapshot is a unit of work an agent takes on, not a conversation with a harness"},
+    {"name": "task", "path": ".agents/skills/phase-orchestrator/SKILL.md", "reason": "the host's task tool and the task a phase prompt gives a subagent: a unit of work an agent takes on, not a conversation with a harness"},
+    {"name": "task", "path": "SUPPORT_INVITATIONS.md", "reason": "every use is a unit of work an agent or person takes on and closes out, not a conversation with a harness"},
+    {"name": "task", "path": "ENGINEERING_ESSAYS.md", "reason": "agent task phases: a unit of work an agent takes on, not a conversation with a harness"}
+  ]
+}
