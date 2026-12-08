@@ -3,9 +3,9 @@
   <img src="https://vapor.town/brand/vapor-mark-light.svg" alt="Vapor" width="72" height="72">
 </picture>
 
-# Vapor
+# Vapor Town
 
-Vapor pools your coding agent subscriptions, shares isolated browser sign-ins, and publishes generative music instruments.
+Vapor Town is an open-source suite of tools for working with machine intelligence (vapor).
 
 ## Projects
 
