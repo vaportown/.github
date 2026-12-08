@@ -51,12 +51,12 @@ Vapor routes Claude Code, Codex, and Antigravity sessions across your harnesses.
 
 Start here
   vapor daemon install       Install and start the local pool daemon
-  vapor pool import          Add harnesses from signed-in provider logins
+  vapor harness import       Add harnesses from signed-in provider logins
   vapor tui                  Watch live sessions and quota resets
 
 Everyday
   vapor claude               Start a routed Claude Code session
-  vapor pool hold <id>       Hold routing to a harness
+  vapor harness hold <id>    Hold routing to a harness
 
 All commands: vapor --help · Topics: vapor help <topic>
 vapor 0.8.0
@@ -138,7 +138,7 @@ Mutations print one past-tense `✓` confirmation and at most one `Next:` line o
 
 ```text
 ✓ Held routing to acct_work. Active session s_14 will finish its turn.
-Next: vapor pool unhold acct_work
+Next: vapor harness unhold acct_work
 ```
 
 Health checks (`doctor` and verb-registry `status`) show live state with `●` / `○` and per-check `✓` / `⚠` / `✗` / `–` lines. End with a one-line count and a single `→` command when action is needed:
