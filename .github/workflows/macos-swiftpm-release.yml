@@ -36,6 +36,11 @@ on:
         description: Allow 60 minutes for the Vapor Mac ML build and notarization
         type: boolean
         default: false
+      build_cache_prefix:
+        description: Optional Actions cache prefix for compiled SwiftPM dependencies in .build. The caller's default branch saves `<prefix><Xcode build>-<hash of Package.swift and Package.resolved>`; this workflow only restores it.
+        required: false
+        type: string
+        default: ''
       bundle_script:
         description: Path to the repository script that builds and bundles the .app
         required: false
@@ -300,6 +305,19 @@ jobs:
           xcodebuild -version
           swift --version
           xcrun notarytool --version
+          echo "XCODE_BUILD=$(xcodebuild -version | awk '/Build version/ { print $3 }')" >> "$GITHUB_ENV"
+
+      # GitHub scopes caches by ref: a tag run reads entries saved by the default
+      # branch or by the same tag, never by a pull request. A miss builds in full.
+      - name: Restore compiled dependencies
+        if: ${{ steps.existing.outputs.published != 'true' && inputs.build_cache_prefix != '' }}
+        continue-on-error: true
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .build
+          key: ${{ inputs.build_cache_prefix }}${{ env.XCODE_BUILD }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
+          restore-keys: |
+            ${{ inputs.build_cache_prefix }}${{ env.XCODE_BUILD }}-
 
       - name: Import Developer ID signing certificate
         if: ${{ steps.existing.outputs.published != 'true' }}
