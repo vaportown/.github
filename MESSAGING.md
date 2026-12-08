@@ -19,9 +19,9 @@ Write with quiet, builder-to-builder authority: direct, technically exact, curio
 1. **Lead with category and capability.** Use a 2-to-4-word eyebrow (`Mac app and CLI`), and state what a stranger can do in the H1's first eight words ([`STYLE.md`](STYLE.md#step-down-the-three-altitude-ladder)).
 2. **Show one real artifact above the fold.** Render the actual Rex-native interface on representative state, an interactive protocol timeline, or a real CLI run. Never use a `--help` dump, checksum block, or marketing illustration in place of the product.
 3. **Substitute numbers for adjectives.** Replace hype words with numbers, units, and boundaries from the build or benchmarks (`120 Hz ProMotion scroll`, `p99 = 1.8 ms loopback`).
-4. **Name the exact job.** Saying "for AI agents" distinguishes nothing. State the exact operation the developer or agent completes (`routes Claude Code, Codex, and Antigravity across your signed-in accounts without mid-edit collisions`).
+4. **Name the exact job.** Saying "for AI agents" distinguishes nothing. State the exact operation the developer or agent completes (`routes Claude Code, Codex, and Antigravity across your harnesses without mid-edit collisions`).
 5. **Hold the technical precision floor.** Translate internal governance words into exact developer English, never into folksy vagueness ([`STYLE.md`](STYLE.md#write-for-the-reader-not-the-build)).
-6. **Keep one noun per concept.** Use `account`, `session`, `profile`, and `snapshot` consistently across marketing pages, native UI, CLI help, and docs.
+6. **Keep one noun per concept.** Use `harness`, `session`, `profile`, and `snapshot` consistently across marketing pages, native UI, CLI help, and docs. A `profile` is a browser profile only.
 7. **State each limit once, positively.** Say when the product is the wrong choice (`macOS 14+ on Apple silicon for native UI; Linux hosts run vapord headless`). Candor costs one sentence and makes every other claim believable.
 8. **Credit precedents sparingly.** Cite at most one primary paper per product when directly extending it, inside an explanation or essay rather than a hero.
 

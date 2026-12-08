@@ -10,10 +10,10 @@ This is the canonical documentation contract in `vaportown/.github`. It governs 
 
 | Reader need | Quadrant | Contract and hard rules | Vapor example |
 | --- | --- | --- | --- |
-| Learn by doing a first run | **Tutorial** | `<= 3` copyable commands to the first visible output. Zero OS, shell, or flag branching on the main path. Concrete checkpoint output after the run. | Install the daemon (`vapor daemon install`), import accounts (`vapor pool import`), and launch `vapor claude` |
-| Accomplish a specific goal | **How-to guide** | Verb-first title naming a real goal. Assumes a working install, branches only where operational state differs, and ends with a verification check and recovery command. | Hold routing to an account (`vapor pool hold <id>`) or hand off a browser login |
+| Learn by doing a first run | **Tutorial** | `<= 3` copyable commands to the first visible output. Zero OS, shell, or flag branching on the main path. Concrete checkpoint output after the run. | Install the daemon (`vapor daemon install`), add harnesses (`vapor pool import`), and launch `vapor claude` |
+| Accomplish a specific goal | **How-to guide** | Verb-first title naming a real goal. Assumes a working install, branches only where operational state differs, and ends with a verification check and recovery command. | Hold routing to a harness (`vapor pool hold <id>`) or hand off a browser login |
 | Look up an exact contract | **Reference** | Dry, tabular or structured entries mirroring the CLI, HTTP/IPC route, Swift/Rust API, or config file. States type, default, valid values, side effects, and error codes. | `vapor-browser` subcommands, `--epoch` rules, exit codes 0 through 5, and JSON schemas |
-| Understand why and how | **Explanation** | Reasoned architecture, state-machine trade-offs, threat models, and comparisons against alternatives. Zero step-by-step setup recipes mixed into the argument. | How `vapord` rotates accounts in place without stale stop races |
+| Understand why and how | **Explanation** | Reasoned architecture, state-machine trade-offs, threat models, and comparisons against alternatives. Zero step-by-step setup recipes mixed into the argument. | How `vapord` switches a session to another harness in place without stale stop races |
 
 Use the [Diátaxis compass](https://diataxis.fr/compass/) when a draft feels muddy. Decide whether the page serves action or understanding, and first-time learning or daily work.
 
@@ -84,7 +84,7 @@ Human readers browse rendered HTML; coding agents fetch `.md` routes and `/llms.
 - **Callouts follow consequence:**
   - `Note`: brief supporting context that does not alter the procedure.
   - `Tip`: an optional keyboard shortcut or faster flag.
-  - `Warning` / `Caution`: precedes irreversible deletion, credential exposure, paid spend, or stopping sessions. Title the callout with the exact risk (`Stops active sessions on that account`).
+  - `Warning` / `Caution`: precedes irreversible deletion, credential exposure, paid spend, or stopping sessions. Title the callout with the exact risk (`Stops active sessions on that harness`).
 - **Never stack consecutive callouts** or hide a mandatory procedural step inside a note.
 - **Expose semantic landmarks and stable anchors.** Keep heading slugs deterministic and highlight the active route. Test keyboard access for tabs, disclosures, and copy buttons at 375 px width and 200% zoom.
 

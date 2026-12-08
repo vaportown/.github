@@ -6,7 +6,7 @@ Apply [`WRITING.md`](WRITING.md) and [`STYLE.md`](STYLE.md) to every sentence. [
 
 ## What makes an engineering essay worth publishing
 
-Publish a deep-dive essay only when a developer who never installs Vapor still leaves with a sharper mental model of a real systems problem. Good subjects include in-place account rotation across rate limits, DOM epoch invalidation in `WKWebView`, deterministic simulation testing, and 120 Hz AppKit layer compositing without stock popovers.
+Publish a deep-dive essay only when a developer who never installs Vapor still leaves with a sharper mental model of a real systems problem. Good subjects include in-place harness switches at rate limits, DOM epoch invalidation in `WKWebView`, deterministic simulation testing, and 120 Hz AppKit layer compositing without stock popovers.
 
 An engineering essay is **not**:
 
@@ -52,7 +52,7 @@ Demonstrating precisely where simpler approaches fail earns the reader's trust f
 
 Introduce the architecture from the outside in, adding one dimension of complexity at a time:
 
-1. **State the core invariant in one clear sentence** before naming any struct or symbol (`A replacement session never starts until the prior account's CLI process exits`).
+1. **State the core invariant in one clear sentence** before naming any struct or symbol (`A replacement session never starts until the prior harness's CLI process exits`).
 2. **Trace the happy path** across two actors on a clean timeline.
 3. **Introduce faults one by one:** crash mid-write, delayed `SIGKILL` reaper, clock skew, or concurrent CLI invocations, showing how the state machine handles each fault.
 

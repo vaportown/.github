@@ -141,6 +141,26 @@ class EditorialGuidesTest(unittest.TestCase):
         docs = (ROOT / "DOCUMENTATION_GUIDELINES.md").read_text(encoding="utf-8")
         self.assertIn("STYLE.md#step-down-the-three-altitude-ladder", docs)
 
+    def test_guides_name_a_harness_and_a_session(self):
+        menu = (ROOT / "CLI_MENU_STYLE.md").read_text(encoding="utf-8")
+        nouns = {}
+        for line in menu.splitlines():
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if line.startswith("|") and len(cells) == 3:
+                nouns[cells[0]] = (cells[1], cells[2])
+        harness = nouns["AI subscription set up on this machine"]
+        self.assertEqual(harness[0], "`harness`")
+        self.assertIn("account", harness[1])
+        self.assertEqual(nouns["Login at the provider that a harness uses"][0], "`account`")
+        session = nouns["Conversation with a harness"]
+        self.assertEqual(session[0], "`session`")
+        self.assertIn("task", session[1])
+        for stale in ("Hold account", "Remove account", "Import accounts", "Rotate account", "your accounts"):
+            self.assertNotIn(stale, menu)
+        messaging = (ROOT / "MESSAGING.md").read_text(encoding="utf-8")
+        self.assertIn("Use `harness`, `session`, `profile`, and `snapshot`", messaging)
+        self.assertNotIn("signed-in accounts", messaging)
+
     def test_zero_self_grading_calm_or_honest_outside_banned_list(self):
         for name in EDITORIAL_GUIDES:
             lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
