@@ -310,14 +310,17 @@ jobs:
       # GitHub scopes caches by ref: a tag run reads entries saved by the default
       # branch or by the same tag, never by a pull request. A miss builds in full.
       - name: Restore compiled dependencies
+        id: build_cache
         if: ${{ steps.existing.outputs.published != 'true' && inputs.build_cache_prefix != '' }}
         continue-on-error: true
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: .build
           key: ${{ inputs.build_cache_prefix }}${{ env.XCODE_BUILD }}-${{ hashFiles('Package.swift', 'Package.resolved') }}
-          restore-keys: |
-            ${{ inputs.build_cache_prefix }}${{ env.XCODE_BUILD }}-
+
+      - name: Start clean unless the exact dependency set was restored
+        if: ${{ steps.existing.outputs.published != 'true' && inputs.build_cache_prefix != '' && steps.build_cache.outputs.cache-hit != 'true' }}
+        run: rm -rf .build
 
       - name: Import Developer ID signing certificate
         if: ${{ steps.existing.outputs.published != 'true' }}
@@ -531,10 +534,14 @@ jobs:
           # download URL below. Change it together with SPARKLE_TOOLS_VERSION.
           SPARKLE_TOOLS_SHA256: 09fed60cca507d2dc542c86c22e525598af5483954a5c66366ce039647ec88e9
           GITHUB_REPOSITORY: ${{ github.repository }}
+          BUILD_CACHE_PREFIX: ${{ inputs.build_cache_prefix }}
         run: |
           set -euo pipefail
           sign_update=""
-          if [[ -x ".build/artifacts/sparkle/Sparkle/bin/sign_update" ]]; then
+          # A tool from a restored cache must never receive the private key.
+          if [[ -n "$BUILD_CACHE_PREFIX" ]]; then
+            echo "Using the checksum-pinned Sparkle tools."
+          elif [[ -x ".build/artifacts/sparkle/Sparkle/bin/sign_update" ]]; then
             sign_update=".build/artifacts/sparkle/Sparkle/bin/sign_update"
           elif [[ -d ".build/artifacts" ]]; then
             sign_update="$(find .build/artifacts -name sign_update -type f -perm +111 | head -n 1 || true)"
