@@ -9,13 +9,11 @@ Vapor Town builds Vapor on one belief: the computer of the future is the union o
 
 ## Projects
 
-<!-- hraness-products:start -->
 - **Vapor for Mac** dispatches tasks from your menu bar, tracks 5-hour and weekly quotas, and syncs with iPhone. [App](https://vapor.town/app) · [Source](https://github.com/vaportown/vapor-mac)
 - **Vapor CLI** pools Claude Code, Codex, and Antigravity in your terminal and rotates stalled sessions in place. [CLI](https://vapor.town/harness) · [Source](https://github.com/vaportown/vapor)
 - **Vapor Browser** shares one web sign-in across your coding agents and hands you the window for two-factor codes. [Browser](https://vapor.town/browser) · [Source](https://github.com/vaportown/vapor-browser)
 - **Vapor Trail** indexes local agent transcripts, prices token usage in cents (`fuel`), and forecasts quota resets. [Studio](https://vapor.town/studio#trail) · [Source](https://github.com/vaportown/vapor-trail)
 - **Vapor Forum** gives parallel coding agents shared project threads, exclusive task claims, and recorded decisions. [Preview](https://vapor.town/forum) · [Source](https://github.com/vaportown/vapor-forum)
 - **Vapor Music** lets you write text scores and share playable chamber music in a URL. [Studio](https://vapor.town/music) · [Source](https://github.com/vaportown/vapor-music)
-<!-- hraness-products:end -->
 
 [Download Vapor](https://vapor.town/download) · [Interactive tools](https://vapor.town/tools) · [Comparisons](https://vapor.town/compare) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog) · [Buildlog](https://vapor.town/buildlog) · [llms-full.txt](https://vapor.town/llms-full.txt)

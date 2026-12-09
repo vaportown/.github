@@ -62,7 +62,7 @@ Limits are character ceilings; write shorter lines whenever fewer words carry th
 | --- | --- | --- | --- |
 | `category` | `<= 32` chars, 2 to 4 words | Noun phrase in sentence case, no period, zero `01 //` numbering or slashes. | Hero eyebrow, listing category, App Store subtitle |
 | `tagline` | `<= 60` chars, 5 to 10 words | Complete sentence or verb-led capability statement with one verifiable claim, no product name, no period in H1 display. | Default hero H1, `<title>` suffix, share card, Product Hunt tagline |
-| `short` | `<= 80` chars | Verb or noun phrase with no leading article, no product name, and no trailing period (`{name}: {short}`). | Portfolio cards, sibling cards, CLI bare line 1, Homebrew `desc`, GitHub org profile |
+| `short` | `<= 80` chars | Verb or noun phrase with no leading article, no product name, and no trailing period (`{name}: {short}`). | Portfolio cards, sibling cards, CLI bare line 1, Homebrew `desc` |
 | `meta` | 110 to 160 chars | One or two complete sentences naming the product and one concrete capability or boundary. | `<meta name="description">`, Open Graph description, JSON-LD, GitHub About, npm/Cargo description, `/llms.txt` summary |
 | `medium` | `<= 220` chars (20 to 40 words) | One or two complete sentences: Sentence 1 states user job and outcome; Sentence 2 names the core mechanism or platform scope. | README opening lead, default hero subhead, directory listings |
 | `long` | `<= 1,000` chars (100 to 160 words) | Single paragraph stating the developer problem, what the product does, its mechanism, platform scope, and one concrete proof. | App Store / Chrome Web Store body lead, `/llms.txt` introduction, press kits |
