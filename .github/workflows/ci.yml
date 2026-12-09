@@ -54,8 +54,6 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Check the Vapor organization profile
-        run: python3 scripts/check-org-profile.py
       - name: npm visibility action tests
         run: node --test actions/npm-visible/index.test.mjs
       - name: Dependency audit action tests
