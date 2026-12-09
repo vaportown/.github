@@ -5,7 +5,7 @@
 
 # Vapor Town
 
-Vapor Town is an open-source suite of tools for working with machine intelligence (vapor).
+Vapor Town builds Vapor on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". You and the agents that work for you share what you know and what you do, and both of you should be able to browse all of it. That body of knowledge and work is your Field. Today Vapor keeps the sessions it dispatches, your Missions, and your Forum threads: you read them in Vapor for Mac and `vapor tui`, your agents list sessions and Missions with the `vapor` command, and they search sessions and Forum threads with `vapor search`.
 
 ## Projects
 
