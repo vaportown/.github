@@ -17,8 +17,8 @@ so shells, CI, and existing sessions all receive the same protection.
    explicit override. Do not select the `chrome` channel or search application
    directories as a fallback.
 3. Record the resolved executable and the running browser's version in the
-   verification output. Use a throwaway profile. Preserve the existing host
-   scheduling rules and browser ownership controls.
+   verification output. Use a throwaway profile. Preserve the existing
+   browser ownership controls.
 4. Pass `--mute-audio`. Merge `PaintHolding,MacAppCodeSignClone` into the existing
    `--disable-features` argument, retaining other feature names and using one
    switch. These flags supplement correct provisioning.
@@ -39,19 +39,13 @@ owned automation session must not terminate a browser owned by the user.
 
 ## Signed-in browser recovery
 
-A signed-in Chrome can accumulate state that blocks process custody and
-diagnostics — for example an executable record left dangling by an in-place
-update. When explicit authorization covers the user's browser, restart it
-through the machine's reviewed recovery command (`hra-chrome-restart`,
-scheduled under the `browser-auth` lane) rather than an agent-owned launch.
-
-The command only restarts a Chrome that is already running: it refuses a cold
-launch, sends TERM to the main process so the session can save, waits for a
-clean exit, and relaunches through LaunchServices (`open -a`) so the new
-browser keeps the user's ownership and lifetime. It then verifies that the
-new process's executable record resolves. It never force-kills; a Chrome that
-ignores TERM is reported, not escalated. This recovery path is separate from
-owned automation launches, which still require provisioned browsers.
+A signed-in Chrome can accumulate state that blocks diagnostics, such as an
+executable record left dangling by an in-place update. An agent never
+restarts, signals, or force-kills that browser, and never replaces it with an
+agent-owned launch. Report the state and let the person restart it; the
+restarted browser keeps the person's ownership, profile, and lifetime. This
+path is separate from owned automation launches, which still require
+provisioned browsers.
 
 ## Slopcamera native-runtime exception
 
