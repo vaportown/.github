@@ -50,6 +50,10 @@ on:
         description: Release semver without leading v (e.g. 0.2.0)
         required: true
         type: string
+      existing_tag_source:
+        description: Optional exact commit of a previously created version tag to rebuild from a manual default-branch workflow
+        type: string
+        default: ''
       build_number:
         description: Optional monotonic build number for Sparkle CFBundleVersion
         required: false
@@ -123,8 +127,31 @@ jobs:
       group: macos-swiftpm-release-${{ inputs.app_name }}-v${{ inputs.version }}
       cancel-in-progress: false
     steps:
+      - name: Verify requested recovery source
+        if: ${{ inputs.existing_tag_source != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: v${{ inputs.version }}
+          SOURCE: ${{ inputs.existing_tag_source }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch || "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            echo "::error::Tag recovery must run manually from the default branch."
+            exit 1
+          fi
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Expected a full source commit."; exit 1; }
+          [[ "$(gh api "repos/$REPO/commits/refs/tags/$TAG" --jq .sha)" == "$SOURCE" ]] || {
+            echo "::error::The requested commit does not match the release tag."; exit 1;
+          }
+          [[ "$(gh api "repos/$REPO/compare/$SOURCE...$GITHUB_SHA" --jq .merge_base_commit.sha)" == "$SOURCE" ]] || {
+            echo "::error::The tagged source must belong to default branch history."; exit 1;
+          }
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.existing_tag_source || github.sha }}
           persist-credentials: false
 
       - name: Validate inputs
@@ -165,7 +192,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           TAG: v${{ inputs.version }}
-          BUILD_SHA: ${{ github.sha }}
+          BUILD_SHA: ${{ inputs.existing_tag_source || github.sha }}
           EVENT_NAME: ${{ github.event_name }}
           APP_NAME: ${{ inputs.app_name }}
           VERSION: ${{ inputs.version }}
@@ -217,7 +244,7 @@ jobs:
           published = [r for r in releases if not r["draft"]]
           drafts = sorted((r for r in releases if r["draft"]), key=lambda r: r["id"])
 
-          outputs = {"published": "false"}
+          outputs = {"published": "false", "existing_tag": "true" if tag_commit else "false"}
           if published:
               release = published[0]
               uploaded = {a["name"] for a in release["assets"] if a["state"] == "uploaded"}
@@ -640,7 +667,7 @@ jobs:
           APP_NAME: ${{ inputs.app_name }}
           VERSION: ${{ inputs.version }}
           CHANGELOG_PATH: ${{ inputs.changelog_path }}
-          GITHUB_SHA: ${{ github.sha }}
+          BUILD_SHA: ${{ inputs.existing_tag_source || github.sha }}
         run: |
           set -euo pipefail
           python3 - "$RUNNER_TEMP/release-notes.md" <<'PY'
@@ -651,7 +678,7 @@ jobs:
           app_name = os.environ["APP_NAME"]
           version = os.environ["VERSION"]
           changelog_path = Path(os.environ.get("CHANGELOG_PATH") or "CHANGELOG.md")
-          sha = os.environ["GITHUB_SHA"]
+          sha = os.environ["BUILD_SHA"]
 
           notes = ""
           if changelog_path.is_file():
@@ -719,16 +746,38 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Bind release to the built commit
+        id: release_tag
+        if: ${{ steps.existing.outputs.published != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: v${{ inputs.version }}
+          BUILD_SHA: ${{ inputs.existing_tag_source || github.sha }}
+          EXPECT_TAG: ${{ steps.existing.outputs.existing_tag == 'true' || inputs.existing_tag_source != '' || github.ref_type == 'tag' }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$BUILD_SHA" ]] || { echo "::error::Checkout changed before publication."; exit 1; }
+          present="$(gh api --paginate "repos/$REPO/git/matching-refs/tags/$TAG" \
+            --jq '.[] | select(.ref == "refs/tags/" + env.TAG) | .ref')"
+          if [[ -n "$present" ]]; then
+            [[ "$(gh api "repos/$REPO/commits/refs/tags/$TAG" --jq .sha)" == "$BUILD_SHA" ]] || {
+              echo "::error::The remote tag does not match the build."; exit 1;
+            }
+          elif [[ "$EXPECT_TAG" == true ]]; then
+            echo "::error::The verified release tag disappeared before publication."
+            exit 1
+          else
+            echo "create_at=$BUILD_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish GitHub Release
         if: ${{ steps.existing.outputs.published != 'true' }}
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: v${{ inputs.version }}
-          # Create the tag at the commit this job built, not at the default
-          # branch head when the release is published. GitHub ignores it when
-          # the tag already exists; the existing-release check above fails
-          # the job if that tag points at a different commit.
-          target_commitish: ${{ github.sha }}
+          # Existing tags already select their commit. Request tag creation only when needed.
+          target_commitish: ${{ steps.release_tag.outputs.create_at }}
           name: ${{ inputs.app_name }} v${{ inputs.version }}
           body_path: ${{ runner.temp }}/release-notes.md
           files: ${{ steps.assets.outputs.files }}
