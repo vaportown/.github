@@ -771,6 +771,32 @@ jobs:
             echo "create_at=$BUILD_SHA" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Preserve the latest stable release during recovery
+        id: latest
+        if: ${{ steps.existing.outputs.published != 'true' && inputs.existing_tag_source != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: v${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$REPO/releases/latest" --jq .tag_name)"
+          python3 - "$TAG" "$current" <<'PYTHON'
+          import os, re, sys
+
+          def stable_version(tag):
+              match = re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag)
+              return tuple(map(int, match.groups())) if match else None
+
+          candidate, current = map(stable_version, sys.argv[1:])
+          # An older recovery must not replace the existing default download. When
+          # advancing a stable tag, let GitHub order concurrent releases by version
+          # and commit date instead of forcing this particular draft to be latest.
+          policy = "legacy" if candidate and current and candidate > current else "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("make_latest=" + policy, file=output)
+          PYTHON
+
       - name: Publish GitHub Release
         if: ${{ steps.existing.outputs.published != 'true' }}
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
@@ -778,6 +804,7 @@ jobs:
           tag_name: v${{ inputs.version }}
           # Existing tags already select their commit. Request tag creation only when needed.
           target_commitish: ${{ steps.release_tag.outputs.create_at }}
+          make_latest: ${{ steps.latest.outputs.make_latest }}
           name: ${{ inputs.app_name }} v${{ inputs.version }}
           body_path: ${{ runner.temp }}/release-notes.md
           files: ${{ steps.assets.outputs.files }}

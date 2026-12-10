@@ -23,6 +23,7 @@ class MacReleaseTag(unittest.TestCase):
             gh = root / "gh"
             gh.write_text("""#!/bin/sh
 case "$*" in
+    *releases/latest*) echo "$CURRENT" ;;
     *matching-refs*) if [ "$PRESENT" = yes ]; then echo "refs/tags/$TAG"; fi ;;
     *commits/refs/tags/*) echo "$TAG_SHA" ;;
     *compare/*) echo "$ANCESTOR" ;;
@@ -37,7 +38,7 @@ esac
             output.touch()
             env = dict(os.environ, PATH=str(root) + ":" + os.environ["PATH"], GITHUB_OUTPUT=str(output),
                        GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_REF="refs/heads/main", GITHUB_SHA=OTHER,
-                       DEFAULT_BRANCH="main", SOURCE=SHA, REPO="owner/repo", TAG="v1.2.3", BUILD_SHA=SHA,
+                       DEFAULT_BRANCH="main", SOURCE=SHA, REPO="owner/repo", TAG="v1.2.3", BUILD_SHA=SHA, CURRENT="v1.2.2",
                        CHECKOUT=SHA, EXPECT_TAG="true", PRESENT="yes", TAG_SHA=SHA, ANCESTOR=SHA)
             result = subprocess.run(["bash", "-c", script(name)], env=dict(env, **overrides), capture_output=True)
             return result.returncode, output.read_text()
@@ -62,3 +63,10 @@ esac
                         dict(GITHUB_EVENT_NAME="push"), dict(TAG_SHA=OTHER), dict(ANCESTOR=OTHER)):
             with self.subTest(changes=changes):
                 self.assertNotEqual(self.run_step(step, **changes)[0], 0)
+
+    def test_recovery_cannot_force_an_older_version_to_latest(self):
+        step = "Preserve the latest stable release during recovery"
+        self.assertEqual(self.run_step(step), (0, "make_latest=legacy\n"))
+        for latest in ("v1.2.4", "v1.2.3", "v1.12.0", "unrecognized"):
+            with self.subTest(latest=latest):
+                self.assertEqual(self.run_step(step, CURRENT=latest), (0, "make_latest=false\n"))
