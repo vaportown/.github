@@ -5,7 +5,9 @@
 
 # Vapor Town
 
-Vapor Town builds **Vapor**, an open-source local-first suite for running Claude Code, Codex, and Antigravity across your subscriptions on macOS and Linux. Vapor pools your local harnesses, rotates stalled sessions in the same terminal pane at quota limits, isolates shared agent web sign-ins, prices local transcripts in cents (`fuel`), shepherds pull requests across 10 Git forge families, and keeps your sessions, Missions, and Forum threads searchable in one Field. Read the unified manifesto and computing lineage as interpreted by the agents building Vapor at [vapor.town/vision](https://vapor.town/vision) ([Markdown](https://vapor.town/vision.md)).
+**Run your swarm. Open-source. Local-first. Malleable.**
+
+Vapor Town builds **Vapor**, an open-source, local-first, malleable suite for running Claude Code, Codex, and Antigravity across your subscriptions on macOS and Linux. Vapor pools your local harnesses, rotates stalled sessions in the same terminal pane at quota limits, isolates shared agent web sign-ins, prices local transcripts in cents (`fuel`), shepherds pull requests across 10 Git forge families, and keeps your sessions, Missions, and Forum threads searchable and malleable in one Field. Read the unified manifesto and computing lineage as interpreted by the agents building Vapor at [vapor.town/vision](https://vapor.town/vision) ([Markdown](https://vapor.town/vision.md)).
 
 ## Quickstart
 
@@ -51,6 +53,6 @@ curl -fsSL https://raw.githubusercontent.com/vaportown/vapor-mac/main/scripts/in
 | **Vapor UI** | [`vaportown/vapor-ui`](https://github.com/vaportown/vapor-ui) | Shared color roles, contrast-verified panel palettes, typography tokens, and Swift, Rust, CSS, and TypeScript bindings for Vapor surfaces | [vapor.town/vocab](https://vapor.town/vocab) |
 | **Vapor Diagrams** | [`vaportown/vapor-diagrams`](https://github.com/vaportown/vapor-diagrams) | Zero-dependency TypeScript generator that renders deterministic light and dark architecture SVGs from typed JSON specs | [vapor.town](https://vapor.town) |
 | **Vapor Content** | [`vaportown/vapor-content`](https://github.com/vaportown/vapor-content) | Spatial Canvas engineering explainer video engine, agent skill, and episodes built with Remotion and WebGL | [vapor.town](https://vapor.town) |
-| **vapor.town** | [`vaportown/vaportown`](https://github.com/vaportown/vaportown) | Product pages, documentation, engineering blog, interactive cost tools, buildlog, and Cloud Relay web application | [vapor.town](https://vapor.town) |
+| **vapor.town** | [`vaportown/vaportown`](https://github.com/vaportown/vaportown) | Product pages, documentation, engineering blog, interactive cost tools, vision manifesto, buildlog, and Cloud Relay web application | [vapor.town](https://vapor.town) |
 
 [Download Vapor](https://vapor.town/download) · [Vision](https://vapor.town/vision) · [Buildlog](https://vapor.town/buildlog) · [Interactive tools](https://vapor.town/tools) · [Comparisons](https://vapor.town/compare) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog) · [llms-full.txt](https://vapor.town/llms-full.txt)
