@@ -35,9 +35,14 @@ Cite one only when the product directly extends the idea, and verify author, tit
 | Man-computer symbiosis | J. C. R. Licklider, "Man-Computer Symbiosis," *IRE Transactions on Human Factors in Electronics*, March 1960 | pairs human judgment and machine execution on one shared task |
 | Augmenting human intellect | Douglas Engelbart, "Augmenting Human Intellect: A Conceptual Framework," Stanford Research Institute, October 1962 | builds high-bandwidth interactive instruments for technical work |
 | Personal dynamic media | Alan Kay and Adele Goldberg, "Personal Dynamic Media," *Computer*, March 1977 | turns the computer into an inspectable, malleable medium |
+| Direct constraint manipulation | Ivan E. Sutherland, "Sketchpad: A Man-Machine Graphical Communication System," *AFIPS Spring Joint Computer Conference*, May 1963 | edits visual structure and explicit constraints together |
+| Homebrew personal computing | Gordon French and Fred Moore, *Homebrew Computer Club Newsletter*, Issue 1, March 15, 1975 | keeps schematics, local tools, and software open to builders |
 | Composable CLI tools | M. D. McIlroy, E. N. Pinson, and B. A. Tague, "UNIX Time-Sharing System: Foreword," *Bell System Technical Journal*, July-August 1978 | exposes narrow, scriptable command-line primitives |
-| Universal linked documents | Tim Berners-Lee, "Information Management: A Proposal," CERN, March 1989 | addresses state and documents cleanly by URL |
+| Universal linked documents | Tim Berners-Lee, "Information Management: A Proposal," CERN, March 1989 | addresses state and documents directly by URL |
+| Local-first ownership | Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan, "Local-first software," *ACM SIGPLAN Onward*, October 2019 | stores primary state on local disk with optional peer sync |
 | Working in public | Nadia Eghbal, *Working in Public*, Stripe Press, 2020 | ships open-source software and verified engineering notes |
+
+The unified Vapor manifesto and intellectual lineage live at [vapor.town/vision](https://vapor.town/vision) and [vapor.town/vision.md](https://vapor.town/vision.md), maintained on the Mission substrate alongside [vapor.town/buildlog](https://vapor.town/buildlog).
 
 ## Canonical names
 
