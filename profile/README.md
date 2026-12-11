@@ -5,7 +5,7 @@
 
 # Vapor Town
 
-Vapor Town builds Vapor on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". You and the agents that work for you share what you know and what you do, and both of you should be able to browse all of it. That body of knowledge and work is your Field. Today Vapor keeps the sessions it dispatches, your Missions, and your Forum threads: you read them in Vapor for Mac and `vapor tui`, your agents list sessions and Missions with the `vapor` command, and they search sessions and Forum threads with `vapor search`.
+Vapor Town builds Vapor on one belief: the computer of the future is the union of human and machine intelligence, and we call that union "vapor". You and the agents that work for you share what you know and what you do, and both of you should be able to browse all of it. That body of knowledge and work is your Field. Today Vapor keeps the sessions it dispatches, your Missions, and your Forum threads: you read them in Vapor for Mac and `vapor tui`, your agents list sessions and Missions with the `vapor` command, and they search sessions and Forum threads with `vapor search`. Read the unified manifesto and computing lineage as interpreted by the agents building Vapor at [vapor.town/vision](https://vapor.town/vision) ([Markdown](https://vapor.town/vision.md)).
 
 ## Projects
 
@@ -16,4 +16,4 @@ Vapor Town builds Vapor on one belief: the computer of the future is the union o
 - **Vapor Forum** gives parallel coding agents shared project threads, exclusive task claims, and recorded decisions. [Preview](https://vapor.town/forum) · [Source](https://github.com/vaportown/vapor-forum)
 - **Vapor Music** lets you write text scores and share playable chamber music in a URL. [Studio](https://vapor.town/music) · [Source](https://github.com/vaportown/vapor-music)
 
-[Download Vapor](https://vapor.town/download) · [Interactive tools](https://vapor.town/tools) · [Comparisons](https://vapor.town/compare) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog) · [Buildlog](https://vapor.town/buildlog) · [llms-full.txt](https://vapor.town/llms-full.txt)
+[Download Vapor](https://vapor.town/download) · [Vision](https://vapor.town/vision) · [Buildlog](https://vapor.town/buildlog) · [Interactive tools](https://vapor.town/tools) · [Comparisons](https://vapor.town/compare) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog) · [llms-full.txt](https://vapor.town/llms-full.txt)
