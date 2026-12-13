@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "cases": {
+    "guide.admit": {
+      "repository": "vapor",
+      "path": "crates/vapor-core/src/rotation.rs",
+      "before": "effects.push(RotationEffect::CheckOriginalBeforeStop);",
+      "after": "return (effects, trace);",
+      "expect": ["guide.rotation"]
+    },
+    "guide.withdraw": {
+      "repository": "vapor",
+      "path": "crates/vapor-core/src/rotation.rs",
+      "before": "if must_withdraw {",
+      "after": "if !must_withdraw {",
+      "expect": ["guide.rotation"]
+    },
+    "guide.progress": {
+      "repository": "vapor",
+      "path": "crates/vapor-core/src/rotation.rs",
+      "before": "*transcript_advanced || *quota_renewed",
+      "after": "*quota_renewed",
+      "expect": ["guide.rotation"]
+    },
+    "guide.advance": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "&& active.native_progress == progress",
+      "after": "&& active.native_progress != progress",
+      "expect": ["guide.rotation"]
+    },
+    "guide.readiness": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "Some(rep) => rep.ready_for_swap()?,",
+      "after": "Some(_) => true,",
+      "expect": ["guide.rotation"]
+    },
+    "guide.stop": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "active.kill_and_reap();",
+      "after": "drop(active);",
+      "expect": ["guide.rotation"]
+    },
+    "guide.control": {
+      "repository": "vapor",
+      "path": "crates/vapor-core/src/rotation.rs",
+      "before": "deduplicate by ID",
+      "after": "filter repeated IDs",
+      "expect": []
+    },
+    "session.agy": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/command.rs",
+      "before": "\"agy\" | \"antigravity\" => Ok(Command::RunProvider {",
+      "after": "\"desktop\" => Ok(Command::RunProvider {",
+      "expect": ["profile.session"]
+    },
+    "session.claude": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "Some(\"Claude usage limit reached\")",
+      "after": "None",
+      "expect": ["profile.session"]
+    },
+    "session.codex": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "Some(\"Codex usage limit reached\")",
+      "after": "None",
+      "expect": ["profile.session"]
+    },
+    "session.rollout": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "let transcript_limit = if active.provider == ProviderKind::Codex",
+      "after": "let transcript_limit = if true",
+      "expect": ["profile.session"]
+    },
+    "session.terminal": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "*active = replacement;",
+      "after": "drop(replacement);",
+      "expect": ["profile.session"]
+    },
+    "session.control": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/command.rs",
+      "before": "\"workflow\" => Ok(Command::Workflow(iter.collect())),",
+      "after": "\"new\" => Ok(Command::Workflow(iter.collect())),",
+      "expect": []
+    },
+    "install.repo": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "REPO=\"vaportown/vapor\"",
+      "after": "REPO=\"vaportown/vapor-ui\"",
+      "expect": ["profile.install"]
+    },
+    "install.default": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "VAPOR_INSTALL_DIR:-$HOME/.local/bin",
+      "after": "VAPOR_INSTALL_DIR:-/opt/bin",
+      "expect": ["profile.install"]
+    },
+    "install.apple": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "Darwin/arm64) fits=",
+      "after": "Darwin/x86_64) fits=",
+      "expect": ["profile.install"]
+    },
+    "install.linux": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "Linux/x86_64) fits=",
+      "after": "Linux/i686) fits=",
+      "expect": ["profile.install"]
+    },
+    "install.arm": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "Linux/aarch64 | Linux/arm64) fits=",
+      "after": "Linux/armv7l) fits=",
+      "expect": ["profile.install"]
+    },
+    "install.helpers": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "for name in vapor vapord vapor-plugin-host \"$trail_name\"; do",
+      "after": "for name in vapor vapord \"$trail_name\"; do",
+      "expect": ["profile.install"]
+    },
+    "install.publish": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "mv -f \"$stage_dir/vapor\" \"$INSTALL_DIR/vapor\"",
+      "after": "mv -f \"$stage_dir/vapor\" \"$INSTALL_DIR/gui\"",
+      "expect": ["profile.install"]
+    },
+    "install.control": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "Open the live pool TUI",
+      "after": "Open the terminal view",
+      "expect": []
+    },
+    "land.route": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/command.rs",
+      "before": "\"land\" => Ok(Command::Land(iter.collect())),",
+      "after": "\"ship\" => Ok(Command::Land(iter.collect())),",
+      "expect": ["profile.land"]
+    },
+    "land.discovery": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "\"--forges\" | \"forges\" => forges = true,",
+      "after": "\"forges\" => forges = true,",
+      "expect": ["profile.land"]
+    },
+    "land.columns": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "row.land_merge_and_recall,",
+      "after": "row.prs_discovery,",
+      "expect": ["profile.land"]
+    },
+    "land.parse": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "\"--no-merge\" => no_merge = true,",
+      "after": "\"--no-merge\" => no_merge = false,",
+      "expect": ["profile.land"]
+    },
+    "land.watch": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "merge: !no_merge,",
+      "after": "merge: no_merge,",
+      "expect": ["profile.land"]
+    },
+    "land.upgrade": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "upgrade_merge: explicit_merge,",
+      "after": "upgrade_merge: no_merge,",
+      "expect": ["profile.land"]
+    },
+    "land.send-upgrade": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "if upgrade_merge {",
+      "after": "if true {",
+      "expect": ["profile.land"]
+    },
+    "land.command": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "command.args([\"pr\", \"view\"]);",
+      "after": "command.args([\"pr\", \"list\"]);",
+      "expect": ["profile.land"]
+    },
+    "land.lookup": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "let (r, n, url) = view(None).await?;",
+      "after": "let (r, n, url) = view(Some(1)).await?;",
+      "expect": ["profile.land"]
+    },
+    "land.send": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "\"merge\": merge,",
+      "after": "\"merge\": true,",
+      "expect": ["profile.land"]
+    },
+    "land.outside": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "(None, None) => Err(OUTSIDE.into()),",
+      "after": "(None, None) => Ok((None, None)),",
+      "expect": ["profile.land"]
+    },
+    "land.daemon": {
+      "repository": "vapor",
+      "path": "crates/vapord/src/landing.rs",
+      "before": "merge: req.merge,",
+      "after": "merge: true,",
+      "expect": ["profile.land"]
+    },
+    "land.daemon-upgrade": {
+      "repository": "vapor",
+      "path": "crates/vapord/src/landing.rs",
+      "before": "upgrade_merge: req.upgrade_merge,",
+      "after": "upgrade_merge: true,",
+      "expect": ["profile.land"]
+    },
+    "land.state": {
+      "repository": "vapor",
+      "path": "crates/vapor-core/src/landing.rs",
+      "before": "} else if !self.merge {",
+      "after": "} else if self.merge {",
+      "expect": ["profile.land"]
+    },
+    "land.control": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/land_cli.rs",
+      "before": "const CANCEL_WAIT: Duration = Duration::from_secs(45);",
+      "after": "const CANCEL_WAIT: Duration = Duration::from_secs(60);",
+      "expect": []
+    },
+    "trail.launch": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/command.rs",
+      "before": "\"trail\" => Ok(Command::Trail(iter.collect())),",
+      "after": "\"ledger\" => Ok(Command::Trail(iter.collect())),",
+      "expect": ["profile.trail"]
+    },
+    "trail.args": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/trail.rs",
+      "before": "cmd.args(args);",
+      "after": "cmd.arg(\"status\");",
+      "expect": ["profile.trail"]
+    },
+    "trail.helper": {
+      "repository": "vapor",
+      "path": "crates/vapor-providers/src/trail.rs",
+      "before": "vapor-trail-0.6.6",
+      "after": "vapor-trail-0.7.0",
+      "expect": ["profile.trail"]
+    },
+    "trail.release": {
+      "repository": "vapor",
+      "path": ".github/workflows/release-build.yml",
+      "before": "bash scripts/stage-trail.sh \"$STAGE\" \"$TARGET\"",
+      "after": "true",
+      "expect": ["profile.trail"]
+    },
+    "trail.version": {
+      "repository": "vapor",
+      "path": "scripts/stage-trail.sh",
+      "before": "version=0.6.6",
+      "after": "version=0.7.0",
+      "expect": ["profile.trail"]
+    },
+    "trail.install": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "cp \"$extract_dir/$trail_name\" \"$programs/$trail_name\"",
+      "after": "true",
+      "expect": ["profile.trail"]
+    },
+    "trail.control": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/trail.rs",
+      "before": "advice = VaporClient::from_env()?",
+      "after": "advice = VaporClient::from_test()?",
+      "expect": []
+    },
+    "profile.install": {
+      "path": "profile/README.md",
+      "before": "main/scripts/install.sh",
+      "after": "main/scripts/setup.sh",
+      "expect": ["profile.install"]
+    },
+    "profile.forges": {
+      "path": "profile/README.md",
+      "before": "land --forges",
+      "after": "land --list",
+      "expect": ["profile.land"]
+    },
+    "profile.tap": {
+      "path": "profile/README.md",
+      "before": "brew install vaportown/tap/cumulus",
+      "after": "brew install cumulus",
+      "expect": ["profile.demo"]
+    },
+    "profile.demo": {
+      "path": "profile/README.md",
+      "before": "cumulus demo",
+      "after": "cumulus check",
+      "expect": ["profile.demo"]
+    },
+    "names.style": {
+      "path": "STYLE.md",
+      "before": "`` `cumulus` ``, `` `vlint` ``",
+      "after": "`` `cumulus` ``",
+      "expect": ["profile.tools"]
+    },
+    "names.voice": {
+      "path": "WRITING.md",
+      "before": "`cumulus`, `vlint`",
+      "after": "`cumulus`, `lint`",
+      "expect": ["profile.tools"]
+    },
+    "names.readme": {
+      "path": "README_GUIDELINES.md",
+      "before": "| Developer tool (`Cumulus`, `vapor-spec`, `vlint`)",
+      "after": "| Developer tool (`Cumulus`, `vlint`)",
+      "expect": ["profile.tools"]
+    },
+    "names.catalog": {
+      "path": "MESSAGING.md",
+      "before": "`VAPOR-SPEC`, `VLINT`",
+      "after": "`VAPOR-SPEC`, `LINT`",
+      "expect": ["profile.tools"]
+    },
+    "names.command": {
+      "path": "MESSAGING.md",
+      "before": "`cumulus`, `vlint`",
+      "after": "`cumulus`, `lint`",
+      "expect": ["profile.tools"]
+    },
+    "names.control": {
+      "path": "MESSAGING.md",
+      "before": "retired historical names",
+      "after": "earlier names",
+      "expect": []
+    },
+    "names.other": {
+      "path": "README_GUIDELINES.md",
+      "before": "120 Hz & architecture proof",
+      "after": "architecture proof",
+      "expect": []
+    },
+    "doc.guide.order": {
+      "kind": "document",
+      "path": "STYLE.md",
+      "before": "then rechecks the original session before stopping it",
+      "after": "then stops the original session",
+      "expect": ["guide.rotation"]
+    },
+    "doc.guide.condition": {
+      "kind": "document",
+      "path": "README_GUIDELINES.md",
+      "before": "If work has resumed",
+      "after": "If work has stopped",
+      "expect": ["guide.rotation"]
+    },
+    "doc.guide.condition-control": {
+      "kind": "document",
+      "path": "README_GUIDELINES.md",
+      "before": "Put formal receipts in Step 6",
+      "after": "Put proofs in Step 6",
+      "expect": []
+    },
+    "doc.guide.style-control": {
+      "kind": "document",
+      "path": "STYLE.md",
+      "before": "resets in 44m",
+      "after": "resets in 20m",
+      "expect": []
+    },
+    "doc.guide.labels": {
+      "kind": "document",
+      "path": "WRITING.md",
+      "before": "`cumulus`, `vlint`",
+      "after": "`cumulus`, `lint`",
+      "expect": ["profile.tools"]
+    },
+    "doc.guide.name-control": {
+      "kind": "document",
+      "path": "WRITING.md",
+      "before": "**Knowledge-base notes**",
+      "after": "**Developer notes**",
+      "expect": []
+    },
+    "doc.guide.shape": {
+      "kind": "document",
+      "path": "README_GUIDELINES.md",
+      "before": "`Vapor Music`, `Cumulus`",
+      "after": "`Vapor Music`, `Clouds`",
+      "expect": ["profile.tools"]
+    },
+    "doc.guide.shape-control": {
+      "kind": "document",
+      "path": "README_GUIDELINES.md",
+      "before": "120 Hz & architecture proof",
+      "after": "architecture proof",
+      "expect": []
+    },
+    "doc.guide.catalog": {
+      "kind": "document",
+      "path": "MESSAGING.md",
+      "before": "`VAPOR-SPEC`, `VLINT`",
+      "after": "`VAPOR-SPEC`, `LINT`",
+      "expect": ["profile.tools"]
+    },
+    "doc.guide.catalog-control": {
+      "kind": "document",
+      "path": "MESSAGING.md",
+      "before": "retired historical names",
+      "after": "earlier names",
+      "expect": []
+    },
+    "doc.guide.command": {
+      "kind": "document",
+      "path": "STYLE.md",
+      "before": "`` `cumulus` ``, `` `vlint` ``",
+      "after": "`` `cumulus` ``",
+      "expect": ["profile.tools"]
+    },
+    "doc.guide.command-control": {
+      "kind": "document",
+      "path": "STYLE.md",
+      "before": "GitHub org & web domain",
+      "after": "GitHub organization & domain",
+      "expect": []
+    },
+    "doc.session.limit": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "When Claude Code or Codex hits a quota limit",
+      "after": "When any harness hits a quota limit",
+      "expect": ["profile.session"]
+    },
+    "doc.session.platform": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "on macOS or Linux",
+      "after": "on macOS, Linux, or Windows",
+      "expect": ["profile.session"]
+    },
+    "doc.install.os": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "x86-64 or ARM64 Linux",
+      "after": "x86-64 Linux",
+      "expect": ["profile.install"]
+    },
+    "doc.install.directory": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "~/.local/bin",
+      "after": "/usr/local/bin",
+      "expect": ["profile.install"]
+    },
+    "doc.install.url": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "main/scripts/install.sh",
+      "after": "main/scripts/setup.sh",
+      "expect": ["profile.install"]
+    },
+    "doc.land.flag": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "land --forges",
+      "after": "land --list",
+      "expect": ["profile.land"]
+    },
+    "doc.land.path": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "$HOME/.local/bin/vapor",
+      "after": "$HOME/bin/vapor",
+      "expect": ["profile.land"]
+    },
+    "doc.land.watch": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "land --no-merge",
+      "after": "land --merge",
+      "expect": ["profile.land"]
+    },
+    "doc.land.github": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "gh pr view",
+      "after": "gh pr list",
+      "expect": ["profile.land"]
+    },
+    "doc.land.command-control": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "## See which forges support your workflow",
+      "after": "## See which hosts support your workflow",
+      "expect": []
+    },
+    "doc.demo.tap": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "brew install vaportown/tap/cumulus",
+      "after": "brew install vaportown/tap/cumulus --quiet",
+      "expect": ["profile.demo"]
+    },
+    "doc.demo.command": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "cumulus demo",
+      "after": "cumulus demo --json",
+      "expect": ["profile.demo"]
+    },
+    "doc.demo.count": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "flags two passages",
+      "after": "flags all passages",
+      "expect": ["profile.demo"]
+    },
+    "doc.demo.platform": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "Homebrew on Linux",
+      "after": "Homebrew on Windows",
+      "expect": ["profile.demo"]
+    },
+    "doc.tools.cumulus": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "file, a range of lines, or a JSON field",
+      "after": "file, a range of lines, or a CSS property",
+      "expect": ["profile.tools"]
+    },
+    "doc.tools.spec": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "shared glossary and behavior specs",
+      "after": "binary package registry",
+      "expect": ["profile.tools"]
+    },
+    "doc.tools.vlint": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "at different widths",
+      "after": "at one width",
+      "expect": ["profile.tools"]
+    },
+    "doc.tools.destination": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "https://vapor.town/vlint",
+      "after": "https://vapor.town/lint",
+      "expect": ["profile.tools"]
+    },
+    "doc.tools.heading-control": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "| What changed | Tool |",
+      "after": "| Change | Tool |",
+      "expect": []
+    },
+    "doc.trail.args": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "vapor trail --help",
+      "after": "vapor trail --usage",
+      "expect": ["profile.trail"]
+    },
+    "doc.trail.price": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "local session costs",
+      "after": "monthly invoices",
+      "expect": ["profile.trail"]
+    },
+    "doc.projects.profile": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "Launch sessions there with Rex.",
+      "after": "Launch sessions there without Rex.",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.music": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "https://vapor.town/music",
+      "after": "https://vapor.town/score",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.license": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "blob/main/LICENSE",
+      "after": "blob/main/NOTICE",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.links": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "https://vapor.town/llms-full.txt",
+      "after": "https://vapor.town/llms.txt",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.heading-control": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "| Project | What you can do |",
+      "after": "| Project | Job |",
+      "expect": []
+    }
+  }
+}
