@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "documents": ["profile/README.md", "STYLE.md", "WRITING.md", "README_GUIDELINES.md", "MESSAGING.md"],
+  "claims": {
+    "profile.tools": {
+      "statement": "The developer tools are Cumulus, vapor-spec, and vlint.",
+      "sources": [
+        {"path": "profile/README.md", "line": "brew install vaportown/tap/cumulus"},
+        {"path": "profile/README.md", "line": "cumulus demo"},
+        {"path": "STYLE.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "WRITING.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "README_GUIDELINES.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "MESSAGING.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "[Cumulus](https://vapor.town/cumulus)"},
+        {"path": "profile/README.md", "quote": "[vapor-spec](https://github.com/vaportown/vapor-spec)"},
+        {"path": "profile/README.md", "quote": "[vlint](https://vapor.town/vlint)"},
+        {"path": "profile/README.md", "quote": "Removing Linux from a sample release list"}
+      ],
+      "mentions": ["`VLINT`", "`vlint`", "`cumulus`", "vapor.town/developers", "github.com/vaportown/vlint", "github.com/vaportown/cumulus"],
+      "maxAgeDays": 180,
+      "review": "Compare the three names, repositories, and example commands with vapor.town/developers. Follow each link and run cumulus demo. Check the prose and binary spellings in all four guides before syncing them."
+    }
+  }
+}

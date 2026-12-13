@@ -1,0 +1,8 @@
+{
+  "profile.tools": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The developer tools page, project READMEs, and naming guides agree on Cumulus, vapor-spec, and vlint. All 33 profile URLs returned 200. Cumulus 0.2.0 demo identified README.md line 2 and install.md line 4. The tap installation passed on macOS and Linux in homebrew-tap run 49040860059.",
+    "fingerprint": "eb34652b9c7a1df70b3268156660110e7a1289756f4ba838e40925d1ecce7da9"
+  }
+}
