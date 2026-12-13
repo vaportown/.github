@@ -13,6 +13,9 @@ block by block, following the applicability rules in that file:
 
   hraness-delivery, hraness-public-copy   every repository
   browser-automation  every repository, entirely within the first 16 KiB
+  hraness-vapor     Vapor projects, including Cumulus and vlint. For a local
+                    checkout with a custom directory name, request this block
+                    explicitly with --path . --block hraness-vapor.
   hraness-ci        every repository with files in .github/workflows
   hraness-releases  every repository that has published a GitHub Release
   hraness-launch    every repository that carries hraness-articles
@@ -75,6 +78,8 @@ def required(name: str, present: dict[str, str], facts: dict[str, bool | None]) 
     """True: the block must be present. False: not applicable. None: check only when present."""
     if name in ALWAYS:
         return True
+    if name == "hraness-vapor":
+        return facts.get("vapor")
     if name == "hraness-ci":
         return facts.get("workflows")
     if name == "hraness-releases":
@@ -94,12 +99,14 @@ def compare(canonical: dict[str, str], agents_md: str | None, facts: dict[str, b
         need = required(name, present, facts)
         if name in present:
             status[name] = "ok" if present[name] == text else "drift"
-            if name == "browser-automation" and status[name] == "ok":
-                match = BROWSER.search(agents_md)
-                if match is None or len(agents_md[:match.end()].encode("utf-8")) > DEVIN_INSTRUCTION_BYTES:
+            if name in ("browser-automation", "hraness-vapor") and status[name] == "ok":
+                end = f"<!-- {name}:end -->"
+                if agents_md.count(f"<!-- {name}:start -->") != 1 or agents_md.count(end) != 1:
+                    status[name] = "drift"
+                elif len(agents_md[:agents_md.index(end) + len(end)].encode("utf-8")) > DEVIN_INSTRUCTION_BYTES:
                     status[name] = "late"
         else:
-            markers = name == "browser-automation" and ("<!-- browser-automation:start -->" in agents_md or "<!-- browser-automation:end -->" in agents_md)
+            markers = f"<!-- {name}:start -->" in agents_md or f"<!-- {name}:end -->" in agents_md
             status[name] = "drift" if markers else ("missing" if need else "n/a")
     return status
 
@@ -176,6 +183,11 @@ def main(argv: list[str] | None = None) -> int:
         results = {}
         for kind, target in targets:
             text, facts = local_target(Path(target)) if kind == "path" else remote_target(target)
+            repo = (Path(target).resolve().name if kind == "path" else target.rsplit("/", 1)[-1]).casefold()
+            facts["vapor"] = (
+                repo in ("vapor", "vaportown", "cumulus", "vlint") or repo.startswith("vapor-")
+                or (kind == "path" and "hraness-vapor" in a.block)
+            )
             results[target] = {"agents_md": text is not None, "blocks": compare(canonical, text, facts)}
     except RuntimeError as error:
         print(f"sync-agent-blocks: {error}", file=sys.stderr)
