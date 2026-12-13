@@ -16,7 +16,9 @@ curl -fsSL https://raw.githubusercontent.com/vaportown/vapor/main/scripts/instal
 "$HOME/.local/bin/vapor" land --forges
 ```
 
-The table shows which hosts support discovery, CI checks, merge, and recall. Inside a Vapor session, run `vapor land --no-merge` to watch checks without requesting a merge. It uses `gh pr view` to find the pull request for your branch.
+The table shows which hosts support discovery, checks, merge, and recall. For AWS CodeCommit, the checks column covers approval rules. Look up build results in your CI service.
+
+For a GitHub pull request, run `vapor land --no-merge` inside a Vapor session to watch checks without requesting a merge. Vapor uses `gh pr view` to find the pull request for your branch.
 
 [Download the Mac app](https://vapor.town/download) · [Read the CLI guide](https://vapor.town/docs) · [Check the Vapor license](https://github.com/vaportown/vapor/blob/main/LICENSE)
 

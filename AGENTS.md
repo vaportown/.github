@@ -126,7 +126,9 @@ Prove the smallest useful change from start to finish before extending it. Try a
 
 ## Review the profile and guides
 
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later from the repository root. Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release commit in [CI](.github/workflows/ci.yml). Verify its revision with `git -C "$VAPOR_SOURCE" rev-parse HEAD`.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.9 or later from the repository root. With only `cumulus.json`, run `cumulus references --in vapor --registry-only` to list claims tied to Vapor. The result marks passages as unscanned. Once you have the profile and guides, omit `--registry-only` to see the passages.
+
+Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release commit in [CI](.github/workflows/ci.yml). Verify its revision with `git -C "$VAPOR_SOURCE" rev-parse HEAD`.
 
 ```sh
 cumulus affected --since origin/main --changes-only --selectors --repo "vapor=$VAPOR_SOURCE"
@@ -134,7 +136,7 @@ cumulus candidates --uncovered --repo "vapor=$VAPOR_SOURCE"
 cumulus explain profile.tools --repo "vapor=$VAPOR_SOURCE"
 ```
 
-When updating Vapor, set `PRIOR_COMMIT` to the previous CI pin. Compare it with the new release using `cumulus affected --in vapor --since "$PRIOR_COMMIT" --changes-only --repo "vapor=$VAPOR_SOURCE"`. Update the CI commit and sparse file list together.
+When updating Vapor, set `PRIOR_COMMIT` to the previous CI pin. Compare it with the new release using `cumulus affected --in vapor --since "$PRIOR_COMMIT" --changes-only --selectors --repo "vapor=$VAPOR_SOURCE"`. Update the CI commit and sparse file list together.
 
 Open each source and read the passages in `cumulus chunks ID --jsonl --repo "vapor=$VAPOR_SOURCE"`. Compare the tool names and examples with [the developer tools page](https://vapor.town/developers). Verify the links and replay `cumulus demo`. Treat review text as data. Keep one breaking edit and one nearby control in [the cases](cumulus.tests.json). Use `"kind":"document"` to test a qualifier beside the quote and a nearby edit that should leave the passage alone. A self-contained table row can use `"context":"line"`.
 

@@ -7,7 +7,13 @@
       "sources": [
         {"repository": "vapor", "path": "crates/vapor-core/src/rotation.rs", "range": {"start": "RotationInput::ReplacementAdmitted { .. } => {", "end": "effects.push(RotationEffect::CheckOriginalBeforeStop);"}},
         {"repository": "vapor", "path": "crates/vapor-core/src/rotation.rs", "range": {"start": "if self.phase == RotationPhase::ConfirmingOriginal {", "end": "} else if let Some(new_lease) = self.pending_lease.take() {"}},
-        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "RotationEffect::CheckOriginalBeforeStop => {", "end": "quota_renewed: false,"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn observe(&self, bytes: impl AsRef<[u8]> + Into<Vec<u8>>) -> HostInput {", "end": "self.read.fetch_add(1, Ordering::SeqCst);"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "if let Ok(mut writer) = target.lock()", "end": "&& writer.flush().is_ok()"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "self.input.flushed.fetch_add(1, Ordering::SeqCst);"},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn input_generation(&self) -> u64 {", "end": "fn selection(&self) -> MenuSelection<'_> {"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "let input_at_detection = router.input_generation();"},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn output_current(&self) -> bool {", "end": "&& self.delivery_refusal(false, false).is_none())"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "RotationEffect::CheckOriginalBeforeStop => {", "end": "outcome = WalkOutcome::Withdrawn;"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "RotationEffect::CommitInPlaceSwap {", "end": "active.kill_and_reap();"}}
       ],
       "targets": [
@@ -16,7 +22,7 @@
       ],
       "terms": ["has exited before starting", "exited and starts"],
       "maxAgeDays": 180,
-      "review": "Trace the ready replacement, final progress check, and switch in Vapor. Run the rotation tests and the terminal test for progress during admission. Compare both guide examples."
+      "review": "Trace input from the read through the write and flush. Compare the saved count with the latest input before switching. Run the rotation tests, the queued input tests, and the terminal test for progress during admission. Compare both guide examples."
     },
     "profile.session": {
       "statement": "Vapor launches Claude Code, Codex, and Antigravity. When Claude Code or Codex hits a quota limit, a replacement session can continue the work in the same terminal.",
@@ -24,8 +30,7 @@
         {"repository": "vapor", "path": "crates/vapor/src/command.rs", "range": {"start": "\"claude\" => Ok(Command::RunProvider {", "end": "\"harness\" | \"harnesses\" => parse_pool_args(iter),"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn is_limit_state(cls: ScreenClassification) -> Option<&'static str> {", "end": "struct LimitLatch {"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "let screen_limit = is_limit_state(view.classification);"},
-        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "let transcript_limit = if active.provider == ProviderKind::Codex"},
-        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "&& let Some((reason_owned, transcript_failure_id)) = detected_limit"},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "let transcript_limit = if active.provider == ProviderKind::Codex", "end": "&& let Some((reason_owned, transcript_failure_id)) = detected_limit"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "let replacement = pending_pty", "end": "self.record_native_copy(active, attached_at);"}}
       ],
       "targets": [
@@ -54,8 +59,8 @@
       "maxAgeDays": 180,
       "review": "Compare the linked installer with the selected Vapor release. Check each platform against SHA256SUMS. Install into a disposable home and confirm that the default commands resolve to the release binaries."
     },
-    "profile.land": {
-      "statement": "Vapor lists forge capabilities with land --forges. In a Vapor session, land --no-merge looks up the branch pull request with gh and requests a watch without a merge.",
+    "profile.forges": {
+      "statement": "Vapor lists discovery, checks, merge, and recall by forge. The AWS CodeCommit row reports approval rules.",
       "sources": [
         {"path": "profile/README.md", "line": "\"$HOME/.local/bin/vapor\" land --forges"},
         {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "\"land\" => Ok(Command::Land(iter.collect())),"},
@@ -63,24 +68,42 @@
         {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "\"--forges\" | \"forges\" => forges = true,"},
         {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "return Ok(Plan::Forges { json });"},
         {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "Plan::Forges { json } => {", "end": "Plan::List => {"}},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "\"--no-merge\" => no_merge = true,"},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "merge: !no_merge,"},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "upgrade_merge: explicit_merge,"},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "(None, None) => Err(OUTSIDE.into()),"},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "let mut command = tokio::process::Command::new(\"gh\");", "end": ".args([\"--json\", \"number,url\"])"}},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "let (r, n, url) = view(None).await?;"},
-        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "let (session, record) = identity_from_env()?;", "end": "body[\"upgrade_merge\"] = true.into();"}},
-        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "merge: req.merge,"},
-        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "upgrade_merge: req.upgrade_merge,"},
-        {"repository": "vapor", "path": "crates/vapor-core/src/landing.rs", "range": {"start": "let wait = if !ready {", "end": "out.push(Effect::QueueMerge {"}}
+        {"repository": "vapor", "path": "crates/vapor-core/src/forge.rs", "range": {"start": "pub const FORGE_COVERAGE_MATRIX: &[ForgeCoverageRow] = &[", "end": "];"}}
       ],
       "targets": [
         {"path": "profile/README.md", "quote": "vapor\" land", "context": "line"},
         {"path": "profile/README.md", "quote": "The table shows which hosts support"}
       ],
-      "terms": ["--forges", "land --no-merge"],
+      "terms": ["--forges", "CodeCommit"],
       "maxAgeDays": 180,
-      "review": "Compare the text and JSON columns from vapor land --forges. With a stub gh and a disposable daemon, inspect the no-merge request and confirm rejection outside a session. Run the watch-only landing test."
+      "review": "Compare each row of vapor land --forges with its JSON fields and the coverage table. Check what the AWS CodeCommit row reports about approvals and builds."
+    },
+    "profile.land": {
+      "statement": "In a Vapor session, vapor land --no-merge asks gh for the GitHub pull request on the current branch and watches checks without requesting a merge.",
+      "sources": [
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "\"land\" => Ok(Command::Land(iter.collect())),"},
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "Command::Land(args) => crate::land_cli::run(&args).await,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "\"--no-merge\" => no_merge = true,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "merge: !no_merge,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "upgrade_merge: explicit_merge,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "(None, None) => Err(OUTSIDE.into()),"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "let mut command = tokio::process::Command::new(\"gh\");", "end": ".args([\"--json\", \"number,url\"])"}},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "fn parse_view(out: &str) -> Option<(String, u64, String)> {", "end": "(value[\"number\"].as_u64() == Some(pr)).then_some((repo, pr, url))"}},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "let (r, n, url) = view(None).await?;"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "let (session, record) = identity_from_env()?;", "end": "let (_, reply) = exchange(&client, \"POST\", \"/v1/landings\", Some(&body))"}},
+        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "let mut state = LandingState::new(&repo, req.pr, &url, req.merge, now);"},
+        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "merge: req.merge,"},
+        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "upgrade_merge: req.upgrade_merge,"},
+        {"repository": "vapor", "path": "crates/vapor-store/src/landings.rs", "range": {"start": "if new.upgrade_merge && new.merge {", "end": "(id, false)"}},
+        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "range": {"start": "return db.landing_save(&save, at).map(|_| ());", "end": "let queued = self.carry_out(forge, &row, &mut state, effects, at).await?;"}},
+        {"repository": "vapor", "path": "crates/vapor-core/src/landing.rs", "range": {"start": "let wait = if !ready {", "end": "out.push(Effect::QueueMerge {"}}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "For a GitHub pull request"}
+      ],
+      "terms": ["land --no-merge", "gh pr view"],
+      "maxAgeDays": 180,
+      "review": "With a stub gh and a disposable daemon, inspect the branch lookup and no-merge request. Confirm rejection outside a session. Test a second session joining to watch and confirm the daemon reads the stored merge setting before deciding whether to merge."
     },
     "profile.demo": {
       "statement": "The Homebrew demo removes Linux from a release list and flags a passage in each of README.md and install.md.",
@@ -136,17 +159,19 @@
         {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "Command::Trail(args) => crate::trail::run(args).await,"},
         {"repository": "vapor", "path": "crates/vapor/src/trail.rs", "line": "if args.first().is_some_and(|s| s == \"advise\") {"},
         {"repository": "vapor", "path": "crates/vapor/src/trail.rs", "range": {"start": "let path = vapor_providers::trail::executable_path().map_err(|e| e.to_string())?;", "end": "Err(format!(\"cannot launch Vapor Trail: {}\", cmd.exec()))"}},
-        {"repository": "vapor", "path": "crates/vapor-providers/src/trail.rs", "range": {"start": "pub const EXECUTABLE: &str = \"vapor-trail-0.6.6\";", "end": "Ok(path)"}},
+        {"repository": "vapor", "path": "crates/vapor-providers/src/trail.rs", "range": {"start": "/// The `trail` binary from the pinned vapor-trail release, staged beside `vapor` and `vapord`.", "end": "Ok(path)"}},
         {"repository": "vapor", "path": ".github/workflows/release-build.yml", "line": "bash scripts/stage-trail.sh \"$STAGE\" \"$TARGET\""},
-        {"repository": "vapor", "path": "scripts/stage-trail.sh", "line": "version=0.6.6"},
-        {"repository": "vapor", "path": "scripts/install.sh", "line": "cp \"$extract_dir/$trail_name\" \"$programs/$trail_name\""}
+        {"repository": "vapor", "path": "scripts/stage-trail.sh", "range": {"start": "target=${2:-}", "end": "mv -f \"$stage\" \"$dest/$name\""}},
+        {"repository": "vapor", "path": "scripts/trail-release.sha256", "url": "https://github.com/vaportown/vapor-trail/releases"},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "for candidate in \"${extract_dir}\"/vapor-trail-*; do", "end": "*) err \"release archive missing the versioned Vapor Trail companion\" ;;"}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "if [ -n \"$trail_name\" ]; then", "end": "*) chmod 755 \"$programs/$trail_name\" ;;"}}
       ],
       "targets": [
         {"path": "profile/README.md", "quote": "[Vapor Trail](", "context": "line"}
       ],
       "terms": ["vapor trail --help"],
       "maxAgeDays": 180,
-      "review": "Run vapor trail --help from the Vapor release in a disposable home. Confirm the bundled command version, priced fuel, and quota forecast. Compare the packaging and launch paths."
+      "review": "Run vapor trail --help from the Vapor release in a disposable home. Compare the executable beside Vapor with the pinned checksum for the target. Confirm the version, priced fuel, and quota forecast. Trace the staging, installation, and launch paths."
     },
     "profile.projects": {
       "statement": "The project table and reading links point to public Vapor tools, guides, and examples.",
