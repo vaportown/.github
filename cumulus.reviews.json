@@ -1,4 +1,10 @@
 {
+  "guide.rotation": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At vaportown/vapor eb003b0, ReplacementAdmitted leads to CheckOriginalBeforeStop. The wrapper tests readiness and checks for new work before CommitInPlaceSwap stops the old client. The recovery and arbitrary-event-sequence tests in vapor-core passed.",
+    "fingerprint": "781a7e5bdd95f5b970ae24996a7c79caaa3acb29c8c71f46148e6c2db994bfdb"
+  },
   "profile.tools": {
     "assessment": "supported",
     "date": "2026-12-13",

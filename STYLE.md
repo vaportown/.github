@@ -100,8 +100,8 @@ Repository instructions (`AGENTS.md`), CI workflows, and formal specs rely on co
 
 | Internal / backstage leak (avoid in openings) | Over-corrected folksy vagueness (never use) | Builder-to-builder public prose (use) |
 | --- | --- | --- |
-| `NoStaleOriginalStop` / `monotonic integer fences` | *"waits a bit before switching accounts"* | *"confirms the stalled CLI process has exited before starting your backup account"* |
-| `admission ledger` / `unqualified lane` | *"keeps Vapor off it"* | *"holds routing to an account that hit its quota limit"* |
+| `NoStaleOriginalStop` | *"waits a bit before switching"* | *"checks that the replacement is ready, then rechecks the original session before stopping it"* |
+| `admission ledger` / `unqualified lane` | *"keeps Vapor off it"* | *"skips a harness that has reached its quota limit"* |
 | `workspace routing classifier` | *"Auto works out the project"* | *"Auto infers the repository from your prompt"* |
 | `interactive DOM projection` / `JournalBeforeClick` | *"the things on a page that can be clicked"* | *"interactive elements, recording each target before clicking"* |
 | `cooldown window` / `rate-limit settlement` | *"comes back in 44 minutes"* | *"resets in 44m"* |

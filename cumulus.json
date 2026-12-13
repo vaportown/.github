@@ -2,6 +2,16 @@
   "version": 1,
   "documents": ["profile/README.md", "STYLE.md", "WRITING.md", "README_GUIDELINES.md", "MESSAGING.md"],
   "claims": {
+    "guide.rotation": {
+      "statement": "When a replacement is ready, Vapor checks the original session again and keeps it if work has resumed.",
+      "targets": [
+        {"path": "STYLE.md", "quote": "checks that the replacement is ready"},
+        {"path": "README_GUIDELINES.md", "quote": "Vapor starts a replacement, then checks the original session again."}
+      ],
+      "terms": ["has exited before starting", "exited and starts"],
+      "maxAgeDays": 180,
+      "review": "Compare the shared examples with crates/vapor-core/src/rotation.rs and crates/vapor/src/swap.rs in vaportown/vapor. Check the order of replacement admission, original recovery, and stopping the old process. Compare the synced passage in the Vapor repository with these sources."
+    },
     "profile.tools": {
       "statement": "The developer tools are Cumulus, vapor-spec, and vlint.",
       "sources": [
