@@ -130,8 +130,10 @@ Use [Cumulus](https://github.com/vaportown/cumulus) 0.9 or later from the reposi
 
 Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release commit in [CI](.github/workflows/ci.yml). Verify its revision with `git -C "$VAPOR_SOURCE" rev-parse HEAD`.
 
+Start here for a profile or guide edit. The first command includes pending reviews. For example, changing the CodeCommit sentence in `profile/README.md` reopens `profile.forges` even if the Vapor checkout is unchanged. The `--changes-only` filter below follows changes to selected sources and would miss that edit.
+
 ```sh
-cumulus affected --since origin/main --changes-only --selectors --repo "vapor=$VAPOR_SOURCE"
+cumulus affected --since origin/main --selectors --repo "vapor=$VAPOR_SOURCE"
 cumulus candidates --uncovered --repo "vapor=$VAPOR_SOURCE"
 cumulus explain profile.tools --repo "vapor=$VAPOR_SOURCE"
 ```
