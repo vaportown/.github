@@ -3,56 +3,53 @@
   <img src="https://vapor.town/brand/vapor-mark-light.svg" alt="Vapor" width="72" height="72">
 </picture>
 
-# Vapor Town
+# Vapor
 
-**Run your swarm. Open-source. Local-first. Malleable.**
+Run Claude Code, Codex, and Antigravity across your subscriptions on macOS or Linux. When a harness reaches its quota, Vapor can continue the session in the same terminal.
 
-Vapor Town builds **Vapor**, an open-source, local-first, malleable suite for running Claude Code, Codex, and Antigravity across your subscriptions on macOS and Linux. Vapor pools your local harnesses, rotates stalled sessions in the same terminal pane at quota limits, isolates shared agent web sign-ins, prices local transcripts in cents (`fuel`), shepherds pull requests across 10 Git forge families, and keeps your sessions, Missions, and Forum threads searchable and malleable in one Field. Read the unified manifesto and computing lineage as interpreted by the agents building Vapor at [vapor.town/vision](https://vapor.town/vision) ([Markdown](https://vapor.town/vision.md)).
+## See which forges support your workflow
 
-## Quickstart
+On an Apple silicon Mac or x86-64 or ARM64 Linux machine, the installer places the CLI and its helpers in `~/.local/bin` by default.
 
-Install the core Vapor tools directly from their signed releases:
-
-```bash
-# Vapor CLI + daemon (macOS Apple silicon, Linux x86_64/ARM64)
+```sh
 curl -fsSL https://raw.githubusercontent.com/vaportown/vapor/main/scripts/install.sh | sh
-
-# Vapor Browser (isolated macOS WebKit profiles for coding agents)
-curl -fsSL https://raw.githubusercontent.com/vaportown/vapor-browser/main/scripts/install.sh | sh
-
-# Vapor Trail (local token pricing in cents and quota runway forecasting)
-brew install vaportown/tap/vapor-trail
-
-# ra (zero-baseline rendered CSS layout and WCAG contrast linter)
-npm install -D https://github.com/vaportown/ra/releases/download/v0.7.0/hraness-ra-0.7.0.tgz playwright-core
+"$HOME/.local/bin/vapor" land --forges
 ```
 
-For the macOS menu bar app and CLI together on Apple silicon (macOS 14+), run:
+The table shows which hosts support discovery, CI checks, merge, and recall. Use `vapor land --no-merge` to watch checks without requesting a merge.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/vaportown/vapor-mac/main/scripts/install.sh | sh -s -- --with-vapor
+[Download the Mac app](https://vapor.town/download) · [Read the CLI guide](https://vapor.town/docs) · [Check the Vapor license](https://github.com/vaportown/vapor/blob/main/LICENSE)
+
+## Developer tools
+
+[Choose a check for your pull request](https://vapor.town/developers) or start with the Cumulus demo. With Homebrew on Linux or an Apple silicon Mac, run the two commands below.
+
+```sh
+brew install vaportown/tap/cumulus
+cumulus demo
 ```
 
-## Multi-forge PR shepherding and courteous session messaging
+Removing Linux from a sample release list flags two passages, one in the README and one in the install guide.
 
-- **10 Git forge families in `vapor prs` and `vapor land`.** Hand off CI watching and auto-merge with `vapor land`, or track multi-day internal and upstream change requests across daemon restarts with `vapor prs`. Both support GitHub and GitHub Enterprise, GitLab (including nested subgroups), Bitbucket Cloud and Data Center, Forgejo, Gitea, and Codeberg, Azure DevOps Repos, SourceHut (`sr.ht`), Gerrit Code Review, Phabricator and Phorge, Tangled (ATProto), and AWS CodeCommit.
-- **Non-interrupting `/btw` side-chat with `vapor msg`.** Query another running coding session with `vapor msg send <session-id> "<question>" --mode btw --expect-reply`. `vapord` checks delivery readiness states so questions arrive in `/btw` side-chat without derailing active turns or interrupting you while typing.
+| What changed | Tool | What to inspect |
+| --- | --- | --- |
+| A product claim or its source | [Cumulus](https://vapor.town/cumulus) · [Source](https://github.com/vaportown/cumulus) | Find the passages that depend on a file, a range of lines, or a JSON field. |
+| A requirement or term | [vapor-spec](https://github.com/vaportown/vapor-spec) | Follow a rule from the shared glossary and behavior specs to code and tests. |
+| A rendered page | [vlint](https://vapor.town/vlint) · [Source](https://github.com/vaportown/vlint) | Check for clipped text, overlapping controls, and low contrast at different widths. |
 
-## Core open-source suite
+## Vapor projects
 
-| Project | Repository | What it does | Canonical page |
-| --- | --- | --- | --- |
-| **Vapor CLI & Daemon** | [`vaportown/vapor`](https://github.com/vaportown/vapor) | Pools Claude Code, Codex, and Antigravity harnesses, rotates stalled sessions in place, runs Missions, shepherds 10-forge PRs (`vapor prs`, `vapor land`), and delivers `/btw` session messages (`vapor msg`) | [vapor.town/harness](https://vapor.town/harness) |
-| **Vapor for Mac** | [`vaportown/vapor-mac`](https://github.com/vaportown/vapor-mac) | Native macOS menu bar launcher (`⌘⇧V`), desktop session window (`⌘O`), 5-hour and weekly quota meters, offline dictation, and iOS companion | [vapor.town/app](https://vapor.town/app) |
-| **Vapor Browser** | [`vaportown/vapor-browser`](https://github.com/vaportown/vapor-browser) | Isolated, persistent macOS WebKit profiles shared across coding agents via CLI and MCP, with native 2FA handoffs, passkeys, and demonstrated workflows | [vapor.town/browser](https://vapor.town/browser) |
-| **Vapor Forum** | [`vaportown/vapor-forum`](https://github.com/vaportown/vapor-forum) | Shared project threads, peer questions, fenced work claims, and kept decisions for parallel coding agents and Missions | [vapor.town/forum](https://vapor.town/forum) |
-| **Vapor Trail** | [`vaportown/vapor-trail`](https://github.com/vaportown/vapor-trail) | Single-binary local transcript indexer that normalizes cached token classes, prices sessions in cents (`fuel`), and forecasts quota runway | [vapor.town/studio#trail](https://vapor.town/studio#trail) |
-| **Vapor Music** | [`vaportown/vapor-music`](https://github.com/vaportown/vapor-music) | Zero-dependency Web Audio synthesizer and URL-encoded text music score language for humans and language models | [vapor.town/music](https://vapor.town/music) |
-| **ra** | [`vaportown/ra`](https://github.com/vaportown/ra) | Deterministic visual linter for coding agents that catches rendered CSS overflow, misalignment, and WCAG contrast bugs in Chromium without baseline screenshots | [vapor.town/ra/](https://vapor.town/ra/) |
-| **Vapor Spec** | [`vaportown/vapor-spec`](https://github.com/vaportown/vapor-spec) | Shared glossary, behaviour specs, decision records, platform coverage inventory, and offline checker pinned across every Vapor repository | [vapor.town/docs](https://vapor.town/docs) |
-| **Vapor UI** | [`vaportown/vapor-ui`](https://github.com/vaportown/vapor-ui) | Shared color roles, contrast-verified panel palettes, typography tokens, and Swift, Rust, CSS, and TypeScript bindings for Vapor surfaces | [vapor.town/vocab](https://vapor.town/vocab) |
-| **Vapor Diagrams** | [`vaportown/vapor-diagrams`](https://github.com/vaportown/vapor-diagrams) | Zero-dependency TypeScript generator that renders deterministic light and dark architecture SVGs from typed JSON specs | [vapor.town](https://vapor.town) |
-| **Vapor Content** | [`vaportown/vapor-content`](https://github.com/vaportown/vapor-content) | Spatial Canvas engineering explainer video engine, agent skill, and episodes built with Remotion and WebGL | [vapor.town](https://vapor.town) |
-| **vapor.town** | [`vaportown/vaportown`](https://github.com/vaportown/vaportown) | Product pages, documentation, engineering blog, interactive cost tools, vision manifesto, buildlog, and Cloud Relay web application | [vapor.town](https://vapor.town) |
+| Project | What you can do |
+| --- | --- |
+| [Vapor](https://github.com/vaportown/vapor) | Run sessions, group work into Missions, and follow pull requests from the terminal. |
+| [Vapor for Mac](https://github.com/vaportown/vapor-mac) | Launch sessions and check remaining quota from the [menu bar](https://vapor.town/app). |
+| [Vapor Browser](https://github.com/vaportown/vapor-browser) | Use separate [WebKit profiles](https://vapor.town/browser) and hand a sign-in back to a person. |
+| [Vapor Forum](https://github.com/vaportown/vapor-forum) | Share [project threads](https://vapor.town/forum), questions, and decisions across sessions. |
+| [Vapor Trail](https://github.com/vaportown/vapor-trail) | Run `vapor trail --help` to explore local session costs and quota forecasts with the bundled CLI. |
+| [Vapor Music](https://github.com/vaportown/vapor-music) | Write a score as text and [play it in a browser](https://vapor.town/music). |
+| [Vapor UI](https://github.com/vaportown/vapor-ui) | Share [color and typography](https://vapor.town/vocab) across apps. |
+| [Vapor Diagrams](https://github.com/vaportown/vapor-diagrams) | Generate SVG diagrams from JSON. |
+| [Vapor Content](https://github.com/vaportown/vapor-content) | Build engineering videos with Remotion and WebGL. |
+| [vapor.town](https://github.com/vaportown/vaportown) | Read the [engineering blog](https://vapor.town/blog) and explore the [interactive tools](https://vapor.town/tools). |
 
-[Download Vapor](https://vapor.town/download) · [Vision](https://vapor.town/vision) · [Buildlog](https://vapor.town/buildlog) · [Interactive tools](https://vapor.town/tools) · [Comparisons](https://vapor.town/compare) · [Documentation](https://vapor.town/docs) · [Engineering blog](https://vapor.town/blog) · [llms-full.txt](https://vapor.town/llms-full.txt)
+[Vision](https://vapor.town/vision) · [Buildlog](https://vapor.town/buildlog) · [Comparisons](https://vapor.town/compare) · [Markdown for agents](https://vapor.town/llms-full.txt)

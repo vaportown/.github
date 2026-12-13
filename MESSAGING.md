@@ -48,9 +48,9 @@ The unified Vapor manifesto and intellectual lineage live at [vapor.town/vision]
 
 Every product record defines exact name forms:
 
-- `names.name`: canonical prose name (`Vapor`, `Vapor Browser`, `Vapor Trail`, `Vapor Forum`, `Vapor Music`, `Rex`, `ra`, `DAWN`, `Yaptake`, `Textmock`). Use `Vapor.app` when distinguishing the macOS application bundle from the CLI or suite.
-- `names.catalog`: uppercase display token (`VAPOR`, `RA`, `DAWN`) used strictly in catalog tables that set every entry in all-caps.
-- `names.command`: executable binary or daemon token (`vapor`, `vapord`, `vapor-browser`, `trail`, `ra`), always formatted in inline `` `code` ``.
+- `names.name`: canonical prose name (`Vapor`, `Vapor Browser`, `Vapor Trail`, `Vapor Forum`, `Vapor Music`, `Rex`, `Cumulus`, `vapor-spec`, `vlint`, `DAWN`, `Yaptake`, `Textmock`). Use `Vapor.app` when distinguishing the macOS application bundle from the CLI or suite.
+- `names.catalog`: uppercase display token (`VAPOR`, `CUMULUS`, `VAPOR-SPEC`, `VLINT`, `DAWN`) used strictly in catalog tables that set every entry in all-caps.
+- `names.command`: executable binary or daemon token (`vapor`, `vapord`, `vapor-browser`, `trail`, `cumulus`, `vlint`), always formatted in inline `` `code` ``.
 - `names.formerly`: retired historical names, surfaced only in redirects, changelogs, or explicit migration notes.
 
 ### Naming prohibitions

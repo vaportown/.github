@@ -29,9 +29,9 @@ Agent-authored systems READMEs often dump formal-proof names, wire-protocol code
 
 ## Open with the durable product (`<= 220` characters)
 
-- Use a single `# <Product Name>` H1 matching canonical Vapor naming (`Vapor`, `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `ra`; never `VaporTown` in prose).
+- Use a single `# <Product Name>` H1 matching canonical Vapor naming (`Vapor`, `Vapor Browser`, `Vapor Forum`, `Vapor Music`, `Cumulus`, `vapor-spec`, `vlint`).
 - Write a one- or two-sentence lead (`<= 220` characters) aligned with the registry's `medium` field ([`MESSAGING.md`](MESSAGING.md)). Sentence 1 names the product and user job; Sentence 2 states the core mechanism or platform scope (`macOS 14+, Apple silicon, FSL-1.1-MIT`).
-- **Put benefit before implementation noun** in README leads and sibling-suite tables. Introduce sibling tools (`Rex`, `Vapor Browser`, `ra`) by job on first mention, and explain background services (`vapord`) by role before naming ports.
+- **Put benefit before implementation noun** in README leads and sibling-suite tables. Introduce sibling tools (`Rex`, `Vapor Browser`, `Cumulus`, `vlint`) by job on first mention, and explain background services (`vapord`) by role before naming ports.
 - Keep GitHub About text, package manifests (`package.json`, `Cargo.toml`), Homebrew `desc`, CLI bare output, and website metadata factually aligned with this opening.
 
 ## Make "Why" bullets earn their space
@@ -73,7 +73,8 @@ Under `## Verification & architecture`:
 | --- | --- | --- | --- |
 | Daemon + CLI (`vapor`) | Identity, multi-account routing outcome, `<= 3`-command session run | Core CLI verbs, credential & process boundaries, `TLA+`/DST verification | Full verb/flag reference, wire protocol (`OSC 7501`), contributor runbooks |
 | Native macOS app (`vapor-mac`, `vapor-browser`, `vapor-music`) | Identity, native workflow + restrained screenshot or CLI loop, install | Rex UI / CLI parity, macOS permissions & Keychain scope, 120 Hz & architecture proof | Profile/automation recipes, Sparkle release verification, full CLI reference |
-| Library, diagram kit, or plugin (`vapor-diagrams`, `vapor-plugin-claude-reset`, `ra`) | Identity, install, smallest working snippet + output | Public API contract, compatibility, verification tests | Exhaustive option catalogs, schema specs, integration recipes |
+| Library, diagram kit, or plugin (`vapor-diagrams`, `vapor-plugin-claude-reset`) | Identity, install, smallest working snippet + output | Public API contract, compatibility, verification tests | Exhaustive option catalogs, schema specs, integration recipes |
+| Developer tool (`Cumulus`, `vapor-spec`, `vlint`) | Show a failing example and the command that locates it | Explain the result, the fix, and how to rerun the check | Input formats, exit codes, CI examples |
 | Web / service repo (`vaportown`, `vapor-forum`) | Identity, local dev or live URL, one end-to-end check | Route/data model, auth & storage boundaries, verification gates | Deployment runbooks, moderation/editorial schemas |
 
 ## Keep READMEs and `vapor.town` aligned
