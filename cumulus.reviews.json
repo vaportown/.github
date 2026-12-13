@@ -52,5 +52,11 @@
     "date": "2026-12-13",
     "evidence": "Vapor 9cbb130 stages the versioned helper beside the CLI. The 0.7.27 Apple silicon archive and the installed copy matched the pinned Trail digest. In a temporary home, vapor trail --version reported 0.6.7 and vapor trail --help listed priced fuel and a quota forecast.",
     "fingerprint": "82d1c4662a6abcec2fe9ec39c1a67792c0d24cce0b8f4afde5279802a75381f3"
+  },
+  "review.commands": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "With Vapor 9cbb130, Cumulus 0.9.0 and 0.9.1 located profile.tools, ran 134 cases, and accepted the reviews. Adding a qualifier to the CodeCommit sentence reopened profile.forges and failed the required review. The source filter omitted that edit.",
+    "fingerprint": "489d0c0ce1e9cccd6f89b6215aa50539c6127cbf27aa0dae23be96a5ccb17d82"
   }
 }

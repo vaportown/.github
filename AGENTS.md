@@ -132,6 +132,7 @@ Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release co
 
 Start here for a profile or guide edit. The first command includes pending reviews. For example, changing the CodeCommit sentence in `profile/README.md` reopens `profile.forges` even if the Vapor checkout is unchanged. The `--changes-only` filter below follows changes to selected sources and would miss that edit.
 
+<!-- watch[review.commands] -->
 ```sh
 cumulus affected --since origin/main --selectors --repo "vapor=$VAPOR_SOURCE"
 cumulus candidates --uncovered --repo "vapor=$VAPOR_SOURCE"
@@ -144,6 +145,7 @@ Open each source and read the passages in `cumulus chunks ID --jsonl --repo "vap
 
 After verification, run `cumulus record ID supported --evidence 'Source, revision, check, and result' --repo "vapor=$VAPOR_SOURCE" > review.next.json`. Inspect the diff before replacing `cumulus.reviews.json`. Run both checks before pushing.
 
+<!-- watch[review.commands] -->
 ```sh
 cumulus test --repo "vapor=$VAPOR_SOURCE"
 cumulus check --require-reviews --summary --repo "vapor=$VAPOR_SOURCE"
