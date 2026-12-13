@@ -1,4 +1,5 @@
 import io
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -134,6 +135,21 @@ class SyncAgentBlocksTest(unittest.TestCase):
                 with self.subTest(repo=repo), redirect_stdout(io.StringIO()):
                     self.assertEqual(sync.main(["--check", "--canonical", str(canonical), "--path", str(path)]),
                                      0 if repo in ("other", "vaporizer") else 1)
+
+    def test_vapor_checkout_by_dot_and_explicit_worktree_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            canonical = Path(tmp) / "canonical.md"
+            canonical.write_text("<!-- hraness-vapor:start -->\nGuidance.\n<!-- hraness-vapor:end -->\n")
+            for directory, extra in [("vapor-mac", []), ("Vapor", []), ("replay", ["--block", "hraness-vapor"])]:
+                repo = Path(tmp) / directory
+                repo.mkdir()
+                previous = Path.cwd()
+                try:
+                    os.chdir(repo)
+                    with self.subTest(repo=directory), redirect_stdout(io.StringIO()):
+                        self.assertEqual(sync.main(["--check", "--canonical", str(canonical), "--path", ".", *extra]), 1)
+                finally:
+                    os.chdir(previous)
 
     def test_browser_rule_is_required_and_independent_of_delivery(self):
         canonical = {"browser-automation": "- Browser rule."}

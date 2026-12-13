@@ -13,7 +13,9 @@ block by block, following the applicability rules in that file:
 
   hraness-delivery, hraness-public-copy   every repository
   browser-automation  every repository, entirely within the first 16 KiB
-  hraness-vapor     Vapor projects, including Cumulus and vlint
+  hraness-vapor     Vapor projects, including Cumulus and vlint. For a local
+                    checkout with a custom directory name, request this block
+                    explicitly with --path . --block hraness-vapor.
   hraness-ci        every repository with files in .github/workflows
   hraness-releases  every repository that has published a GitHub Release
   hraness-launch    every repository that carries hraness-articles
@@ -181,8 +183,11 @@ def main(argv: list[str] | None = None) -> int:
         results = {}
         for kind, target in targets:
             text, facts = local_target(Path(target)) if kind == "path" else remote_target(target)
-            repo = Path(target).name
-            facts["vapor"] = repo in ("vapor", "vaportown", "cumulus", "vlint") or repo.startswith("vapor-")
+            repo = (Path(target).resolve().name if kind == "path" else target.rsplit("/", 1)[-1]).casefold()
+            facts["vapor"] = (
+                repo in ("vapor", "vaportown", "cumulus", "vlint") or repo.startswith("vapor-")
+                or (kind == "path" and "hraness-vapor" in a.block)
+            )
             results[target] = {"agents_md": text is not None, "blocks": compare(canonical, text, facts)}
     except RuntimeError as error:
         print(f"sync-agent-blocks: {error}", file=sys.stderr)
