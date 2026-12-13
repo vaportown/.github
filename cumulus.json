@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "documents": ["profile/README.md", "STYLE.md", "WRITING.md", "README_GUIDELINES.md", "MESSAGING.md"],
+  "documents": ["AGENTS.md", "profile/README.md", "STYLE.md", "WRITING.md", "README_GUIDELINES.md", "MESSAGING.md"],
   "claims": {
     "guide.rotation": {
       "statement": "When a replacement is ready, Vapor checks the original session again and keeps it if work has resumed.",
@@ -190,6 +190,22 @@
       ],
       "maxAgeDays": 90,
       "review": "Open each link. Compare each project description with its repository and the linked feature. Check which Mac actions require Rex. Verify the bundled Trail command separately."
+    },
+    "review.commands": {
+      "statement": "The profile checks read the Vapor checkout. The local report includes profile edits. The release comparison lists claims whose selected sources changed.",
+      "sources": [
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Read the CLI sources for the profile examples", "end": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor"}}
+      ],
+      "targets": [
+        {"path": "AGENTS.md", "quote": "Use [Cumulus]"},
+        {"path": "AGENTS.md", "quote": "Set `VAPOR_SOURCE`"},
+        {"path": "AGENTS.md", "quote": "Start here for a profile"},
+        {"path": "AGENTS.md", "quote": "When updating Vapor,"},
+        {"path": "AGENTS.md", "quote": "Open each source and read"},
+        {"path": "AGENTS.md", "quote": "After verification, run `cumulus record"}
+      ],
+      "maxAgeDays": 180,
+      "review": "Verify VAPOR_SOURCE against the CI pin and run both command blocks. Change the CodeCommit sentence in a disposable checkout. Compare the two reports and check that the required review fails."
     }
   }
 }

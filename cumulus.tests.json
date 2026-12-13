@@ -862,6 +862,83 @@
       "before": "| Project | What you can do |",
       "after": "| Project | Job |",
       "expect": []
+    },
+    "review.checkout": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "git -C \"$VAPOR_SOURCE\" rev-parse HEAD",
+      "after": "git rev-parse HEAD",
+      "expect": ["review.commands"]
+    },
+    "review.local": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--since origin/main --selectors",
+      "after": "--since origin/main --changes-only --selectors",
+      "expect": ["review.commands"]
+    },
+    "review.tools": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus explain profile.tools",
+      "after": "cumulus explain profile.tool",
+      "expect": ["review.commands"]
+    },
+    "review.candidates": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--uncovered",
+      "after": "--unknown",
+      "expect": ["review.commands"]
+    },
+    "review.test": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "\ncumulus test ",
+      "after": "\ncumulus train ",
+      "expect": ["review.commands"]
+    },
+    "review.check": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "\ncumulus check ",
+      "after": "\ncumulus test ",
+      "expect": ["review.commands"]
+    },
+    "review.release": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--changes-only --selectors",
+      "after": "--selectors",
+      "expect": ["review.commands"]
+    },
+    "review.heading": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "## Review the profile and guides",
+      "after": "## Review the profile and guides locally",
+      "expect": []
+    },
+    "review.ci-binding": {
+      "path": ".github/workflows/ci.yml",
+      "before": "path: .sources/vapor",
+      "after": "path: .sources/vapor-source",
+      "expect": ["review.commands"],
+      "expectBroken": []
+    },
+    "review.ci-check": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor",
+      "after": "run: cumulus check --summary --repo vapor=.sources/vapor",
+      "expect": ["review.commands"],
+      "expectBroken": ["review.commands"]
+    },
+    "review.ci-control": {
+      "path": ".github/workflows/ci.yml",
+      "before": "name: CI\n",
+      "after": "name: Verify\n",
+      "expect": [],
+      "expectBroken": []
     }
   }
 }
