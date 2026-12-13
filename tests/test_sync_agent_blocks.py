@@ -113,6 +113,28 @@ class SyncAgentBlocksTest(unittest.TestCase):
         names = set(sync.blocks((ROOT / "AGENTS.md").read_text()))
         self.assertTrue({"hraness-delivery", "hraness-ci", "hraness-public-copy", "browser-automation"} <= names)
 
+    def test_vapor_projects_and_new_checkouts_share_the_opening_guidance(self):
+        name = "hraness-vapor"
+        canonical = sync.blocks((ROOT / "AGENTS.md").read_text())
+        self.assertIn(name, canonical)
+        template = (ROOT / "templates/AGENTS.md").read_text()
+        self.assertEqual(sync.blocks(template)[name], canonical[name])
+        self.assertEqual(sync.compare({name: canonical[name]}, template, {})[name], "ok")
+        for text in (template * 2, template.replace(f"<!-- {name}:end -->", "")):
+            self.assertEqual(sync.compare({name: canonical[name]}, text, {})[name], "drift")
+        self.assertEqual(sync.compare({name: canonical[name]}, "界" * 6000 + template, {})[name], "late")
+
+    def test_vapor_check_reports_a_missing_block_only_in_its_repositories(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            canonical = Path(tmp) / "canonical.md"
+            canonical.write_text("<!-- hraness-vapor:start -->\nGuidance.\n<!-- hraness-vapor:end -->\n")
+            for repo in ("vapor", "vapor-browser", "vaportown", "cumulus", "vlint", "other", "vaporizer"):
+                path = Path(tmp) / repo
+                path.mkdir()
+                with self.subTest(repo=repo), redirect_stdout(io.StringIO()):
+                    self.assertEqual(sync.main(["--check", "--canonical", str(canonical), "--path", str(path)]),
+                                     0 if repo in ("other", "vaporizer") else 1)
+
     def test_browser_rule_is_required_and_independent_of_delivery(self):
         canonical = {"browser-automation": "- Browser rule."}
         browser = "<!-- browser-automation:start -->\n- Browser rule.\n<!-- browser-automation:end -->\n"
