@@ -4,33 +4,167 @@
   "claims": {
     "guide.rotation": {
       "statement": "When a replacement is ready, Vapor checks the original session again and keeps it if work has resumed.",
+      "sources": [
+        {"repository": "vapor", "path": "crates/vapor-core/src/rotation.rs", "range": {"start": "RotationInput::ReplacementAdmitted { .. } => {", "end": "effects.push(RotationEffect::CheckOriginalBeforeStop);"}},
+        {"repository": "vapor", "path": "crates/vapor-core/src/rotation.rs", "range": {"start": "if self.phase == RotationPhase::ConfirmingOriginal {", "end": "} else if let Some(new_lease) = self.pending_lease.take() {"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "RotationEffect::CheckOriginalBeforeStop => {", "end": "quota_renewed: false,"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "RotationEffect::CommitInPlaceSwap {", "end": "active.kill_and_reap();"}}
+      ],
       "targets": [
-        {"path": "STYLE.md", "quote": "checks that the replacement is ready"},
-        {"path": "README_GUIDELINES.md", "quote": "Vapor starts a replacement, then checks the original session again."}
+        {"path": "STYLE.md", "quote": "checks that the replacement is ready", "context": "line"},
+        {"path": "README_GUIDELINES.md", "quote": "Vapor starts a replacement, then checks the original session again.", "context": "line"}
       ],
       "terms": ["has exited before starting", "exited and starts"],
       "maxAgeDays": 180,
-      "review": "Compare the shared examples with crates/vapor-core/src/rotation.rs and crates/vapor/src/swap.rs in vaportown/vapor. Check the order of replacement admission, original recovery, and stopping the old process. Compare the synced passage in the Vapor repository with these sources."
+      "review": "Trace the ready replacement, final progress check, and switch in Vapor. Run the rotation tests and the terminal test for progress during admission. Compare both guide examples."
     },
-    "profile.tools": {
-      "statement": "The developer tools are Cumulus, vapor-spec, and vlint.",
+    "profile.session": {
+      "statement": "Vapor launches Claude Code, Codex, and Antigravity. When Claude Code or Codex hits a quota limit, a replacement session can continue the work in the same terminal.",
       "sources": [
-        {"path": "profile/README.md", "line": "brew install vaportown/tap/cumulus"},
-        {"path": "profile/README.md", "line": "cumulus demo"},
-        {"path": "STYLE.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
-        {"path": "WRITING.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
-        {"path": "README_GUIDELINES.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
-        {"path": "MESSAGING.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"}
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "range": {"start": "\"claude\" => Ok(Command::RunProvider {", "end": "\"harness\" | \"harnesses\" => parse_pool_args(iter),"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn is_limit_state(cls: ScreenClassification) -> Option<&'static str> {", "end": "struct LimitLatch {"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "let screen_limit = is_limit_state(view.classification);"},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "let transcript_limit = if active.provider == ProviderKind::Codex"},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "line": "&& let Some((reason_owned, transcript_failure_id)) = detected_limit"},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "let replacement = pending_pty", "end": "self.record_native_copy(active, attached_at);"}}
       ],
       "targets": [
-        {"path": "profile/README.md", "quote": "[Cumulus](https://vapor.town/cumulus)"},
-        {"path": "profile/README.md", "quote": "[vapor-spec](https://github.com/vaportown/vapor-spec)"},
-        {"path": "profile/README.md", "quote": "[vlint](https://vapor.town/vlint)"},
+        {"path": "profile/README.md", "quote": "Run Claude Code, Codex, and Antigravity"}
+      ],
+      "terms": ["same terminal", "reaches its quota"],
+      "maxAgeDays": 180,
+      "review": "Compare the launch commands with the screen and transcript limit checks. Run the terminal rotation tests. Check which limits can trigger a switch. An Antigravity error report alone cannot trigger one."
+    },
+    "profile.install": {
+      "statement": "The installer puts Vapor commands and helpers in ~/.local/bin by default on Apple silicon Macs and x86-64 or ARM64 Linux.",
+      "sources": [
+        {"path": "profile/README.md", "line": "curl -fsSL https://raw.githubusercontent.com/vaportown/vapor/main/scripts/install.sh | sh"},
+        {"repository": "vapor", "path": "scripts/install.sh", "line": "REPO=\"vaportown/vapor\""},
+        {"repository": "vapor", "path": "scripts/install.sh", "line": "INSTALL_DIR=\"${VAPOR_INSTALL_DIR:-$HOME/.local/bin}\""},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "detect_target() {", "end": "fetch() {"}},
+        {"repository": "vapor", "path": "scripts/install.sh", "line": "choice=\"$(detect_target)\""},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "for name in vapor vapord vapor-plugin-host \"$trail_name\"; do", "end": "names=\"$names $name\""}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "release_dir=\"$INSTALL_DIR\"", "end": "mv -f \"$stage_dir/vapord\" \"$INSTALL_DIR/vapord\""}}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "the installer places"},
+        {"path": "profile/README.md", "quote": "raw.githubusercontent.com/vaportown/vapor", "context": "line"}
+      ],
+      "terms": [".local/bin", "ARM64 Linux"],
+      "maxAgeDays": 180,
+      "review": "Compare the linked installer with the selected Vapor release. Check each platform against SHA256SUMS. Install into a disposable home and confirm that the default commands resolve to the release binaries."
+    },
+    "profile.land": {
+      "statement": "Vapor lists forge capabilities with land --forges. In a Vapor session, land --no-merge looks up the branch pull request with gh and requests a watch without a merge.",
+      "sources": [
+        {"path": "profile/README.md", "line": "\"$HOME/.local/bin/vapor\" land --forges"},
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "\"land\" => Ok(Command::Land(iter.collect())),"},
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "Command::Land(args) => crate::land_cli::run(&args).await,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "\"--forges\" | \"forges\" => forges = true,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "return Ok(Plan::Forges { json });"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "Plan::Forges { json } => {", "end": "Plan::List => {"}},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "\"--no-merge\" => no_merge = true,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "merge: !no_merge,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "upgrade_merge: explicit_merge,"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "(None, None) => Err(OUTSIDE.into()),"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "let mut command = tokio::process::Command::new(\"gh\");", "end": ".args([\"--json\", \"number,url\"])"}},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "line": "let (r, n, url) = view(None).await?;"},
+        {"repository": "vapor", "path": "crates/vapor/src/land_cli.rs", "range": {"start": "let (session, record) = identity_from_env()?;", "end": "body[\"upgrade_merge\"] = true.into();"}},
+        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "merge: req.merge,"},
+        {"repository": "vapor", "path": "crates/vapord/src/landing.rs", "line": "upgrade_merge: req.upgrade_merge,"},
+        {"repository": "vapor", "path": "crates/vapor-core/src/landing.rs", "range": {"start": "let wait = if !ready {", "end": "out.push(Effect::QueueMerge {"}}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "vapor\" land", "context": "line"},
+        {"path": "profile/README.md", "quote": "The table shows which hosts support"}
+      ],
+      "terms": ["--forges", "land --no-merge"],
+      "maxAgeDays": 180,
+      "review": "Compare the text and JSON columns from vapor land --forges. With a stub gh and a disposable daemon, inspect the no-merge request and confirm rejection outside a session. Run the watch-only landing test."
+    },
+    "profile.demo": {
+      "statement": "The Homebrew demo removes Linux from a release list and flags a passage in each of README.md and install.md.",
+      "sources": [
+        {"path": "profile/README.md", "line": "brew install vaportown/tap/cumulus"},
+        {"path": "profile/README.md", "line": "cumulus demo"}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "With Homebrew"},
+        {"path": "profile/README.md", "quote": "brew install"},
         {"path": "profile/README.md", "quote": "Removing Linux from a sample release list"}
       ],
-      "mentions": ["`VLINT`", "`vlint`", "`cumulus`", "vapor.town/developers", "github.com/vaportown/vlint", "github.com/vaportown/cumulus"],
+      "terms": ["brew install vaportown/tap/cumulus", "cumulus demo"],
       "maxAgeDays": 180,
-      "review": "Compare the three names, repositories, and example commands with vapor.town/developers. Follow each link and run cumulus demo. Check the prose and binary spellings in all four guides before syncing them."
+      "review": "Verify the tap formula and hosted installation checks. Run cumulus demo and compare the two reported files with the example and the developer tools page."
+    },
+    "profile.tools": {
+      "statement": "The developer tools page, profile, and four naming guides identify Cumulus, vapor-spec, and vlint.",
+      "sources": [
+        {"path": "STYLE.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "STYLE.md", "contains": "`` `cumulus` ``, `` `vlint` ``"},
+        {"path": "WRITING.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "WRITING.md", "contains": "`cumulus`, `vlint`"},
+        {"path": "README_GUIDELINES.md", "contains": "`Vapor Music`, `Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "README_GUIDELINES.md", "contains": "| Developer tool (`Cumulus`, `vapor-spec`, `vlint`) |"},
+        {"path": "MESSAGING.md", "contains": "`Cumulus`, `vapor-spec`, `vlint`"},
+        {"path": "MESSAGING.md", "contains": "`CUMULUS`, `VAPOR-SPEC`, `VLINT`"},
+        {"path": "MESSAGING.md", "contains": "`cumulus`, `vlint`"}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "[Choose a check for your pull request]"},
+        {"path": "profile/README.md", "quote": "[Cumulus](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[vapor-spec](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[vlint](", "context": "line"},
+        {"path": "STYLE.md", "quote": "| Sibling products |", "context": "line"},
+        {"path": "STYLE.md", "quote": "| Executables & daemons |", "context": "line"},
+        {"path": "WRITING.md", "quote": "**Canonical Vapor naming:**", "context": "line"},
+        {"path": "README_GUIDELINES.md", "quote": "a single `# <Product Name>`", "context": "line"},
+        {"path": "README_GUIDELINES.md", "quote": "**Put benefit before implementation noun**", "context": "line"},
+        {"path": "README_GUIDELINES.md", "quote": "| Developer tool (", "context": "line"},
+        {"path": "MESSAGING.md", "quote": "- `names.name`:", "context": "line"},
+        {"path": "MESSAGING.md", "quote": "- `names.catalog`:", "context": "line"},
+        {"path": "MESSAGING.md", "quote": "- `names.command`:", "context": "line"}
+      ],
+      "terms": ["vlint", "vapor-spec", "github.com/vaportown/cumulus"],
+      "maxAgeDays": 180,
+      "review": "Compare each name, link, and role with vapor.town/developers and the tool repositories. Check the prose, catalog, and command spellings in all four guides before syncing."
+    },
+    "profile.trail": {
+      "statement": "The bundled Vapor Trail command lists local fuel and quota forecast tools.",
+      "sources": [
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "\"trail\" => Ok(Command::Trail(iter.collect())),"},
+        {"repository": "vapor", "path": "crates/vapor/src/command.rs", "line": "Command::Trail(args) => crate::trail::run(args).await,"},
+        {"repository": "vapor", "path": "crates/vapor/src/trail.rs", "line": "if args.first().is_some_and(|s| s == \"advise\") {"},
+        {"repository": "vapor", "path": "crates/vapor/src/trail.rs", "range": {"start": "let path = vapor_providers::trail::executable_path().map_err(|e| e.to_string())?;", "end": "Err(format!(\"cannot launch Vapor Trail: {}\", cmd.exec()))"}},
+        {"repository": "vapor", "path": "crates/vapor-providers/src/trail.rs", "range": {"start": "pub const EXECUTABLE: &str = \"vapor-trail-0.6.6\";", "end": "Ok(path)"}},
+        {"repository": "vapor", "path": ".github/workflows/release-build.yml", "line": "bash scripts/stage-trail.sh \"$STAGE\" \"$TARGET\""},
+        {"repository": "vapor", "path": "scripts/stage-trail.sh", "line": "version=0.6.6"},
+        {"repository": "vapor", "path": "scripts/install.sh", "line": "cp \"$extract_dir/$trail_name\" \"$programs/$trail_name\""}
+      ],
+      "targets": [
+        {"path": "profile/README.md", "quote": "[Vapor Trail](", "context": "line"}
+      ],
+      "terms": ["vapor trail --help"],
+      "maxAgeDays": 180,
+      "review": "Run vapor trail --help from the Vapor release in a disposable home. Confirm the bundled command version, priced fuel, and quota forecast. Compare the packaging and launch paths."
+    },
+    "profile.projects": {
+      "statement": "The project table and reading links point to public Vapor tools, guides, and examples.",
+      "targets": [
+        {"path": "profile/README.md", "quote": "[Download the Mac app]", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor for Mac](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Browser](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Forum](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Music](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor UI](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Diagrams](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Content](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[vapor.town](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vision](", "context": "line"}
+      ],
+      "maxAgeDays": 90,
+      "review": "Open each link. Compare each project description with its repository and the linked feature. Check which Mac actions require Rex. Verify the bundled Trail command separately."
     }
   }
 }

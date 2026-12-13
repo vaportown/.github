@@ -44,10 +44,38 @@ jobs:
           persist-credentials: false
       - name: Check names and citations against the pinned spec
         uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08
+      - name: Read the CLI sources for the profile examples
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: vaportown/vapor
+          ref: d63828efe319155aba84067c7980eb61b1ca7a77 # v0.7.25
+          path: .sources/vapor
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/release-build.yml
+            /crates/vapor-core/src/landing.rs
+            /crates/vapor-core/src/rotation.rs
+            /crates/vapor-providers/src/trail.rs
+            /crates/vapor/src/command.rs
+            /crates/vapor/src/land_cli.rs
+            /crates/vapor/src/swap.rs
+            /crates/vapor/src/trail.rs
+            /crates/vapord/src/landing.rs
+            /scripts/install.sh
+            /scripts/stage-trail.sh
       - name: Install Cumulus
-        uses: vaportown/cumulus@b698067ba6b4e47f7c8be0d29ef7161b4a8dd7c2 # v0.2.0 installer
-      - name: Compare the organization profile with the naming guides
-        run: cumulus check --require-reviews --summary
+        uses: vaportown/cumulus@b884d19e71ff6d456b3a3a2b00d5d14f363adf6c # v0.7.0
+      - name: Replay the demo from the organization profile
+        shell: bash
+        run: |
+          cumulus demo --json | jq -e '
+            length == 1 and .[0].status == "review" and
+            ([.[0].occurrences[].path] | sort) == ["README.md", "install.md"]'
+      - name: Test which claims each edit affects
+        run: cumulus test --repo vapor=.sources/vapor
+      - name: Compare profile examples with the Vapor release and naming guides
+        run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor
       - name: Install the workflow YAML parser
         run: |
           sudo apt-get update

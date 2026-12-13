@@ -5,7 +5,7 @@
 
 # Vapor
 
-Run Claude Code, Codex, and Antigravity across your subscriptions on macOS or Linux. When a harness reaches its quota, Vapor can continue the session in the same terminal.
+Run Claude Code, Codex, and Antigravity across your subscriptions on macOS or Linux. When Claude Code or Codex hits a quota limit, Vapor can switch subscriptions and start a fresh session in the same terminal.
 
 ## See which forges support your workflow
 
@@ -16,13 +16,15 @@ curl -fsSL https://raw.githubusercontent.com/vaportown/vapor/main/scripts/instal
 "$HOME/.local/bin/vapor" land --forges
 ```
 
-The table shows which hosts support discovery, CI checks, merge, and recall. Use `vapor land --no-merge` to watch checks without requesting a merge.
+The table shows which hosts support discovery, CI checks, merge, and recall. Inside a Vapor session, run `vapor land --no-merge` to watch checks without requesting a merge. It uses `gh pr view` to find the pull request for your branch.
 
 [Download the Mac app](https://vapor.town/download) · [Read the CLI guide](https://vapor.town/docs) · [Check the Vapor license](https://github.com/vaportown/vapor/blob/main/LICENSE)
 
 ## Developer tools
 
-[Choose a check for your pull request](https://vapor.town/developers) or start with the Cumulus demo. With Homebrew on Linux or an Apple silicon Mac, run the two commands below.
+[Choose a check for your pull request](https://vapor.town/developers) or start with the Cumulus demo.
+
+With Homebrew on Linux or an Apple silicon Mac, run the two commands below.
 
 ```sh
 brew install vaportown/tap/cumulus
@@ -42,7 +44,7 @@ Removing Linux from a sample release list flags two passages, one in the README 
 | Project | What you can do |
 | --- | --- |
 | [Vapor](https://github.com/vaportown/vapor) | Run sessions, group work into Missions, and follow pull requests from the terminal. |
-| [Vapor for Mac](https://github.com/vaportown/vapor-mac) | Launch sessions and check remaining quota from the [menu bar](https://vapor.town/app). |
+| [Vapor for Mac](https://github.com/vaportown/vapor-mac) | Check remaining quota from the [menu bar](https://vapor.town/app). Launch sessions there with Rex. |
 | [Vapor Browser](https://github.com/vaportown/vapor-browser) | Use separate [WebKit profiles](https://vapor.town/browser) and hand a sign-in back to a person. |
 | [Vapor Forum](https://github.com/vaportown/vapor-forum) | Share [project threads](https://vapor.town/forum), questions, and decisions across sessions. |
 | [Vapor Trail](https://github.com/vaportown/vapor-trail) | Run `vapor trail --help` to explore local session costs and quota forecasts with the bundled CLI. |

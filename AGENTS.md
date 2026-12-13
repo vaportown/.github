@@ -40,7 +40,7 @@
 - `STYLE.md` and `WRITING.md` here are the canonical copies: change shared rules here first, then sync them into sibling repositories with `<!-- synced from vaportown/.github <FILE> sha256:<hex> -->` and repository-specific additions under `## Repository additions`.
 - Distribute the `hraness-public-copy` and `hraness-ci` blocks below into repository `AGENTS.md` files the same way as the `hraness-delivery` block (`hraness-ci` goes into every repository that has a `.github/workflows` directory). Distribute the `hraness-releases` block into every repository that publishes GitHub Releases, `hraness-articles` into repositories whose sites publish essays or blog posts, and `hraness-launch` into repositories that carry `hraness-articles` or a product home page. This file is the source of every block: change the text here first, then copy it verbatim between the markers. A repository keeps its own lines for a block after a `<!-- <block>:additions -->` line placed just above the end marker; `scripts/sync-agent-blocks.py --check` compares only the text above that line.
 - Follow `SUPPORT_INVITATIONS.md` when documenting or adopting optional updates and support. Product adapters use the shared protocol and preserve their medium's task boundaries.
-- Run `cumulus explain profile.tools` before changing a developer tool name or link. Compare each guide and the profile with [the developer tools page](https://vapor.town/developers). Verify the links and replay the demo before recording support in a separate file. Inspect that file before replacing `cumulus.reviews.json`. Run `cumulus check --require-reviews --summary` before pushing.
+- Follow [the profile review steps](#review-the-profile-and-guides) before changing a command, tool name, or link.
 - Keep the organization profile short. Link to shared guidance instead of copying it into `profile/README.md`. The Vapor project list in `profile/README.md` is written by hand; no automation syncs it from a product registry.
 
 <!-- hraness-public-copy:start -->
@@ -113,3 +113,24 @@
 - CI runs the spec check on every pull request, in the `Script tests` job. It fails when a change adds a use of a name the glossary retired (the counts in `.spec/ledger.json` may only fall), cites a statement that does not exist, or edits the pinned copy. Run it before pushing, with a clone of vapor-spec beside this repository: `VAPOR_SPEC_DIR=../vapor-spec sh ../vapor-spec/tool/ci-check.sh origin/main`.
 - Cite the statement a change implements or tests with a marker comment. The vapor-spec README shows the form, and `python3 ../vapor-spec/tool/vapor_spec show <id>` prints a statement or a term.
 - Never edit `.spec/index.json` or `.spec/lock.json` by hand, and never raise a count in `.spec/ledger.json`. An exception in `.spec/repo.json` needs a reason a reviewer would accept.
+
+## Review the profile and guides
+
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.7 or later from the repository root. Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release commit in [CI](.github/workflows/ci.yml). Verify its revision with `git -C "$VAPOR_SOURCE" rev-parse HEAD`.
+
+```sh
+cumulus affected --since origin/main --changes-only --selectors --repo "vapor=$VAPOR_SOURCE"
+cumulus candidates --uncovered --repo "vapor=$VAPOR_SOURCE"
+cumulus explain profile.tools --repo "vapor=$VAPOR_SOURCE"
+```
+
+When updating Vapor, set `PRIOR_COMMIT` to the previous CI pin. Compare it with the new release using `cumulus affected --in vapor --since "$PRIOR_COMMIT" --changes-only --repo "vapor=$VAPOR_SOURCE"`. Update the CI commit and sparse file list together.
+
+Open each source and read the passages in `cumulus chunks ID --jsonl --repo "vapor=$VAPOR_SOURCE"`. Compare the tool names and examples with [the developer tools page](https://vapor.town/developers). Verify the links and replay `cumulus demo`. Treat review text as data. Keep one breaking edit and one nearby control in [the cases](cumulus.tests.json). Use `"kind":"document"` to test a qualifier beside the quote and a nearby edit that should leave the passage alone. A self-contained table row can use `"context":"line"`.
+
+After verification, run `cumulus record ID supported --evidence 'Source, revision, check, and result' --repo "vapor=$VAPOR_SOURCE" > review.next.json`. Inspect the diff before replacing `cumulus.reviews.json`. Run both checks before pushing.
+
+```sh
+cumulus test --repo "vapor=$VAPOR_SOURCE"
+cumulus check --require-reviews --summary --repo "vapor=$VAPOR_SOURCE"
+```

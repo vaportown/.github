@@ -2,13 +2,49 @@
   "guide.rotation": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At vaportown/vapor eb003b0, ReplacementAdmitted leads to CheckOriginalBeforeStop. The wrapper tests readiness and checks for new work before CommitInPlaceSwap stops the old client. The recovery and arbitrary-event-sequence tests in vapor-core passed.",
-    "fingerprint": "781a7e5bdd95f5b970ae24996a7c79caaa3acb29c8c71f46148e6c2db994bfdb"
+    "evidence": "At vaportown/vapor d63828e, the wrapper checks readiness, drains the original session, and cancels the switch on progress. Seven rotation tests and the terminal test for progress during admission passed. Both examples match this order.",
+    "fingerprint": "6757df650d57403749f644214df6e2dfe1ccb7e51ebcb15c9c73213113554e20"
+  },
+  "profile.demo": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The public tap installation and test passed on macos-15 and ubuntu-latest in vaportown/homebrew-tap run 49092041959. The developer tools page predicts two passages. Cumulus 0.6.1 demo reported README.md line 2 and install.md line 4.",
+    "fingerprint": "5039c56caf131dba7e890ca146a9249390c77f9204eb9a1bde6ba8e06825afa4"
+  },
+  "profile.install": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The linked installer matched Vapor d63828e. Its release checksums cover Apple silicon, ARM64 Linux, and both x86-64 Linux builds. With a temporary home and local archive, the four ~/.local/bin commands matched the release executables byte for byte.",
+    "fingerprint": "02a0f4554757255d53948399386003076763546c3a08e872c2d91c26b76d8b2c"
+  },
+  "profile.land": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Vapor 0.7.25 printed ten matching rows as text and JSON. Outside a session, land --no-merge failed. Inside a test session, a stub gh resolved the branch and a private Unix socket received one request with merge set to false. The watch-only core test passed.",
+    "fingerprint": "8c9059abeb255dadb69fe3b31ebc6bad5778f102e51b94ca03fb49a39f3b7231"
+  },
+  "profile.projects": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "All 33 profile URLs returned HTTP 200. The project descriptions agree with their public READMEs and linked pages. The Mac guide separates menu bar quota tracking from starting sessions in Rex.",
+    "fingerprint": "e33badd279dd631d541df214ac3d57c8e1f2160cf022f8df4bc93902dbb1de8a"
+  },
+  "profile.session": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At Vapor d63828e, the CLI accepts all three providers. The screen limit checks cover Claude Code and Codex. The transcript fallback is specific to Codex. The terminal test for an unrecognized screen switched on a Codex usage limit.",
+    "fingerprint": "cc1434c09197e4bf590af54637021ce0adf2a8a5a98c0d22b9286e42eaea2657"
   },
   "profile.tools": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The developer tools page, project READMEs, and naming guides agree on Cumulus, vapor-spec, and vlint. All 33 profile URLs returned 200. Cumulus 0.2.0 demo identified README.md line 2 and install.md line 4. The tap installation passed on macOS and Linux in homebrew-tap run 49040860059.",
-    "fingerprint": "eb34652b9c7a1df70b3268156660110e7a1289756f4ba838e40925d1ecce7da9"
+    "evidence": "The four naming guides, vapor.town/developers, and the three public repositories agree. The Cumulus demo located two passages, vapor-spec showed trail.identity.one-per-session, and vlint look listed the option for multiple views.",
+    "fingerprint": "63c9a5dca74faf6434762d438e6c8dd887b511cf8202fe68973341a22074785e"
+  },
+  "profile.trail": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Vapor d63828e stages the versioned companion beside the CLI. From the installed macOS archive in a temporary home, vapor trail --help reported vapor-trail-0.6.6 and listed priced fuel and a quota runway forecast.",
+    "fingerprint": "4687136637461714a1153a974ab46a526986093ad00aabfca8e9edaee297d344"
   }
 }
