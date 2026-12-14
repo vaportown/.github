@@ -46,13 +46,15 @@
         {"path": "profile/README.md", "line": "curl -fsSL https://raw.githubusercontent.com/vaportown/vapor/main/scripts/install.sh | sh"},
         {"repository": "vapor", "path": "scripts/install.sh", "line": "REPO=\"vaportown/vapor\""},
         {"repository": "vapor", "path": "scripts/install.sh", "line": "INSTALL_DIR=\"${VAPOR_INSTALL_DIR:-$HOME/.local/bin}\""},
-        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "detect_target() {", "end": "fetch() {"}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "GLIBC_FLOOR=2.39", "end": "fetch() {"}},
         {"repository": "vapor", "path": "scripts/install.sh", "line": "choice=\"$(detect_target)\""},
         {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "for name in vapor vapord vapor-plugin-host \"$trail_name\"; do", "end": "[ \"$layout\" = plain ] || ln -s \"$data_dir/current/$name\" \"$stage_dir/$name\""}},
         {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "release_name=\"${version#v}\"", "end": "[ \"$layout\" = plain ] || [ -z \"$previous_current\" ] || publish_current"}},
         {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "layout=linked", "end": "chmod 755 \"$programs/vapor\" \"$programs/vapord\""}},
         {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "if [ -f \"$extract_dir/vapor-plugin-host\" ]; then", "end": "chmod 755 \"$programs/vapor-plugin-host\""}},
-        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "publish_current() {", "end": "replace_link \"$data_dir/.current.$$\" \"$data_dir/current\""}}
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "publish_current() {", "end": "replace_link \"$data_dir/.current.$$\" \"$data_dir/current\""}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "replace_link() {", "end": "{ rm -f \"$2\" && mv -f \"$1\" \"$2\"; }"}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "vapor_folder() {", "end": "printf '%s\\n' \"$old\""}}
       ],
       "targets": [
         {"path": "profile/README.md", "quote": "the installer places"},
@@ -60,7 +62,7 @@
       ],
       "terms": [".local/bin", "ARM64 Linux"],
       "maxAgeDays": 180,
-      "review": "Compare the linked installer with the selected Vapor release. Check each platform against SHA256SUMS. Install into a disposable home and confirm that the default commands resolve to the release binaries. Test a fresh install, a reinstall, and a switch from another release. For each link, compare the file it resolves to with the archive. Check the version record separately. Try an interrupted switch and a retry."
+      "review": "Compare the linked installer with the selected Vapor release. Check each platform against SHA256SUMS. Install into a disposable home and confirm that the default commands resolve to the release binaries. Test a fresh install, a reinstall, and a switch from another release. For each link, compare the file it resolves to with the archive. Check the version record separately. Try an interrupted switch and a retry. Try an older glibc and a host without SQLite."
     },
     "profile.forges": {
       "statement": "Vapor lists discovery, checks, merge, and recall by forge. The AWS CodeCommit row reports approval rules.",
@@ -198,7 +200,7 @@
     "review.commands": {
       "statement": "The profile checks read the Vapor checkout. The local report includes profile edits. The release comparison lists claims whose selected sources changed.",
       "sources": [
-        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Read the CLI sources for the profile examples", "end": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor"}}
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Read the CLI sources for the profile examples", "end": "- name: Install the workflow YAML parser"}}
       ],
       "targets": [
         {"path": "AGENTS.md", "quote": "Use [Cumulus]"},
@@ -214,7 +216,8 @@
     "review.spec": {
       "statement": "Cumulus can show a rule from the pinned index and check guide changes against it. The pre-push check uses the tool at the pinned revision.",
       "sources": [
-        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "on:", "end": "workflow_dispatch:"}},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "test:", "end": "- name: Read the CLI sources for the profile examples"}},
         {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0"},
         {"path": ".spec/lock.json", "pointer": "/commit"}
       ],
@@ -224,7 +227,7 @@
         {"path": "AGENTS.md", "quote": "To compare the local guides", "context": "line"}
       ],
       "maxAgeDays": 180,
-      "review": "Compare the sample statement with the pinned tool and read the marker instructions. Run both checks from the repository root. Try a missing citation in a scratch copy. Check that both commands reject it."
+      "review": "Compare the sample statement with the pinned tool and read the marker instructions. Run both checks from the repository root. Try a missing citation in a scratch copy. Check that both commands reject it. Check which events start the job and whether it can skip a failed check."
     }
   }
 }

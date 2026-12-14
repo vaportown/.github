@@ -931,7 +931,7 @@
       "before": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor",
       "after": "run: cumulus check --summary --repo vapor=.sources/vapor",
       "expect": ["review.commands"],
-      "expectBroken": ["review.commands"]
+      "expectBroken": []
     },
     "review.ci-control": {
       "path": ".github/workflows/ci.yml",
@@ -1071,7 +1071,7 @@
       "before": "vaportown/vapor-spec@4545ec6",
       "after": "vaportown/vapor-spec@1234567",
       "expect": ["review.spec"],
-      "expectBroken": ["review.spec"]
+      "expectBroken": []
     },
     "spec.setup": {
       "path": ".github/workflows/ci.yml",
@@ -1092,6 +1092,90 @@
       "pointer": "/commit",
       "value": "0000000000000000000000000000000000000000",
       "expect": ["review.spec"]
+    },
+    "install.darwin": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "mv -hf \"$1\" \"$2\"",
+      "after": "mv -f \"$1\" \"$2\"",
+      "expect": ["profile.install"]
+    },
+    "install.gnu": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "mv -Tf \"$1\" \"$2\"",
+      "after": "mv -f \"$1\" \"$2\"",
+      "expect": ["profile.install"]
+    },
+    "install.folder": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "old=\"$HOME/$1/vapor\"",
+      "after": "old=\"$HOME/$1/elsewhere\"",
+      "expect": ["profile.install"]
+    },
+    "install.lock": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "lock_fd() {",
+      "after": "wait_lock() {",
+      "expect": []
+    },
+    "spec.trigger": {
+      "path": ".github/workflows/ci.yml",
+      "before": "  pull_request:",
+      "after": "  merge_group:",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "spec.optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08",
+      "after": "uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08\n        continue-on-error: true",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "spec.skip": {
+      "path": ".github/workflows/ci.yml",
+      "before": "    name: Script tests",
+      "after": "    name: Script tests\n    if: false",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "review.optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor",
+      "after": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor\n        continue-on-error: true",
+      "expect": ["review.commands"],
+      "expectBroken": []
+    },
+    "review.step-after": {
+      "path": ".github/workflows/ci.yml",
+      "before": "sudo apt-get update",
+      "after": "sudo apt-get -q update",
+      "expect": [],
+      "expectBroken": []
+    },
+    "install.floor": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "GLIBC_FLOOR=2.39",
+      "after": "GLIBC_FLOOR=2.31",
+      "expect": ["profile.install"]
+    },
+    "install.older": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "\"x86_64-unknown-linux-musl\" sure \"glibc $glibc is older",
+      "after": "\"x86_64-unknown-linux-gnu\" sure \"glibc $glibc is older",
+      "expect": ["profile.install"]
+    },
+    "install.sqlite": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "elif [ \"$3\" = no ]; then",
+      "after": "elif [ \"$3\" = yes ]; then",
+      "expect": ["profile.install"]
     }
   }
 }
