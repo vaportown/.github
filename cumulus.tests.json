@@ -1117,8 +1117,8 @@
     "install.lock": {
       "repository": "vapor",
       "path": "scripts/install.sh",
-      "before": "lock_fd() {",
-      "after": "wait_lock() {",
+      "before": "Takes an exclusive lock on descriptor",
+      "after": "Locks descriptor",
       "expect": []
     },
     "spec.trigger": {
