@@ -13,7 +13,8 @@ block by block, following the applicability rules in that file:
 
   hraness-delivery, hraness-public-copy   every repository
   browser-automation  every repository, entirely within the first 16 KiB
-  hraness-vapor     Vapor projects, including Cumulus and vlint. For a local
+  hraness-vapor     Vapor projects, including Cumulus and vlint. Check the
+                    Claude import and any nonempty Codex override. For a local
                     checkout with a custom directory name, request this block
                     explicitly with --path . --block hraness-vapor.
   hraness-ci        every repository with files in .github/workflows
@@ -40,9 +41,11 @@ import base64
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
 
 BLOCK = re.compile(r"<!-- (hraness-[a-z0-9-]+):start -->\n(.*?)<!-- \1:end -->", re.DOTALL)
@@ -126,6 +129,47 @@ def gh_api(path: str, paginate: bool = False) -> object | None:
     return [item for page in data for item in page] if paginate and data is not None else data
 
 
+@cache
+def instruction_rules() -> dict:
+    # Load the reader and import check from this tool's directory, never from a target.
+    return runpy.run_path(str(Path(__file__).resolve().with_name("register-browser-policy.py")))
+
+
+def instruction(repo: Path | str, name: str) -> str | None:
+    try:
+        if isinstance(repo, Path):
+            _, snapshot, _ = instruction_rules()["repository_instruction"](repo.resolve(), name)
+            if snapshot is None:
+                return None
+            data = snapshot[0]
+        else:
+            blob = gh_api(f"repos/{repo}/contents/{name}")
+            if blob is None:
+                return None
+            if not isinstance(blob, dict) or blob.get("encoding", "base64") != "base64":
+                raise ValueError
+            content = blob.get("content")
+            if not isinstance(content, str):
+                raise ValueError
+            data = base64.b64decode("".join(content.split()), validate=True)
+        return data.decode().replace("\r\n", "\n")
+    except (OSError, RuntimeError, ValueError):
+        raise RuntimeError(f"cannot read {name} in {repo}") from None
+
+
+def vapor_drift(repo: Path | str, expected: str) -> list[str]:
+    failed = []
+    claude = instruction(repo, "CLAUDE.md")
+    if not claude or not instruction_rules()["active_agents_import"](claude.encode()):
+        failed.append("CLAUDE.md")
+    override = instruction(repo, "AGENTS.override.md") or ""
+    if override.strip():
+        status = compare({"hraness-vapor": expected}, override, {"vapor": True})
+        if status["hraness-vapor"] != "ok":
+            failed.append("AGENTS.override.md")
+    return failed
+
+
 def remote_target(repo: str) -> tuple[str | None, dict[str, bool | None]]:
     blob = gh_api(f"repos/{repo}/contents/AGENTS.md")
     text = base64.b64decode(blob["content"]).decode() if isinstance(blob, dict) and blob.get("content") else None
@@ -135,11 +179,12 @@ def remote_target(repo: str) -> tuple[str | None, dict[str, bool | None]]:
     return text, {"workflows": has_workflows, "releases": bool(releases)}
 
 
-def local_target(root: Path) -> tuple[str | None, dict[str, bool | None]]:
+def local_target(root: Path, vapor: bool = False) -> tuple[str | None, dict[str, bool | None]]:
     agents = root / "AGENTS.md"
     workflows = root / ".github" / "workflows"
     has_workflows = workflows.is_dir() and any(p.suffix in (".yml", ".yaml") for p in workflows.iterdir())
-    return (agents.read_text() if agents.is_file() else None), {"workflows": has_workflows, "releases": None}
+    text = instruction(root, "AGENTS.md") if vapor else (agents.read_text() if agents.is_file() else None)
+    return text, {"workflows": has_workflows, "releases": None}
 
 
 def org_repos(org: str, visibility: str, include_forks: bool = False, include_self: bool = False) -> list[str]:
@@ -182,13 +227,20 @@ def main(argv: list[str] | None = None) -> int:
             ap.error("give --org, --repo or --path")
         results = {}
         for kind, target in targets:
-            text, facts = local_target(Path(target)) if kind == "path" else remote_target(target)
             repo = (Path(target).resolve().name if kind == "path" else target.rsplit("/", 1)[-1]).casefold()
-            facts["vapor"] = (
+            vapor = (
                 repo in ("vapor", "vaportown", "cumulus", "vlint") or repo.startswith("vapor-")
                 or (kind == "path" and "hraness-vapor" in a.block)
             )
-            results[target] = {"agents_md": text is not None, "blocks": compare(canonical, text, facts)}
+            check_vapor = vapor and "hraness-vapor" in canonical
+            text, facts = local_target(Path(target), check_vapor) if kind == "path" else remote_target(target)
+            status = compare(canonical, text, dict(facts, vapor=vapor))
+            results[target] = {"agents_md": text is not None, "blocks": status}
+            if check_vapor and status["hraness-vapor"] == "ok":
+                failed = vapor_drift(Path(target) if kind == "path" else target, canonical["hraness-vapor"])
+                if failed:
+                    status["hraness-vapor"] = "drift"
+                    results[target]["files"] = failed
     except RuntimeError as error:
         print(f"sync-agent-blocks: {error}", file=sys.stderr)
         return 2
@@ -204,7 +256,11 @@ def main(argv: list[str] | None = None) -> int:
             print("|---|" + "---|" * len(names))
             for target, result in sorted(drifted.items()):
                 note = "" if result["agents_md"] else " (no AGENTS.md)"
+                if "files" in result:
+                    note = " (check " + ", ".join(result["files"]) + ")"
                 print(f"| {target}{note} | " + " | ".join(result["blocks"][n] for n in names) + " |")
+            if any("files" in r for r in drifted.values()):
+                print("\nImport `@AGENTS.md` on its own line in `CLAUDE.md`. Keep the Vapor block in any nonempty `AGENTS.override.md`.")
             print(f"\nCopy each drifted or missing block verbatim from {CANONICAL_REPO} AGENTS.md. Put browser-automation first so hosted agents receive it; use register-browser-policy.py --repo for that scoped update. Keep other repository-specific lines after their `<!-- hraness-<name>:additions -->` line.")
     return 1 if drifted else 0
 
