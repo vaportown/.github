@@ -1,9 +1,12 @@
+import base64
 import io
+import json
 import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from helpers import ROOT, load_script
 
@@ -150,6 +153,67 @@ class SyncAgentBlocksTest(unittest.TestCase):
                         self.assertEqual(sync.main(["--check", "--canonical", str(canonical), "--path", ".", *extra]), 1)
                 finally:
                     os.chdir(previous)
+
+    def test_local_vapor_guidance_reaches_claude_and_codex(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "custom-checkout"
+            repo.mkdir()
+            template = (ROOT / "templates/AGENTS.md").read_text()
+            (repo / "AGENTS.md").write_text(template)
+            (repo / "scripts").mkdir()
+            (repo / "scripts/register-browser-policy.py").write_text("raise AssertionError()")
+            args = ["--check", "--path", str(repo), "--block", "hraness-vapor"]
+            for claude, override, missing in [
+                ("~~~md\n@AGENTS.md\n~~~", "", "CLAUDE.md"),
+                ("<!--\n@AGENTS.md\n-->", "", "CLAUDE.md"),
+                ("@AGENTS.md", "private fixture", "AGENTS.override.md"),
+                ("@./AGENTS.md", template.replace("<!-- hraness-vapor:end -->", "Extra\n<!-- hraness-vapor:end -->"), "AGENTS.override.md"),
+                ("@AGENTS.md", template, None),
+                ("@AGENTS.md", template.replace("\n", "\r\n"), None),
+                ("@./AGENTS.md", " \n", None),
+            ]:
+                (repo / "CLAUDE.md").write_text(claude)
+                (repo / "AGENTS.override.md").write_text(override)
+                with self.subTest(missing=missing), redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(sync.main(args), int(missing is not None))
+                    if missing:
+                        self.assertIn(missing, out.getvalue())
+                    self.assertNotIn("private fixture", out.getvalue())
+            (repo / "CLAUDE.md").unlink()
+            (repo / "CLAUDE.md").symlink_to(ROOT / "templates/CLAUDE.md")
+            with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+                self.assertEqual(sync.main(args), 2)
+                self.assertEqual(sync.main(args[:-1] + ["browser-automation"]), 0)
+            (repo / "AGENTS.md").unlink()
+            with redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(sync.main(args), 1)
+                self.assertIn("(no AGENTS.md)", out.getvalue())
+
+    def test_remote_vapor_entry_points_are_scoped_to_the_project_block(self):
+        template = (ROOT / "templates/AGENTS.md").read_bytes()
+        files = {"AGENTS.md": template}
+
+        def api(path):
+            data = files.get(path.split("/")[-1])
+            return {"content": base64.b64encode(data).decode()} if data is not None else None
+
+        def check(repo="vapor", block="hraness-vapor"):
+            with redirect_stdout(io.StringIO()) as out:
+                code = sync.main(["--check", "--repo", f"org/{repo}", "--block", block, "--json"])
+            self.assertNotIn("private fixture", out.getvalue())
+            return code, json.loads(out.getvalue())["drifted"]
+
+        with patch.object(sync, "gh_api", side_effect=api) as remote:
+            self.assertEqual(check("other"), (0, []))
+            self.assertEqual(check(block="browser-automation"), (0, []))
+            self.assertFalse(any(call.args[0].endswith(("CLAUDE.md", "AGENTS.override.md")) for call in remote.call_args_list))
+            self.assertEqual(check(), (1, ["org/vapor"]))
+            files["CLAUDE.md"] = b"@AGENTS.md\n"
+            self.assertEqual(check(), (0, []))
+            files["AGENTS.override.md"] = b"private fixture"
+            self.assertEqual(check(), (1, ["org/vapor"]))
+            files["AGENTS.override.md"] = template
+            self.assertEqual(check(), (0, []))
 
     def test_browser_rule_is_required_and_independent_of_delivery(self):
         canonical = {"browser-automation": "- Browser rule."}
