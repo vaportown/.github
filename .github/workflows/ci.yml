@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vaportown/vapor
-          ref: 9cbb13009e993aa45f2cbc340020394d8640a28d # v0.7.27
+          ref: 2e781f6a5cba6084c4233fd5540086729d42c79e # v0.7.33
           path: .sources/vapor
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -57,6 +57,7 @@ jobs:
             /crates/vapor-core/src/forge.rs
             /crates/vapor-core/src/landing.rs
             /crates/vapor-core/src/rotation.rs
+            /crates/vapor-os/src/update.rs
             /crates/vapor-providers/src/trail.rs
             /crates/vapor-store/src/landings.rs
             /crates/vapor/src/command.rs
@@ -68,7 +69,7 @@ jobs:
             /scripts/stage-trail.sh
             /scripts/trail-release.sha256
       - name: Install Cumulus
-        uses: vaportown/cumulus@82e37f0fac4b3bce1fa1c36a1c11e6b2d81fcfb5 # v0.9.0
+        uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0
       - name: Replay the demo from the organization profile
         shell: bash
         run: |

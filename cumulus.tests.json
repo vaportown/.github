@@ -931,7 +931,7 @@
       "before": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor",
       "after": "run: cumulus check --summary --repo vapor=.sources/vapor",
       "expect": ["review.commands"],
-      "expectBroken": ["review.commands"]
+      "expectBroken": []
     },
     "review.ci-control": {
       "path": ".github/workflows/ci.yml",
@@ -939,6 +939,243 @@
       "after": "name: Verify\n",
       "expect": [],
       "expectBroken": []
+    },
+    "install.stage": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "ln -s \"$data_dir/current/$name\" \"$stage_dir/$name\"",
+      "after": "ln -s \"$data_dir/previous/$name\" \"$stage_dir/$name\"",
+      "expect": ["profile.install"]
+    },
+    "install.anchor": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "ln -s \"versions/$release_name\"",
+      "after": "ln -s \"missing/$release_name\"",
+      "expect": ["profile.install"]
+    },
+    "install.first": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "[ -n \"$previous_current\" ] || publish_current",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "install.switch": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "[ \"$layout\" = plain ] || [ -z \"$previous_current\" ] || publish_current",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "install.rename": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "replace_link \"$data_dir/.current.$$\" \"$data_dir/current\"",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "install.layout": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "layout=linked",
+      "after": "layout=plain",
+      "expect": ["profile.install"]
+    },
+    "install.bin": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "cp \"$extract_dir/vapor\" \"$programs/vapor\"",
+      "after": "cp \"$extract_dir/vapord\" \"$programs/vapor\"",
+      "expect": ["profile.install"]
+    },
+    "install.neighbor": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "All publishers lock the destination directory inode",
+      "after": "Publishers lock the destination directory inode",
+      "expect": []
+    },
+    "trail.location": {
+      "repository": "vapor",
+      "path": "crates/vapor-os/src/update.rs",
+      "before": "release_program(&folders.data.join(\"versions\"), &exe)",
+      "after": "release_program(&folders.data.join(\"previous\"), &exe)",
+      "expect": ["profile.trail"]
+    },
+    "trail.program": {
+      "repository": "vapor",
+      "path": "crates/vapor-os/src/update.rs",
+      "before": "let program = program.canonicalize().ok()?;",
+      "after": "let program = program.to_owned();",
+      "expect": ["profile.trail"]
+    },
+    "trail.other": {
+      "repository": "vapor",
+      "path": "crates/vapor-os/src/update.rs",
+      "before": "pub fn release_target()",
+      "after": "pub fn archive_target()",
+      "expect": []
+    },
+    "install.host": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "cp \"$extract_dir/vapor-plugin-host\" \"$programs/vapor-plugin-host\"",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "spec.show": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus spec show trail.identity.one-per-session",
+      "after": "cumulus spec show missing.item",
+      "expect": ["review.spec"]
+    },
+    "spec.verify": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--verify-pin ../vapor-spec",
+      "after": "--verify-pin .",
+      "expect": ["review.spec"]
+    },
+    "spec.base": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--diff-base origin/main",
+      "after": "--diff-base HEAD",
+      "expect": ["review.spec"]
+    },
+    "spec.pinned": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "sh ../vapor-spec/tool/ci-check.sh origin/main",
+      "after": "true",
+      "expect": ["review.spec"]
+    },
+    "spec.control": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "## Review the profile and guides",
+      "after": "## Check the profile and guides",
+      "expect": []
+    },
+    "review.version": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "0.15 or later from the repository root",
+      "after": "0.9 or later from the repository root",
+      "expect": ["review.commands"]
+    },
+    "spec.action": {
+      "path": ".github/workflows/ci.yml",
+      "before": "vaportown/vapor-spec@4545ec6",
+      "after": "vaportown/vapor-spec@1234567",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "spec.setup": {
+      "path": ".github/workflows/ci.yml",
+      "before": "vaportown/cumulus@43c5571",
+      "after": "vaportown/cumulus@1234567",
+      "expect": ["review.commands", "review.spec"],
+      "expectBroken": ["review.spec"]
+    },
+    "review.layout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "/crates/vapor-os/src/update.rs",
+      "after": "/crates/vapor-os/src/other.rs",
+      "expect": ["review.commands"],
+      "expectBroken": []
+    },
+    "spec.pin": {
+      "path": ".spec/lock.json",
+      "pointer": "/commit",
+      "value": "0000000000000000000000000000000000000000",
+      "expect": ["review.spec"]
+    },
+    "install.darwin": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "mv -hf \"$1\" \"$2\"",
+      "after": "mv -f \"$1\" \"$2\"",
+      "expect": ["profile.install"]
+    },
+    "install.gnu": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "mv -Tf \"$1\" \"$2\"",
+      "after": "mv -f \"$1\" \"$2\"",
+      "expect": ["profile.install"]
+    },
+    "install.folder": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "old=\"$HOME/$1/vapor\"",
+      "after": "old=\"$HOME/$1/elsewhere\"",
+      "expect": ["profile.install"]
+    },
+    "install.lock": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "Takes an exclusive lock on descriptor",
+      "after": "Locks descriptor",
+      "expect": []
+    },
+    "spec.trigger": {
+      "path": ".github/workflows/ci.yml",
+      "before": "  pull_request:",
+      "after": "  merge_group:",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "spec.optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08",
+      "after": "uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08\n        continue-on-error: true",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "spec.skip": {
+      "path": ".github/workflows/ci.yml",
+      "before": "    name: Script tests",
+      "after": "    name: Script tests\n    if: false",
+      "expect": ["review.spec"],
+      "expectBroken": []
+    },
+    "review.optional": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor",
+      "after": "run: cumulus check --require-reviews --summary --repo vapor=.sources/vapor\n        continue-on-error: true",
+      "expect": ["review.commands"],
+      "expectBroken": []
+    },
+    "review.step-after": {
+      "path": ".github/workflows/ci.yml",
+      "before": "sudo apt-get update",
+      "after": "sudo apt-get -q update",
+      "expect": [],
+      "expectBroken": []
+    },
+    "install.floor": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "GLIBC_FLOOR=2.39",
+      "after": "GLIBC_FLOOR=2.31",
+      "expect": ["profile.install"]
+    },
+    "install.older": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "\"x86_64-unknown-linux-musl\" sure \"glibc $glibc is older",
+      "after": "\"x86_64-unknown-linux-gnu\" sure \"glibc $glibc is older",
+      "expect": ["profile.install"]
+    },
+    "install.sqlite": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "elif [ \"$3\" = no ]; then",
+      "after": "elif [ \"$3\" = yes ]; then",
+      "expect": ["profile.install"]
     }
   }
 }
