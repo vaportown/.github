@@ -19,9 +19,9 @@
   },
   "profile.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The linked installer matched Vapor 9cbb130. The 0.7.27 checksums list Apple silicon, ARM64 Linux, and both x86-64 Linux builds. In a temporary home, all four commands installed under ~/.local/bin matched the Apple silicon release executables byte for byte.",
-    "fingerprint": "02a0f4554757255d53948399386003076763546c3a08e872c2d91c26b76d8b2c"
+    "date": "2026-12-14",
+    "evidence": "The installer linked from the profile matched the script at Vapor 0.7.33 (2e781f6). In disposable home directories the four archives produced four working links under ~/.local/bin. The targets matched the release bytes. Host selection was simulated for Linux. Reinstall, a switch from 0.7.32, interruption at the switch, and retry worked. A later failure writing the version record left it behind the binaries until retry. Replacing the link destination or skipping publication broke the links or kept old bytes.",
+    "fingerprint": "24ae7b5af223174e469eba72cfb159662009a6bb71f680091df1162d9c1802ee"
   },
   "profile.land": {
     "assessment": "supported",
@@ -49,14 +49,20 @@
   },
   "profile.trail": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 stages the versioned helper beside the CLI. The 0.7.27 Apple silicon archive and the installed copy matched the pinned Trail digest. In a temporary home, vapor trail --version reported 0.6.7 and vapor trail --help listed priced fuel and a quota forecast.",
-    "fingerprint": "82d1c4662a6abcec2fe9ec39c1a67792c0d24cce0b8f4afde5279802a75381f3"
+    "date": "2026-12-14",
+    "evidence": "At 2e781f6 the CLI resolves its own release directory before finding the Trail helper. The Apple silicon installer supplied the binary in the checksum list. Running vapor trail --version from that installation reported 0.6.7. In a temporary home, vapor trail --help listed priced fuel and a quota forecast.",
+    "fingerprint": "cf55620c47d2ae32ce42f917e87280fab7714d68101f33e68fbeb709465a5029"
   },
   "review.commands": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "With Vapor 9cbb130, Cumulus 0.9.0 and 0.9.1 located profile.tools, ran 134 cases, and accepted the reviews. Adding a qualifier to the CodeCommit sentence reopened profile.forges and failed the required review. The source filter omitted that edit.",
-    "fingerprint": "489d0c0ce1e9cccd6f89b6215aa50539c6127cbf27aa0dae23be96a5ccb17d82"
+    "date": "2026-12-14",
+    "evidence": "Ran both command groups with Cumulus 0.15.0 and Vapor 2e781f6. A scratch edit to the CodeCommit sentence reopened only profile.forges beyond the baseline and failed the required check. The release report stayed the same. Comparing 9cbb130 and 2e781f6 located the Trail lookup in the provider and the operating system module.",
+    "fingerprint": "8b56cca558b43f4a11ed43001a87767ee97aa3a9a1c673b292b84039f9728e21"
+  },
+  "review.spec": {
+    "assessment": "supported",
+    "date": "2026-12-14",
+    "evidence": "Cumulus 0.15.0 and the tool pinned at 4545ec6 printed the same trail.identity.one-per-session statement byte for byte. Both passed the guide check and rejected a synthetic marker that cited a missing statement on the same line.",
+    "fingerprint": "e14560717897d307ca29738986f490e8867d219ec78e9c830e9f1424626e5d6b"
   }
 }

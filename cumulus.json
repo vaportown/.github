@@ -48,8 +48,11 @@
         {"repository": "vapor", "path": "scripts/install.sh", "line": "INSTALL_DIR=\"${VAPOR_INSTALL_DIR:-$HOME/.local/bin}\""},
         {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "detect_target() {", "end": "fetch() {"}},
         {"repository": "vapor", "path": "scripts/install.sh", "line": "choice=\"$(detect_target)\""},
-        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "for name in vapor vapord vapor-plugin-host \"$trail_name\"; do", "end": "names=\"$names $name\""}},
-        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "release_dir=\"$INSTALL_DIR\"", "end": "mv -f \"$stage_dir/vapord\" \"$INSTALL_DIR/vapord\""}}
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "for name in vapor vapord vapor-plugin-host \"$trail_name\"; do", "end": "[ \"$layout\" = plain ] || ln -s \"$data_dir/current/$name\" \"$stage_dir/$name\""}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "release_name=\"${version#v}\"", "end": "[ \"$layout\" = plain ] || [ -z \"$previous_current\" ] || publish_current"}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "layout=linked", "end": "chmod 755 \"$programs/vapor\" \"$programs/vapord\""}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "if [ -f \"$extract_dir/vapor-plugin-host\" ]; then", "end": "chmod 755 \"$programs/vapor-plugin-host\""}},
+        {"repository": "vapor", "path": "scripts/install.sh", "range": {"start": "publish_current() {", "end": "replace_link \"$data_dir/.current.$$\" \"$data_dir/current\""}}
       ],
       "targets": [
         {"path": "profile/README.md", "quote": "the installer places"},
@@ -57,7 +60,7 @@
       ],
       "terms": [".local/bin", "ARM64 Linux"],
       "maxAgeDays": 180,
-      "review": "Compare the linked installer with the selected Vapor release. Check each platform against SHA256SUMS. Install into a disposable home and confirm that the default commands resolve to the release binaries."
+      "review": "Compare the linked installer with the selected Vapor release. Check each platform against SHA256SUMS. Install into a disposable home and confirm that the default commands resolve to the release binaries. Test a fresh install, a reinstall, and a switch from another release. For each link, compare the file it resolves to with the archive. Check the version record separately. Try an interrupted switch and a retry."
     },
     "profile.forges": {
       "statement": "Vapor lists discovery, checks, merge, and recall by forge. The AWS CodeCommit row reports approval rules.",
@@ -160,6 +163,7 @@
         {"repository": "vapor", "path": "crates/vapor/src/trail.rs", "line": "if args.first().is_some_and(|s| s == \"advise\") {"},
         {"repository": "vapor", "path": "crates/vapor/src/trail.rs", "range": {"start": "let path = vapor_providers::trail::executable_path().map_err(|e| e.to_string())?;", "end": "Err(format!(\"cannot launch Vapor Trail: {}\", cmd.exec()))"}},
         {"repository": "vapor", "path": "crates/vapor-providers/src/trail.rs", "range": {"start": "/// The `trail` binary from the pinned vapor-trail release, staged beside `vapor` and `vapord`.", "end": "Ok(path)"}},
+        {"repository": "vapor", "path": "crates/vapor-os/src/update.rs", "range": {"start": "pub fn release_program(versions: &Path, program: &Path) -> Option<PathBuf> {", "end": ".clone())"}},
         {"repository": "vapor", "path": ".github/workflows/release-build.yml", "line": "bash scripts/stage-trail.sh \"$STAGE\" \"$TARGET\""},
         {"repository": "vapor", "path": "scripts/stage-trail.sh", "range": {"start": "target=${2:-}", "end": "mv -f \"$stage\" \"$dest/$name\""}},
         {"repository": "vapor", "path": "scripts/trail-release.sha256", "url": "https://github.com/vaportown/vapor-trail/releases"},
@@ -171,7 +175,7 @@
       ],
       "terms": ["vapor trail --help"],
       "maxAgeDays": 180,
-      "review": "Run vapor trail --help from the Vapor release in a disposable home. Compare the executable beside Vapor with the pinned checksum for the target. Confirm the version, priced fuel, and quota forecast. Trace the staging, installation, and launch paths."
+      "review": "Run vapor trail --help from the Vapor release in a disposable home. Compare the executable beside Vapor with the pinned checksum for the target. Confirm the version, priced fuel, and quota forecast. Trace the staging, installation, and launch paths. Check how the running CLI finds a sibling after the installer changes the current link."
     },
     "profile.projects": {
       "statement": "The project table and reading links point to public Vapor tools, guides, and examples.",
@@ -206,6 +210,21 @@
       ],
       "maxAgeDays": 180,
       "review": "Verify VAPOR_SOURCE against the CI pin and run both command blocks. Change the CodeCommit sentence in a disposable checkout. Compare the two reports and check that the required review fails."
+    },
+    "review.spec": {
+      "statement": "Cumulus can show a rule from the pinned index and check guide changes against it. The pre-push check uses the tool at the pinned revision.",
+      "sources": [
+        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/vapor-spec@4545ec6b1b192fe811a389765d75593b23bbc619 # main 2026-12-08"},
+        {"path": ".github/workflows/ci.yml", "line": "uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0"},
+        {"path": ".spec/lock.json", "pointer": "/commit"}
+      ],
+      "targets": [
+        {"path": "AGENTS.md", "quote": "CI runs the spec check", "context": "line"},
+        {"path": "AGENTS.md", "quote": "Cite the statement a change implements", "context": "line"},
+        {"path": "AGENTS.md", "quote": "To compare the local guides", "context": "line"}
+      ],
+      "maxAgeDays": 180,
+      "review": "Compare the sample statement with the pinned tool and read the marker instructions. Run both checks from the repository root. Try a missing citation in a scratch copy. Check that both commands reject it."
     }
   }
 }

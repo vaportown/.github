@@ -939,6 +939,159 @@
       "after": "name: Verify\n",
       "expect": [],
       "expectBroken": []
+    },
+    "install.stage": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "ln -s \"$data_dir/current/$name\" \"$stage_dir/$name\"",
+      "after": "ln -s \"$data_dir/previous/$name\" \"$stage_dir/$name\"",
+      "expect": ["profile.install"]
+    },
+    "install.anchor": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "ln -s \"versions/$release_name\"",
+      "after": "ln -s \"missing/$release_name\"",
+      "expect": ["profile.install"]
+    },
+    "install.first": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "[ -n \"$previous_current\" ] || publish_current",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "install.switch": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "[ \"$layout\" = plain ] || [ -z \"$previous_current\" ] || publish_current",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "install.rename": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "replace_link \"$data_dir/.current.$$\" \"$data_dir/current\"",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "install.layout": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "layout=linked",
+      "after": "layout=plain",
+      "expect": ["profile.install"]
+    },
+    "install.bin": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "cp \"$extract_dir/vapor\" \"$programs/vapor\"",
+      "after": "cp \"$extract_dir/vapord\" \"$programs/vapor\"",
+      "expect": ["profile.install"]
+    },
+    "install.neighbor": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "All publishers lock the destination directory inode",
+      "after": "Publishers lock the destination directory inode",
+      "expect": []
+    },
+    "trail.location": {
+      "repository": "vapor",
+      "path": "crates/vapor-os/src/update.rs",
+      "before": "release_program(&folders.data.join(\"versions\"), &exe)",
+      "after": "release_program(&folders.data.join(\"previous\"), &exe)",
+      "expect": ["profile.trail"]
+    },
+    "trail.program": {
+      "repository": "vapor",
+      "path": "crates/vapor-os/src/update.rs",
+      "before": "let program = program.canonicalize().ok()?;",
+      "after": "let program = program.to_owned();",
+      "expect": ["profile.trail"]
+    },
+    "trail.other": {
+      "repository": "vapor",
+      "path": "crates/vapor-os/src/update.rs",
+      "before": "pub fn release_target()",
+      "after": "pub fn archive_target()",
+      "expect": []
+    },
+    "install.host": {
+      "repository": "vapor",
+      "path": "scripts/install.sh",
+      "before": "cp \"$extract_dir/vapor-plugin-host\" \"$programs/vapor-plugin-host\"",
+      "after": ":",
+      "expect": ["profile.install"]
+    },
+    "spec.show": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus spec show trail.identity.one-per-session",
+      "after": "cumulus spec show missing.item",
+      "expect": ["review.spec"]
+    },
+    "spec.verify": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--verify-pin ../vapor-spec",
+      "after": "--verify-pin .",
+      "expect": ["review.spec"]
+    },
+    "spec.base": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--diff-base origin/main",
+      "after": "--diff-base HEAD",
+      "expect": ["review.spec"]
+    },
+    "spec.pinned": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "sh ../vapor-spec/tool/ci-check.sh origin/main",
+      "after": "true",
+      "expect": ["review.spec"]
+    },
+    "spec.control": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "## Review the profile and guides",
+      "after": "## Check the profile and guides",
+      "expect": []
+    },
+    "review.version": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "0.15 or later from the repository root",
+      "after": "0.9 or later from the repository root",
+      "expect": ["review.commands"]
+    },
+    "spec.action": {
+      "path": ".github/workflows/ci.yml",
+      "before": "vaportown/vapor-spec@4545ec6",
+      "after": "vaportown/vapor-spec@1234567",
+      "expect": ["review.spec"],
+      "expectBroken": ["review.spec"]
+    },
+    "spec.setup": {
+      "path": ".github/workflows/ci.yml",
+      "before": "vaportown/cumulus@43c5571",
+      "after": "vaportown/cumulus@1234567",
+      "expect": ["review.commands", "review.spec"],
+      "expectBroken": ["review.spec"]
+    },
+    "review.layout": {
+      "path": ".github/workflows/ci.yml",
+      "before": "/crates/vapor-os/src/update.rs",
+      "after": "/crates/vapor-os/src/other.rs",
+      "expect": ["review.commands"],
+      "expectBroken": []
+    },
+    "spec.pin": {
+      "path": ".spec/lock.json",
+      "pointer": "/commit",
+      "value": "0000000000000000000000000000000000000000",
+      "expect": ["review.spec"]
     }
   }
 }

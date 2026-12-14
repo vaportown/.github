@@ -121,12 +121,13 @@ Prove the smallest useful change from start to finish before extending it. Try a
 
 - [`vaportown/vapor-spec`](https://github.com/vaportown/vapor-spec) defines the name of each Vapor concept and the behaviour each product must show, and this repository implements its `guides` component. `.spec/` pins one commit of it. Use the glossary's words in the guides, blocks, templates, and documents here: a harness is one AI subscription set up on a machine, a session is one conversation with a harness, a trail is the portable record of a session, and fuel is the normalized cost.
 - CI runs the spec check on every pull request, in the `Script tests` job. It fails when a change adds a use of a name the glossary retired (the counts in `.spec/ledger.json` may only fall), cites a statement that does not exist, or edits the pinned copy. Run it before pushing, with a clone of vapor-spec beside this repository: `VAPOR_SPEC_DIR=../vapor-spec sh ../vapor-spec/tool/ci-check.sh origin/main`.
-- Cite the statement a change implements or tests with a marker comment. The vapor-spec README shows the form, and `python3 ../vapor-spec/tool/vapor_spec show <id>` prints a statement or a term.
+- Cite the statement a change implements or tests with a marker comment. The vapor-spec README shows the form. Run `cumulus spec show trail.identity.one-per-session` to read a statement from the pinned index. Replace the ID with the statement or term you need.
+- To compare the local guides with that index, run `cumulus spec check --verify-pin ../vapor-spec --diff-base origin/main --summary`. Keep the pre-push command above. It runs the checker from the pinned revision.
 - Never edit `.spec/index.json` or `.spec/lock.json` by hand, and never raise a count in `.spec/ledger.json`. An exception in `.spec/repo.json` needs a reason a reviewer would accept.
 
 ## Review the profile and guides
 
-Use [Cumulus](https://github.com/vaportown/cumulus) 0.9 or later from the repository root. With only `cumulus.json`, run `cumulus references --in vapor --registry-only` to list claims tied to Vapor. The result marks passages as unscanned. Once you have the profile and guides, omit `--registry-only` to see the passages.
+Use [Cumulus](https://github.com/vaportown/cumulus) 0.15 or later from the repository root. With only `cumulus.json`, run `cumulus references --in vapor --registry-only` to list claims tied to Vapor. The result marks passages as unscanned. Once you have the profile and guides, omit `--registry-only` to see the passages.
 
 Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release commit in [CI](.github/workflows/ci.yml). Verify its revision with `git -C "$VAPOR_SOURCE" rev-parse HEAD`.
 
