@@ -10,14 +10,14 @@ This is the canonical documentation contract in `vaportown/.github`. It governs 
 
 | Reader need | Quadrant | Contract and hard rules | Vapor example |
 | --- | --- | --- | --- |
-| Learn by doing a first run | **Tutorial** | `<= 3` copyable commands to the first visible output. Zero OS, shell, or flag branching on the main path. Concrete checkpoint output after the run. | Install the daemon (`vapor daemon install`), add harnesses (`vapor pool import`), and launch `vapor claude` |
-| Accomplish a specific goal | **How-to guide** | Verb-first title naming a real goal. Assumes a working install, branches only where operational state differs, and ends with a verification check and recovery command. | Hold routing to a harness (`vapor pool hold <id>`) or hand off a browser login |
+| Learn by doing a first run | **Tutorial** | Reach a visible result in three commands or fewer. Give one path with output the reader can check. | Install Cumulus and run `cumulus demo` to find two download instructions. |
+| Accomplish a specific goal | **How-to guide** | Start from a working installation, address a specific problem, and show how to verify the result or recover. | Check whether a receipt fits two screen widths in vlint. |
 | Look up an exact contract | **Reference** | Dry, tabular or structured entries mirroring the CLI, HTTP/IPC route, Swift/Rust API, or config file. States type, default, valid values, side effects, and error codes. | `vapor-browser` subcommands, `--epoch` rules, exit codes 0 through 5, and JSON schemas |
 | Understand why and how | **Explanation** | Reasoned architecture, state-machine trade-offs, threat models, and comparisons against alternatives. Zero step-by-step setup recipes mixed into the argument. | How `vapord` switches a session to another harness in place without stale stop races |
 
 Use the [Diátaxis compass](https://diataxis.fr/compass/) when a draft feels muddy. Decide whether the page serves action or understanding, and first-time learning or daily work.
 
-Give every page (or clearly bounded section in a small package) one dominant quadrant. Link across quadrants instead of pasting reference tables into a tutorial or burying a setup recipe inside an architectural essay. A small CLI need not create four empty folders; use the smallest file tree that keeps the four jobs distinct.
+Give each page or section one purpose. A developer tool can keep a tutorial, comparison, and reference on one page with links to each section. Keep the first run together so readers can finish it without opening the reference.
 
 ## Write each quadrant to its exact standard
 
@@ -70,6 +70,30 @@ Developers and coding agents copy code blocks directly into terminals and script
 - **Copy complete, runnable inputs.** Never put `...` inside a copyable snippet, and include required imports, filenames, or subcommand flags so the snippet runs as pasted.
 - **Use safe, recognizable placeholders** (`tab_1`, `work@example.com`, `/path/to/repo`) and state how to obtain real values. Never publish real tokens, personal home-directory paths, or internal hostnames.
 - **Offer tabs only for tested, supported paths.** Do not add Linux, Windows, or npm tabs to a macOS-only native tool.
+
+## Offer a copyable agent prompt
+
+Every Vapor product README and every page that teaches installation or setup should include **Ask your agent** beside the manual path. A developer should be able to copy one block, paste it into a coding agent, and recognize when the work is done.
+
+Write the request for that product. Name the official source, the project or machine to inspect, the smallest useful change, and the result to report. Reuse compatible installations and project settings. State which actions need the person, such as signing in or granting system permissions. Leave unrelated settings, CI, credentials, commits, and publishing alone unless they are part of the request.
+
+For example, a reader trying a repository from a fresh checkout can start with this request.
+
+```text
+Set up this checkout for a local trial. Read its README and project
+instructions first. Check the supported platform, package manager,
+and installed versions. Reuse compatible tools and the lockfile.
+Run the documented first example with sample data. Show the result,
+changed files, and the command I can run again. If setup needs a
+login or system permission, stop and tell me which step needs it.
+Do not change CI, commit, or publish.
+```
+
+Replace the general example with an example specific to the tool. For Cumulus, ask for one source change that flags an instruction and one nearby edit that leaves it alone. For vlint, ask for the same page at two widths, the findings, and the saved screenshots.
+
+Use a fenced `text` block in Markdown. Label the website control **Copy prompt**. Keep the request selectable without JavaScript and after a clipboard failure. Give shell commands separate controls and keep expected output out of the clipboard. A link to a skill can follow the request.
+
+Test a fresh setup, a second run, and a failed prerequisite. At phone width, use the keyboard to copy the prompt. Compare the clipboard with the repository and downloaded Markdown, including line breaks. Check that a reader can recover without guessing what changed.
 
 ## Maintain HTML, Markdown twin (`.md`), and `/llms.txt` parity
 
