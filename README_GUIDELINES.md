@@ -1,22 +1,20 @@
 # README guidelines
 
-A `vaportown` repository README is the public front door and technical contract for the project. Within two minutes, a new developer should know what it does, run one task to visible output, understand its boundaries, and locate formal verification and docs.
+A developer opening a Vapor repository should be able to decide whether the tool fits, try it, and recognize success. Give them a manual path and a prompt they can paste into a coding agent. Both paths should lead to the same result.
 
-These guidelines define a seven-step trust path rather than a rigid boilerplate template. Scale section depth to the size of the repository while preserving the order of reader decisions. Apply [`DOCUMENTATION_GUIDELINES.md`](DOCUMENTATION_GUIDELINES.md) across `docs/`, and apply [`STYLE.md`](STYLE.md) and [`WRITING.md`](WRITING.md) to every sentence.
+Use the [documentation guidelines](DOCUMENTATION_GUIDELINES.md) for setup, navigation, and references. Follow [STYLE.md](STYLE.md) and [WRITING.md](WRITING.md) for voice and terminology.
 
 ## Follow the seven-step trust path
 
-Order every repository README around the sequence of questions a skeptical builder asks:
+1. Name the product and the outcome. Describe one problem a developer can recognize.
+2. Show what the product does with that problem. Name the input, the result, and what the user decides.
+3. Put prerequisites, installation, a first run, and representative output together. Include [Ask your agent](DOCUMENTATION_GUIDELINES.md#offer-a-copyable-agent-prompt) beside the manual steps.
+4. Explain when to use it. Compare the same operation by hand, with a built-in feature, and with the closest alternative. Give each a reason to choose it.
+5. Change one input and show how the result changes. Explain the relevant limits, side effects, and recovery path.
+6. Put architecture, tests, and the claims they verify under `## Verification & architecture`.
+7. Link to deeper material where readers need it. Keep setup and the first working example on the page.
 
-1. **What is this? (H1 + `<= 220` char lead).** State the canonical name (`names.name`), what a developer does with it, and its platform or license scope.
-2. **Why does it exist? (3 to 4 concrete capabilities):** Pair each user-visible benefit with the developer-English mechanism that makes it work and its nearest boundary.
-3. **Quickstart (`<= 3` commands to first visible output):** Give the shortest supported install command followed immediately by one runnable task and its representative output.
-4. **How it behaves (everyday workflow):** Show the core commands, configuration, or native UI interactions with observable verbs and stable nouns.
-5. **Boundaries and limits:** State OS requirements, Keychain and local-data scope, network behavior, and when another tool is a better choice, once and positively.
-6. **`## Verification & architecture`:** Present system structure and proofs: architecture diagrams, `TLA+` specs, `Lean 4` theorems, deterministic simulation suites, denominated benchmarks, and runnable test commands.
-7. **Documentation map:** Route readers by task to tutorials, how-to guides, reference tables, and deep-dive explanations.
-
-A focused library or plugin may compress Steps 4 through 7 into compact sections, whereas a daemon, browser, or macOS app needs all seven.
+Scale each part to the project. A short command and its output can do more than a feature list.
 
 ## Keep backstage proof identifiers out of the opening
 
@@ -36,7 +34,7 @@ Agent-authored systems READMEs often dump formal-proof names, wire-protocol code
 
 ## Make "Why" bullets earn their space
 
-- Write three or four concise items. Lead each capability bullet with the user benefit before naming the implementation mechanism (*"Switch rate-limited sessions across accounts without losing context"*, then name `vapord`).
+- Use a short list when the example leaves an important capability unexplained. Lead each capability bullet with the user benefit before naming the implementation mechanism (*"Switch rate-limited sessions across accounts without losing context"*, then name `vapord`).
 - Apply the **Swap Test** and **Number-for-Adjective** rule from [`STYLE.md`](STYLE.md#support-each-claim): replace hype adjectives with exact behaviors, latencies, or failure guarantees.
 - Never end every bullet with a defensive non-claim ("does not replace X"). Put broad scope exclusions once in `## Limits`.
 
@@ -79,10 +77,14 @@ Under `## Verification & architecture`:
 
 ## Keep READMEs and `vapor.town` aligned
 
-Choose one explicit synchronization pattern per product:
+For a developer tool, write the shared guide in the product README. Let the website add interactions such as resizing a receipt or changing a release target. A reader should be able to predict the result and repeat the check from either page.
 
-1. **Render full or marked README sections** at build time for technical libraries and CLI plugins, validating marker integrity and link resolution in tests.
-2. **Maintain a dedicated `vapor.town` product route** for flagship apps (`Vapor`, `Vapor Browser`). Share one source record for canonical name, version, install command, repository URL, OS floor, and license, testing parity across the site, README, and `/llms.txt`.
+- Put the outcome in a bold line below the product name. Follow it with a short explanation. Keep badges and navigation out of that paragraph.
+- Under `## Start`, put the primary shell block and its expected output in separate fences. Put the prompt under `### Ask your agent`. Use `## How it compares` for the decision table. Link these sections from the opening of a long guide.
+- Import the shared sections at a reviewed commit. Keep the release version tied to the artifact the example uses. A documentation edit can ship independently of a binary.
+- Render the same material into HTML, Markdown, and the full agent reference. Verify the [published versions](DOCUMENTATION_GUIDELINES.md#offer-a-copyable-agent-prompt) against the source. Fail on missing or ambiguous sections, a stale command, or a changed prompt.
+
+Products with separate app and website guides can share a product record or a marked section instead. Keep one editable copy of each repeated instruction. Link to the installation page from other pages that only mention setup.
 
 ## Quiet layout and pre-merge checklist
 
@@ -91,6 +93,7 @@ Before opening or merging a README pull request, verify every item:
 - [ ] H1 uses the canonical product name. The lead (`<= 220` chars) states what the reader gets without praise, diff words (*now, still, v0.2*), or internal proof tokens.
 - [ ] Zero authored em dashes (U+2014), zero exclamation marks, sentence case on all headings, and Oxford commas throughout.
 - [ ] Quickstart reaches visible output in `<= 3` copyable commands with zero `$ ` prompts, zero interleaved stdout, and zero OS branching.
+- [ ] A reader can copy the product-specific agent prompt from the README and the setup page. Both requests give the same stopping point and verification step.
 - [ ] Every GitHub URL points to `vaportown/*` (zero stale `hraness/*` links), and every table/heading renders in GitHub Flavored Markdown.
 - [ ] Formal invariants (`TLA+`, `Lean 4`, DST seeds) sit under `## Verification & architecture` with working file links, and benchmarks state `p50`/`p99`, `n`, hardware, and exclusions.
 - [ ] Prose reads naturally aloud at speaking pace with average sentences of 14 to 18 words (`<= 28` words max).

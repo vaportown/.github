@@ -13,4 +13,6 @@ Before drafting or editing any prose, README, documentation page, CLI help scree
 - [`CLI_MENU_STYLE.md`](https://github.com/vaportown/.github/blob/main/CLI_MENU_STYLE.md) for CLI budgets, two-line `✗ / →` errors, JSON envelopes, and Rex-native macOS menu bar and window microcopy.
 - [`ENGINEERING_ESSAYS.md`](https://github.com/vaportown/.github/blob/main/ENGINEERING_ESSAYS.md) and [`ARTICLE_COPY.md`](https://github.com/vaportown/.github/blob/main/ARTICLE_COPY.md) for scar-first technical essays, product introductions, and provenance records.
 
+For setup instructions, follow the [agent prompt guidance](DOCUMENTATION_GUIDELINES.md#offer-a-copyable-agent-prompt) and [share the README example with the site](README_GUIDELINES.md#keep-readmes-and-vaportown-aligned).
+
 For optional product updates and development support, follow [`SUPPORT_INVITATIONS.md`](SUPPORT_INVITATIONS.md) so signup and payment always remain under explicit user control.
