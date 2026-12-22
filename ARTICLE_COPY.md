@@ -38,7 +38,7 @@ Evergreen explanations and engineering essays may hide publication and source-ch
 
 ### Engineering essays and technique posts
 
-Foundational systems essays (`vapor.town/blog/*`, studio technique essays, and product verification deep dives) follow [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md):
+Foundational systems essays (studio technique essays and product verification deep dives) follow [`ENGINEERING_ESSAYS.md`](ENGINEERING_ESSAYS.md):
 
 1. Open *in media res* on a concrete production bug, race condition, or developer scar within the first 150 words.
 2. Show why the naive 10-line fix fails so the architecture earns its complexity.

@@ -42,8 +42,6 @@ Cite one only when the product directly extends the idea, and verify author, tit
 | Local-first ownership | Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan, "Local-first software," *ACM SIGPLAN Onward*, October 2019 | stores primary state on local disk with optional peer sync |
 | Working in public | Nadia Eghbal, *Working in Public*, Stripe Press, 2020 | ships open-source software and verified engineering notes |
 
-The unified Vapor manifesto and intellectual lineage live at [vapor.town/vision](https://vapor.town/vision) and [vapor.town/vision.md](https://vapor.town/vision.md), maintained on the Mission substrate alongside [vapor.town/buildlog](https://vapor.town/buildlog).
-
 ## Canonical names
 
 Every product record defines exact name forms:

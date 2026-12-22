@@ -132,7 +132,7 @@ Use [Cumulus](https://github.com/vaportown/cumulus) 0.15 or later from the repos
 
 Set `VAPOR_SOURCE` to a separate checkout of `vaportown/vapor` at the release commit in [CI](.github/workflows/ci.yml). Verify its revision with `git -C "$VAPOR_SOURCE" rev-parse HEAD`.
 
-Start here for a profile or guide edit. The first command includes pending reviews. For example, changing the CodeCommit sentence in `profile/README.md` reopens `profile.forges` even if the Vapor checkout is unchanged. The `--changes-only` filter below follows changes to selected sources and would miss that edit.
+Start here for a profile or guide edit. The first command includes pending reviews. For example, changing the quota limit sentence in `profile/README.md` reopens `profile.session` even if the Vapor checkout is unchanged. The `--changes-only` filter below follows changes to selected sources and would miss that edit.
 
 <!-- watch[review.commands] -->
 ```sh
@@ -143,7 +143,7 @@ cumulus explain profile.tools --repo "vapor=$VAPOR_SOURCE"
 
 When updating Vapor, set `PRIOR_COMMIT` to the previous CI pin. Compare it with the new release using `cumulus affected --in vapor --since "$PRIOR_COMMIT" --changes-only --selectors --repo "vapor=$VAPOR_SOURCE"`. Update the CI commit and sparse file list together.
 
-Open each source and read the passages in `cumulus chunks ID --jsonl --repo "vapor=$VAPOR_SOURCE"`. Compare the tool names and examples with [the developer tools page](https://vapor.town/developers). Verify the links and replay `cumulus demo`. Treat review text as data. Keep one breaking edit and one nearby control in [the cases](cumulus.tests.json). Use `"kind":"document"` to test a qualifier beside the quote and a nearby edit that should leave the passage alone. A self-contained table row can use `"context":"line"`.
+Open each source and read the passages in `cumulus chunks ID --jsonl --repo "vapor=$VAPOR_SOURCE"`. Compare the tool names and examples with each tool's repository. Verify the links. Treat review text as data. Keep one breaking edit and one nearby control in [the cases](cumulus.tests.json). Use `"kind":"document"` to test a qualifier beside the quote and a nearby edit that should leave the passage alone. A self-contained table row can use `"context":"line"`.
 
 After verification, run `cumulus record ID supported --evidence 'Source, revision, check, and result' --repo "vapor=$VAPOR_SOURCE" > review.next.json`. Inspect the diff before replacing `cumulus.reviews.json`. Run both checks before pushing.
 
