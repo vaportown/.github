@@ -5,29 +5,11 @@
     "evidence": "At Vapor 9cbb130, the wrapper compares input read with input flushed at detection and rechecks the original session before switching. Seven rotation tests, five input and readiness tests, and the terminal test for resumed work passed. Both guides match.",
     "fingerprint": "d3f4ce23245fd546e7a12e5d360729753d68ddc1008ff4463525a275966b3440"
   },
-  "profile.demo": {
-    "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The public tap installation and test passed on macos-15 and ubuntu-latest in vaportown/homebrew-tap run 49092041959. The developer tools page predicts two passages. Cumulus 0.6.1 demo reported README.md line 2 and install.md line 4.",
-    "fingerprint": "5039c56caf131dba7e890ca146a9249390c77f9204eb9a1bde6ba8e06825afa4"
-  },
-  "profile.forges": {
-    "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 0.7.27 printed ten forge rows. All five columns in each row matched land --forges --json. The AWS CodeCommit row lists approval rules and says no build log is available. Six forge tests passed at 9cbb130.",
-    "fingerprint": "d9d729fcce045b271cab81e10a922fb1ef4b92a8363de22039f51bbb4f146285"
-  },
   "profile.install": {
     "assessment": "supported",
     "date": "2026-12-14",
     "evidence": "The installer linked from the profile matched the script at Vapor 0.7.33 (2e781f6). In disposable home directories the four archives produced four working links under ~/.local/bin. The targets matched the release bytes. Host selection was simulated for Linux. Reinstall, a switch from 0.7.32, interruption at the switch, and retry worked. A later failure writing the version record left it behind the binaries until retry. Replacing the link destination or skipping publication broke the links or kept old bytes. Removing the macOS rename flag kept all four old executables on a simulated upgrade despite the new version record. Both platform flags reopen this claim. The 2.31 glibc and missing SQLite cases selected the static x86-64 build. The alternate target failed the check.",
     "fingerprint": "49f1f005a7bfafd8296107b87d5c6603172d94ef8b565f91a4e30cd38fcf37c2"
-  },
-  "profile.land": {
-    "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "With Vapor 0.7.27, a stub gh resolved the branch and a private Unix socket received one POST with merge set to false. A missing session and a mismatched pull request number each produced no request. Tests for joining a watch and suppressing a merge passed at 9cbb130.",
-    "fingerprint": "dd7ffd89ea0ce1e181457e57752c506fa30eda90a4a6adc5b72b88b284701562"
   },
   "profile.projects": {
     "assessment": "supported",

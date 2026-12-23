@@ -77,12 +77,12 @@ Under `## Verification & architecture`:
 
 ## Keep READMEs and `vapor.town` aligned
 
-For a developer tool, write the shared guide in the product README. Let the website add interactions such as resizing a receipt or changing a release target. A reader should be able to predict the result and repeat the check from either page.
+The README is the guide for a developer tool. On `vapor.town`, the addresses of Cumulus, vlint, and vapor-spec lead to their repositories. A reader should be able to predict the result and repeat the check from the README alone.
 
 - Put the outcome in a bold line below the product name. Follow it with a short explanation. Keep badges and navigation out of that paragraph.
 - Under `## Start`, put the primary shell block and its expected output in separate fences. Put the prompt under `### Ask your agent`. Use `## How it compares` for the decision table. Link these sections from the opening of a long guide.
-- Import the shared sections at a reviewed commit. Keep the release version tied to the artifact the example uses. A documentation edit can ship independently of a binary.
-- Render the same material into HTML, Markdown, and the full agent reference. Verify the [published versions](DOCUMENTATION_GUIDELINES.md#offer-a-copyable-agent-prompt) against the source. Fail on missing or ambiguous sections, a stale command, or a changed prompt.
+- Keep the release version tied to the artifact the example uses. A documentation edit can ship independently of a binary.
+- When a page on `vapor.town` repeats a command or a prompt from a README, compare the two at a reviewed commit. Correct a stale command or a changed prompt before either ships.
 
 Products with separate app and website guides can share a product record or a marked section instead. Keep one editable copy of each repeated instruction. Link to the installation page from other pages that only mention setup.
 
@@ -93,7 +93,7 @@ Before opening or merging a README pull request, verify every item:
 - [ ] H1 uses the canonical product name. The lead (`<= 220` chars) states what the reader gets without praise, diff words (*now, still, v0.2*), or internal proof tokens.
 - [ ] Zero authored em dashes (U+2014), zero exclamation marks, sentence case on all headings, and Oxford commas throughout.
 - [ ] Quickstart reaches visible output in `<= 3` copyable commands with zero `$ ` prompts, zero interleaved stdout, and zero OS branching.
-- [ ] A reader can copy the product-specific agent prompt from the README and the setup page. Both requests give the same stopping point and verification step.
+- [ ] A reader can copy the product-specific agent prompt from the README. If the product also has a setup page, both requests give the same stopping point and verification step.
 - [ ] Every GitHub URL points to `vaportown/*` (zero stale `hraness/*` links), and every table/heading renders in GitHub Flavored Markdown.
 - [ ] Formal invariants (`TLA+`, `Lean 4`, DST seeds) sit under `## Verification & architecture` with working file links, and benchmarks state `p50`/`p99`, `n`, hardware, and exclusions.
 - [ ] Prose reads naturally aloud at speaking pace with average sentences of 14 to 18 words (`<= 28` words max).

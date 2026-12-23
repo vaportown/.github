@@ -13,7 +13,7 @@ curl -fsSL https://vapor.town/install.sh | sh
 
 On an Apple silicon Mac or x86-64 or ARM64 Linux machine, the installer places the CLI and its helpers in `~/.local/bin` by default.
 
-[Read the docs](https://vapor.town/docs) · [Enterprise and commercial licences](https://vapor.town/pricing) · [License](https://github.com/vaportown/vapor/blob/main/LICENSE)
+[Read the docs](https://vapor.town/docs) · [Enterprise and commercial licenses](https://vapor.town/pricing) · [License](https://github.com/vaportown/vapor/blob/main/LICENSE)
 
 ## Projects
 
