@@ -32,8 +32,8 @@
   "profile.session": {
     "assessment": "supported",
     "date": "2026-12-23",
-    "evidence": "Read command.rs and swap.rs at Vapor 959b2463e. The commands claude, codex, and agy each start their own client. is_limit_state accepts the limit menu and reset wait of Claude, the refusal and warning of Codex, and the refusal of Antigravity. Claude and Codex can also confirm a limit from their own logs. attach_replacement then puts the second client in the same terminal. In GitHub run 51348998051 at this commit the client tests passed. The log shows ok for a Codex refusal that switches once, a Claude session that moves to Codex, an Antigravity quota that hands over to Codex, and a session that says no login has room and goes on when one is added. The word \"can\" covers that wait. The sentence leaves out Antigravity limits, which switch too.",
-    "fingerprint": "f29bf38d20fd529207d76d5cca1f5564e59e86db99717e04d280a34fc811f6f7"
+    "evidence": "Read command.rs, swap.rs, and SPEC.md at Vapor d736d8111. The commands claude, codex, and agy each start their own client. is_limit_state accepts the limit menu and reset wait of Claude, the refusal and warning of Codex, and the refusal of Antigravity. Codex can also confirm a limit from its own log, and so can Claude at an empty prompt. attach_replacement then stops the first client and puts the second in the same terminal. A person can turn off switching logins or clients, and then the session waits. In GitHub run 51361030586 at this commit 207 client tests passed and one about the start arguments of Codex failed. The log shows ok for a Codex refusal that switches once, a Claude session on a named model that moves to Codex, an Antigravity quota that hands over to Codex, and a session at the limit that waits and moves when a login resets. The word \"can\" covers the settings and the wait. The sentence leaves out Antigravity limits, which switch too.",
+    "fingerprint": "7b1c7522dc9597c2134884aedc904bbee533a7cf1a4b359036273c2dc0e5b797"
   },
   "profile.tools": {
     "assessment": "supported",
@@ -50,8 +50,8 @@
   "review.commands": {
     "assessment": "supported",
     "date": "2026-12-23",
-    "evidence": "Ran both blocks of AGENTS.md with cumulus 0.15.0 in a scratch copy of 38fc130. VAPOR_SOURCE held only the 13 files that ci.yml checks out at its pin, 959b2463e, which the full checkout confirmed with rev-parse. `affected` listed the pending reviews, `candidates` and `explain` printed their passages, all 145 cases passed, and the required check named this one open review. With that recorded, the check exited 0. Then the quota limit sentence said \"always goes on\". `affected --since HEAD` reopened profile.session and the two other claims of that paragraph, and the required check exited 1. The release comparison from the previous pin, 2e781f6, listed six claims with their changed sources in Vapor. From the current pin it listed none, so it misses such an edit, as the guide says.",
-    "fingerprint": "de9636f3a0f7b0d6587edf57b631977c619defd4953d2089697ee03aed05214a"
+    "evidence": "Ran both blocks of AGENTS.md with cumulus 0.15.0 in a scratch copy of the branch, with the pin moved to Vapor d736d8111. VAPOR_SOURCE was a sparse checkout of only the 13 files that ci.yml names, and rev-parse printed the pin. `affected` listed this open review and profile.install, whose passage differs from main. `candidates` and `explain` printed their passages, all 145 cases passed, and the required check named this one open review. With that recorded, the check exited 0. Then the quota limit sentence said \"always goes on\". `affected --since HEAD` reopened profile.session and the two other claims of that paragraph, and the required check exited 1. The release comparison from the previous pin, 959b2463e, listed profile.session with its changed source in swap.rs. From the current pin it listed none, so it misses such an edit, as the guide says.",
+    "fingerprint": "5fb94218010f6db777e7705e7e314ca34d97c80d2b92265a8b469fa839af2729"
   },
   "review.spec": {
     "assessment": "supported",

@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vaportown/vapor
-          ref: 959b2463e948b87ae581f25fb1bd4a57189d2e81 # the branch of v0.8.0; use the commit of the tag v0.8.0 before merging
+          ref: d736d81117c48b13d728d0cf6fff67850036b1e8 # the branch of v0.8.0; use the commit of the tag v0.8.0 before merging
           path: .sources/vapor
           persist-credentials: false
           sparse-checkout-cone-mode: false

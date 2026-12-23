@@ -205,7 +205,7 @@
     "session.wait-control": {
       "repository": "vapor",
       "path": "SPEC.md",
-      "before": "the session waits until one has room",
+      "before": "the session waits until one",
       "after": "the session waits",
       "expect": []
     },

@@ -29,11 +29,11 @@
       "statement": "Vapor launches Claude Code, Codex, and Antigravity. When Claude Code or Codex hits a quota limit, the session can go on in the same pane with another subscription.",
       "sources": [
         {"repository": "vapor", "path": "crates/vapor/src/command.rs", "range": {"start": "\"claude\" => Ok(Command::RunProvider {", "end": "\"harness\" | \"harnesses\" => parse_pool_args(iter),"}},
-        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn is_limit_state(cls: ScreenClassification) -> Option<&'static str> {", "end": "/// The pre-menu input fences have different units. Terminal reports"}},
+        {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn is_limit_state(cls: ScreenClassification) -> Option<&'static str> {", "end": "ScreenClassification::Antigravity(AntigravityState::UsageLimitRefusal) => {"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "let screen_limit = is_limit_state(view.classification).filter(|_| {", "end": "let now_for_limit = Instant::now();"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "let can_confirm_log = active.provider == ProviderKind::Codex", "end": "&& let Some((reason_owned, transcript_failure_id)) = detected_limit"}},
         {"repository": "vapor", "path": "crates/vapor/src/swap.rs", "range": {"start": "fn attach_replacement(", "end": "self.record_native_copy(active, attached_at);"}},
-        {"repository": "vapor", "path": "SPEC.md", "contains": "At a usage limit, a session goes on in the same pane with another login of its client that has room."},
+        {"repository": "vapor", "path": "SPEC.md", "contains": "At a usage limit, a session goes on in the same pane with another login of its client that has room"},
         {"repository": "vapor", "path": "SPEC.md", "contains": "When no login of its client has room, the session goes on in another client"}
       ],
       "targets": [
