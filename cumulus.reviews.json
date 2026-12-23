@@ -1,45 +1,57 @@
 {
   "guide.rotation": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "At Vapor 9cbb130, the wrapper compares input read with input flushed at detection and rechecks the original session before switching. Seven rotation tests, five input and readiness tests, and the terminal test for resumed work passed. Both guides match.",
-    "fingerprint": "d3f4ce23245fd546e7a12e5d360729753d68ddc1008ff4463525a275966b3440"
+    "date": "2026-12-23",
+    "evidence": "Read rotation.rs, swap.rs, and own_login.rs at Vapor 959b2463e, the 0.8 branch. A read is counted before it is queued and again after the write and flush. Once the replacement reaches its prompt, BeforeSwap::check asks it again, then compares the screen, transcript, and input count of the original with the values at the refusal. Any change withdraws the switch. attach_replacement stops the original only after that check, also when a session restarts on its own login. GitHub run 51348998051 passed the client tests at this commit. Its log shows ok for the terminal tests where the original resumes, gets typed input, or appends to its transcript before the switch. The examples in STYLE.md and README_GUIDELINES.md give this order.",
+    "fingerprint": "aec5ef557c3a095b1ef4d41d8eba698a90d15f4e2c12525815d4ee1fdac6e0d9"
   },
   "profile.install": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "The installer linked from the profile matched the script at Vapor 0.7.33 (2e781f6). In disposable home directories the four archives produced four working links under ~/.local/bin. The targets matched the release bytes. Host selection was simulated for Linux. Reinstall, a switch from 0.7.32, interruption at the switch, and retry worked. A later failure writing the version record left it behind the binaries until retry. Replacing the link destination or skipping publication broke the links or kept old bytes. Removing the macOS rename flag kept all four old executables on a simulated upgrade despite the new version record. Both platform flags reopen this claim. The 2.31 glibc and missing SQLite cases selected the static x86-64 build. The alternate target failed the check.",
-    "fingerprint": "49f1f005a7bfafd8296107b87d5c6603172d94ef8b565f91a4e30cd38fcf37c2"
+    "date": "2026-12-23",
+    "evidence": "Ran scripts/install.sh of Vapor 959b2463e with released archives in a throwaway home on an Apple silicon Mac. A fresh install of v0.7.84, a reinstall, and a switch to the latest release, v0.7.85, each left vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17 in ~/.local/bin, and every link led to the same bytes as in the checked archive. A TERM signal right after `current` moved ended the installer with exit 1 and restored v0.7.84, its record included. The retry installed v0.7.85, and ~/.config/vapor/install.json named it. The digests of all four v0.7.85 archives on GitHub equal SHA256SUMS. At the same commit, test-install-target.py and test-install-release-choice.py passed for older glibc versions, musl, and a host without SQLite. Release run 51246221794 installed the v0.7.85 archives on six Linux systems. vapor.town/install.sh returned the script on main (SHA-256 8848bfe5), which the merge of 0.8 replaces.",
+    "fingerprint": "de7590568792f1177a538e0d0d5b81e0137784dc622c2ffabb42aa641cb545a4"
+  },
+  "profile.license": {
+    "assessment": "supported",
+    "date": "2026-12-23",
+    "evidence": "Read LICENSE at Vapor 959b2463e. FSL-1.1-MIT grants use, copying, changes, and redistribution for any purpose except a Competing Use, and the MIT license follows two years after each release. README.md line 141 calls Vapor source available under the same license. A search of crates, scripts, docs, and the README for Vapor Pro, Stripe, a trial, and the pricing address found no paid feature and no sign-up for Vapor. The one checkout opens the page of OpenRouter for OpenCode credits. The pricing page on the site branch at 78022270 says \"Vapor is free, even at work\", needs no sign-up or payment card, and names the same competing use.",
+    "fingerprint": "856d3ed8568bfa3d8bbb78d2cf1a2434745842d7a19bc867d24f01949f765f21"
   },
   "profile.projects": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "All 33 profile URLs returned HTTP 200. The project descriptions agree with their public READMEs and linked pages. The Mac guide separates menu bar quota tracking from starting sessions in Rex.",
-    "fingerprint": "e33badd279dd631d541df214ac3d57c8e1f2160cf022f8df4bc93902dbb1de8a"
+    "date": "2026-12-23",
+    "evidence": "Opened every link in the reading line and the table: vapor.town/docs, /pricing, /browser, and /music, the license, and the repositories vapor, vapor-browser, vapor-music, vapor-ui, vapor-diagrams, and vapor-content. All answer 200, and all repositories are public and none is archived. The new site keeps the four addresses (retired-routes.ts at 78022270). Compared each description with its README. vapor-browser gives agents separate WebKit profiles and hands its window to the person for a password or a code. vapor-music writes a score as text in a link that its web player opens. vapor-ui shares color roles and typefaces between Apple, terminal, and web code. vapor-diagrams renders dark and light SVG from one JSON file. vapor-content uses Remotion 4.0.549 and three 0.176.0. The Vapor row matches its README at 959b2463e. The Trail row has its own review.",
+    "fingerprint": "67a87e0e722f17ad0bd2c6bc6c77481df9f6b59af189963177c5c5a74e941991"
+  },
+  "profile.screen": {
+    "assessment": "supported",
+    "date": "2026-12-23",
+    "evidence": "Read SPEC.md at Vapor 959b2463e and the four tests it names for this sentence, in crates/vapor-home. Enter starts a session and then opens it. Only Enter or a tap answers, and only what was on screen. A search for one word lists open and closed sessions by title and chapter. Each login shows what is left and when it resets. GitHub run 51348998051 passed on that commit, including the whole workspace on a Mac. In Trial run 51350710765 of d0a560fc3 with Rex 1.0.1 on a Mac, first-run.three-clients started a session from the prompt and opened it from the list, answers.allow-once answered Claude Code, Codex, and Antigravity, and usage.two-logins compared the usage rows. All three passed. In the same run on Linux, Ctrl+F listed three sessions by title. The journey sessions.in-the-list failed after that, so repeat it on the release commit.",
+    "fingerprint": "fe199f7a04421dbc40503792fadfccc81cb5d62a0212c153f87b915f3104486f"
   },
   "profile.session": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Vapor 9cbb130 launches Claude Code, Codex, and Antigravity. Screen limits cover Claude Code and Codex. Terminal tests switched in place and delivered the prompt. A fresh Codex usage limit also triggered a switch with an unrecognized screen.",
-    "fingerprint": "fc00b2b3c87b06eae919542c80a619bb328e59fcc672eccf1579a113ce8fdbbf"
+    "date": "2026-12-23",
+    "evidence": "Read command.rs and swap.rs at Vapor 959b2463e. The commands claude, codex, and agy each start their own client. is_limit_state accepts the limit menu and reset wait of Claude, the refusal and warning of Codex, and the refusal of Antigravity. Claude and Codex can also confirm a limit from their own logs. attach_replacement then puts the second client in the same terminal. In GitHub run 51348998051 at this commit the client tests passed. The log shows ok for a Codex refusal that switches once, a Claude session that moves to Codex, an Antigravity quota that hands over to Codex, and a session that says no login has room and goes on when one is added. The word \"can\" covers that wait. The sentence leaves out Antigravity limits, which switch too.",
+    "fingerprint": "f29bf38d20fd529207d76d5cca1f5564e59e86db99717e04d280a34fc811f6f7"
   },
   "profile.tools": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The four naming guides, vapor.town/developers, and the three public repositories agree. The Cumulus demo located two passages, vapor-spec showed trail.identity.one-per-session, and vlint look listed the option for multiple views.",
-    "fingerprint": "63c9a5dca74faf6434762d438e6c8dd887b511cf8202fe68973341a22074785e"
+    "date": "2026-12-23",
+    "evidence": "Opened the three links in the profile and read each README at the head of main: cumulus 7b3fa9f, vapor-spec ff7baa7, and vlint f748211. Every link answers 200, and every page has the H1 that the profile uses: Cumulus, vapor-spec, vlint. Roles match. Cumulus selects a file, a line range, or a JSON pointer (FORMAT.md). vapor-spec links glossary terms and requirements to code and tests. vlint lists cut-off, overlap, and contrast findings at two widths. Cargo.toml names the binary cumulus and package.json the binary vlint. vapor-spec ships no command of its own, and the guides give it none. STYLE.md, WRITING.md, README_GUIDELINES.md, and MESSAGING.md spell the three names, the catalog tokens, and the two commands the same way.",
+    "fingerprint": "fd4a0dff441f72bb83a0205c551bf34df0336b193b6111a944d6832f85341cd4"
   },
   "profile.trail": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "At 2e781f6 the CLI resolves its own release directory before finding the Trail helper. The Apple silicon installer supplied the binary in the checksum list. Running vapor trail --version from that installation reported 0.6.7. In a temporary home, vapor trail --help listed priced fuel and a quota forecast.",
-    "fingerprint": "cf55620c47d2ae32ce42f917e87280fab7714d68101f33e68fbeb709465a5029"
+    "date": "2026-12-23",
+    "evidence": "Followed Trail from the pin to the command at Vapor 959b2463e. stage-trail.sh downloads trail 0.6.17 for the target and stops unless it matches trail-release.sha256, release-build.yml packs it beside vapor, install.sh links it, and `vapor trail` runs that sibling with the words after `trail` unchanged. The program finds the sibling through its own release folder, so a later switch of `current` keeps a running CLI on its version (vapor-os/src/update.rs and its test). After installing v0.7.85 in a throwaway home, ~/.local/bin/vapor-trail-0.6.17 had the pinned digest 3b1b9113, which GitHub shows for the asset too. Its --help lists `fuel`, \"report token classes, priced fuel, and pricing coverage\", and `forecast`, \"estimate quota runway and test a proposed budget\". Release run 51246221794 checked `vapor trail --version` in the packaged archive. Repeat `vapor trail --help` with v0.8.0.",
+    "fingerprint": "21d6b426137aeefde2dbf6033574ff8ce95cac54b93e614bc09f6703e833de2a"
   },
   "review.commands": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Ran both command groups with Cumulus 0.15.0 and Vapor 2e781f6. A scratch edit to the CodeCommit sentence reopened only profile.forges beyond the baseline and failed the required check. The release report stayed the same. Comparing 9cbb130 and 2e781f6 located the Trail lookup in the provider and the operating system module. Allowing a failed review command to pass reopened the claim.",
-    "fingerprint": "49250cd15694ef70ec6ede7fc2721b452f169daf20bac1a2e865b5ef18388edf"
+    "date": "2026-12-23",
+    "evidence": "Ran both blocks of AGENTS.md with cumulus 0.15.0 in a scratch copy of 38fc130. VAPOR_SOURCE held only the 13 files that ci.yml checks out at its pin, 959b2463e, which the full checkout confirmed with rev-parse. `affected` listed the pending reviews, `candidates` and `explain` printed their passages, all 145 cases passed, and the required check named this one open review. With that recorded, the check exited 0. Then the quota limit sentence said \"always goes on\". `affected --since HEAD` reopened profile.session and the two other claims of that paragraph, and the required check exited 1. The release comparison from the previous pin, 2e781f6, listed six claims with their changed sources in Vapor. From the current pin it listed none, so it misses such an edit, as the guide says.",
+    "fingerprint": "de9636f3a0f7b0d6587edf57b631977c619defd4953d2089697ee03aed05214a"
   },
   "review.spec": {
     "assessment": "supported",
