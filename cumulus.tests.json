@@ -25,8 +25,8 @@
     "guide.advance": {
       "repository": "vapor",
       "path": "crates/vapor/src/swap.rs",
-      "before": "&& active.native_progress == progress",
-      "after": "&& active.native_progress != progress",
+      "before": "active.native_progress == self.progress",
+      "after": "active.native_progress != self.progress",
       "expect": ["guide.rotation"]
     },
     "guide.readiness": {
@@ -39,51 +39,52 @@
     "guide.stop": {
       "repository": "vapor",
       "path": "crates/vapor/src/swap.rs",
-      "before": "active.kill_and_reap();",
-      "after": "drop(active);",
-      "expect": ["guide.rotation"]
+      "before": "old.end();",
+      "after": "drop(old);",
+      "expect": ["guide.rotation", "profile.session"],
+      "expectBroken": ["guide.rotation"]
     },
     "guide.capture": {
       "repository": "vapor",
       "path": "crates/vapor/src/swap.rs",
-      "before": "let input_at_detection = router.input_generation();",
+      "before": "let input_at_detection = selection.generation;",
       "after": "let input_at_detection = 0;",
       "expect": ["guide.rotation"]
     },
     "guide.read": {
       "repository": "vapor",
-      "path": "crates/vapor/src/swap.rs",
-      "before": "self.read.fetch_add(1, Ordering::SeqCst);",
-      "after": "self.read.fetch_add(0, Ordering::SeqCst);",
+      "path": "crates/vapor/src/swap/input.rs",
+      "before": "reads[..=self.kind as usize]",
+      "after": "reads[..self.kind as usize]",
       "expect": ["guide.rotation"]
     },
     "guide.flush": {
       "repository": "vapor",
-      "path": "crates/vapor/src/swap.rs",
-      "before": "self.input.flushed.fetch_add(1, Ordering::SeqCst);",
-      "after": "self.input.flushed.fetch_add(0, Ordering::SeqCst);",
+      "path": "crates/vapor/src/swap/input.rs",
+      "before": "input.count(&mut counts.flushed);",
+      "after": "input.count(&mut counts.read);",
       "expect": ["guide.rotation"]
     },
     "guide.flush-guard": {
       "repository": "vapor",
-      "path": "crates/vapor/src/swap.rs",
+      "path": "crates/vapor/src/swap/input.rs",
       "before": "&& writer.flush().is_ok()",
       "after": "&& writer.flush().is_err()",
       "expect": ["guide.rotation"]
     },
     "guide.flush-counter": {
       "repository": "vapor",
-      "path": "crates/vapor/src/swap.rs",
-      "before": "self.input.flushed.load(Ordering::SeqCst)",
-      "after": "self.input.read.load(Ordering::SeqCst)",
+      "path": "crates/vapor/src/swap/input.rs",
+      "before": "generation: counts.flushed[kind as usize],",
+      "after": "generation: counts.read[kind as usize],",
       "expect": ["guide.rotation"],
       "expectBroken": []
     },
     "guide.read-counter": {
       "repository": "vapor",
-      "path": "crates/vapor/src/swap.rs",
-      "before": "self.input.read.load(Ordering::SeqCst) == observed",
-      "after": "self.input.flushed.load(Ordering::SeqCst) == observed",
+      "path": "crates/vapor/src/swap/input.rs",
+      "before": "while counts.read[kind as usize] == generation",
+      "after": "while counts.flushed[kind as usize] == generation",
       "expect": ["guide.rotation"],
       "expectBroken": []
     },
@@ -105,8 +106,8 @@
     "guide.empty": {
       "repository": "vapor",
       "path": "crates/vapor/src/swap.rs",
-      "before": "&& ScreenView::read(self).at_empty_prompt",
-      "after": "&& true",
+      "before": "ScreenView::read(pty).at_empty_prompt && pty.delivery_refusal",
+      "after": "true && pty.delivery_refusal",
       "expect": ["guide.rotation"]
     },
     "guide.switch": {
@@ -118,9 +119,9 @@
     },
     "guide.reply-control": {
       "repository": "vapor",
-      "path": "crates/vapor/src/swap.rs",
-      "before": "self.input.selections_flushed.fetch_add(1, Ordering::SeqCst);",
-      "after": "self.input.selections_flushed.fetch_add(2, Ordering::SeqCst);",
+      "path": "crates/vapor/src/swap/input.rs",
+      "before": "self.pressed.load(Ordering::Relaxed)",
+      "after": "self.pressed.load(Ordering::Acquire)",
       "expect": []
     },
     "guide.control": {
@@ -133,8 +134,8 @@
     "session.agy": {
       "repository": "vapor",
       "path": "crates/vapor/src/command.rs",
-      "before": "\"agy\" | \"antigravity\" => Ok(Command::RunProvider {",
-      "after": "\"desktop\" => Ok(Command::RunProvider {",
+      "before": "\"agy\" | \"antigravity\" => Ok(client(ProviderKind::Antigravity, iter.collect())),",
+      "after": "\"agy\" => Ok(client(ProviderKind::Antigravity, iter.collect())),",
       "expect": ["profile.session"]
     },
     "session.claude": {
@@ -154,16 +155,17 @@
     "session.rollout": {
       "repository": "vapor",
       "path": "crates/vapor/src/swap.rs",
-      "before": "let transcript_limit = if active.provider == ProviderKind::Codex",
-      "after": "let transcript_limit = if true",
+      "before": "let can_confirm_log = active.provider == ProviderKind::Codex",
+      "after": "let can_confirm_log = false",
       "expect": ["profile.session"]
     },
     "session.terminal": {
       "repository": "vapor",
       "path": "crates/vapor/src/swap.rs",
-      "before": "*active = replacement;",
+      "before": "let old = std::mem::replace(active, replacement);",
       "after": "drop(replacement);",
-      "expect": ["profile.session"]
+      "expect": ["guide.rotation", "profile.session"],
+      "expectBroken": []
     },
     "session.no-transcript": {
       "repository": "vapor",
@@ -171,7 +173,7 @@
       "before": "None => transcript_limit.map(|failure| (failure.summary, Some(failure.id))),",
       "after": "None => None,",
       "expect": ["profile.session"],
-      "expectBroken": []
+      "expectBroken": ["profile.session"]
     },
     "session.no-screen": {
       "repository": "vapor",
@@ -191,8 +193,8 @@
     "session.control": {
       "repository": "vapor",
       "path": "crates/vapor/src/command.rs",
-      "before": "\"workflow\" => Ok(Command::Workflow(iter.collect())),",
-      "after": "\"new\" => Ok(Command::Workflow(iter.collect())),",
+      "before": "\"history\" => Ok(Command::History(iter.collect())),",
+      "after": "\"past\" => Ok(Command::History(iter.collect())),",
       "expect": []
     },
     "install.repo": {
@@ -247,8 +249,8 @@
     "install.control": {
       "repository": "vapor",
       "path": "scripts/install.sh",
-      "before": "Open the live pool TUI",
-      "after": "Open the terminal view",
+      "before": "Opening Vapor requires a terminal.",
+      "after": "Use a terminal to open Vapor.",
       "expect": []
     },
     "land.route": {
@@ -310,8 +312,8 @@
     "land.lookup": {
       "repository": "vapor",
       "path": "crates/vapor/src/land_cli.rs",
-      "before": "let (r, n, url) = view(None).await?;",
-      "after": "let (r, n, url) = view(Some(1)).await?;",
+      "before": "let (found, pr, url, head_sha) = view_with_head(None).await?;",
+      "after": "let (found, pr, url, head_sha) = view_with_head(Some(1)).await?;",
       "expect": ["profile.land"]
     },
     "land.send": {
@@ -331,8 +333,8 @@
     "land.daemon": {
       "repository": "vapor",
       "path": "crates/vapord/src/landing.rs",
-      "before": "merge: req.merge,",
-      "after": "merge: true,",
+      "before": "            merge: req.merge,",
+      "after": "            merge: true,",
       "expect": ["profile.land"]
     },
     "land.daemon-upgrade": {
@@ -352,16 +354,16 @@
     "land.table": {
       "repository": "vapor",
       "path": "crates/vapor-core/src/forge.rs",
-      "before": "land_watch_and_checks: \"Approval rules\",",
-      "after": "land_watch_and_checks: \"Build checks\",",
+      "before": "land_watch_and_checks: \"PR checks\",",
+      "after": "land_watch_and_checks: \"Approval rules\",",
       "expect": ["profile.forges"],
       "expectBroken": []
     },
-    "land.aws-control": {
+    "land.host-control": {
       "repository": "vapor",
       "path": "crates/vapor-core/src/forge.rs",
-      "before": "&& raw.len() <= 32",
-      "after": "&& raw.len() <= 31",
+      "before": "host.len() > 253",
+      "after": "host.len() > 128",
       "expect": []
     },
     "land.post": {
@@ -397,8 +399,8 @@
     "land.branch": {
       "repository": "vapor",
       "path": "crates/vapor/src/land_cli.rs",
-      "before": "(value[\"number\"].as_u64() == Some(pr)).then_some((repo, pr, url))",
-      "after": "Some((repo, pr+1, url))",
+      "before": "value[\"number\"].as_u64() != Some(pr)",
+      "after": "value[\"number\"].as_u64() == Some(pr)",
       "expect": ["profile.land"]
     },
     "land.session": {
@@ -411,8 +413,8 @@
     "land.help-control": {
       "repository": "vapor",
       "path": "crates/vapor/src/land_cli.rs",
-      "before": "See docs/landing.md and docs/forge-coverage.md.",
-      "after": "Read docs/landing.md and docs/forge-coverage.md.",
+      "before": "The default method is squash.",
+      "after": "The default method is rebase.",
       "expect": []
     },
     "land.control": {
@@ -447,8 +449,8 @@
     "trail.release": {
       "repository": "vapor",
       "path": ".github/workflows/release-build.yml",
-      "before": "bash scripts/stage-trail.sh \"$STAGE\" \"$TARGET\"",
-      "after": "true",
+      "before": "sh scripts/stage-trail.sh \"$stage\" \"$TARGET\"",
+      "after": "echo \"skip Trail\"",
       "expect": ["profile.trail"]
     },
     "trail.version": {
@@ -519,8 +521,8 @@
     },
     "profile.install": {
       "path": "profile/README.md",
-      "before": "main/scripts/install.sh",
-      "after": "main/scripts/setup.sh",
+      "before": "https://vapor.town/install.sh",
+      "after": "https://vapor.town/setup.sh",
       "expect": ["profile.install"]
     },
     "profile.forges": {
@@ -670,8 +672,8 @@
     "doc.session.limit": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "When Claude Code or Codex hits a quota limit",
-      "after": "When any harness hits a quota limit",
+      "before": "Vapor can switch to another login",
+      "after": "Vapor always switches to another login",
       "expect": ["profile.session"]
     },
     "doc.session.platform": {
@@ -698,8 +700,8 @@
     "doc.install.url": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "main/scripts/install.sh",
-      "after": "main/scripts/setup.sh",
+      "before": "https://vapor.town/install.sh",
+      "after": "https://vapor.town/setup.sh",
       "expect": ["profile.install"]
     },
     "doc.land.flag": {
@@ -730,11 +732,11 @@
       "after": "gh pr list",
       "expect": ["profile.land"]
     },
-    "doc.forges.approval": {
+    "doc.forges.checks": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "approval rules",
-      "after": "build results",
+      "before": "PR checks",
+      "after": "approval rules",
       "expect": ["profile.forges"]
     },
     "doc.land.session": {
@@ -747,8 +749,8 @@
     "doc.land.command-control": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "## See which forges support your workflow",
-      "after": "## See which hosts support your workflow",
+      "before": "Try Vapor with a GitHub pull request",
+      "after": "Try a pull request",
       "expect": []
     },
     "doc.demo.tap": {
@@ -789,7 +791,7 @@
     "doc.tools.spec": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "shared glossary and behavior specs",
+      "before": "Vapor requirement",
       "after": "binary package registry",
       "expect": ["profile.tools"]
     },
@@ -803,15 +805,15 @@
     "doc.tools.destination": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "https://vapor.town/vlint",
-      "after": "https://vapor.town/lint",
+      "before": "https://github.com/vaportown/vlint",
+      "after": "https://github.com/vaportown/lint",
       "expect": ["profile.tools"]
     },
     "doc.tools.heading-control": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "| What changed | Tool |",
-      "after": "| Change | Tool |",
+      "before": "Try Cumulus on a sample release",
+      "after": "Try the demo",
       "expect": []
     },
     "doc.trail.args": {
@@ -831,22 +833,36 @@
     "doc.projects.profile": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "Launch sessions there with Rex.",
-      "after": "Launch sessions there without Rex.",
+      "before": "on your Mac. Take over",
+      "after": "on Linux. Take over",
       "expect": ["profile.projects"]
     },
     "doc.projects.music": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "https://vapor.town/music",
-      "after": "https://vapor.town/score",
+      "before": "https://tune.build/)",
+      "after": "https://vapor.town/music)",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.hanzi": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "for iPhone or iPad",
+      "after": "for Android",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.web": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "/vaportown/web-discovery",
+      "after": "/vaportown/ui",
       "expect": ["profile.projects"]
     },
     "doc.projects.license": {
       "kind": "document",
       "path": "profile/README.md",
-      "before": "blob/main/LICENSE",
-      "after": "blob/main/NOTICE",
+      "before": "vapor/blob/main/LICENSE",
+      "after": "vapor/blob/main/NOTICE",
       "expect": ["profile.projects"]
     },
     "doc.projects.links": {
@@ -1176,6 +1192,112 @@
       "before": "elif [ \"$3\" = no ]; then",
       "after": "elif [ \"$3\" = yes ]; then",
       "expect": ["profile.install"]
+    },
+    "doc.projects.sdk": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "MIT for music and FSL-1.1-MIT for the Voxel engine",
+      "after": "MIT for all SDK components",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.earth": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "https://the.rip/",
+      "after": "https://vapor.town/world",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.charts": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "https://aicharts.io/subscriptions",
+      "after": "https://vapor.town/models",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.open-source": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "## Open-source developer tools",
+      "after": "## Source-available developer tools",
+      "expect": ["profile.tools"]
+    },
+    "doc.session.billing": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "runs separately with Ollama or OpenRouter",
+      "after": "shares your subscriptions",
+      "expect": ["profile.session"]
+    },
+    "session.home": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/command.rs",
+      "before": "return Ok(Command::Home { here: false });",
+      "after": "return Ok(Command::Help);",
+      "expect": ["profile.session"],
+      "expectBroken": ["profile.session"]
+    },
+    "session.rex": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/home_link.rs",
+      "before": "let place = crate::rex::typed::screen(here || !typed)?;",
+      "after": "let place = crate::rex::typed::screen(true)?;",
+      "expect": ["profile.session"],
+      "expectBroken": []
+    },
+    "session.opencode": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/command.rs",
+      "before": "\"opencode\" => opencode::parse(iter.collect()).map(Command::OpenCode),",
+      "after": "\"other\" => opencode::parse(iter.collect()).map(Command::OpenCode),",
+      "expect": ["profile.session"],
+      "expectBroken": ["profile.session"]
+    },
+    "session.source": {
+      "repository": "vapor",
+      "path": "docs/opencode.md",
+      "before": "outside the subscription pool",
+      "after": "in the subscription pool",
+      "expect": ["profile.session"],
+      "expectBroken": []
+    },
+    "session.source-control": {
+      "repository": "vapor",
+      "path": "docs/opencode.md",
+      "before": "## Choose a paid model",
+      "after": "## Choose a model",
+      "expect": []
+    },
+    "session.limit-agy": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap.rs",
+      "before": "ScreenClassification::Antigravity(AntigravityState::UsageLimitRefusal) => {\n            Some(\"Antigravity usage limit reached\")",
+      "after": "ScreenClassification::Antigravity(AntigravityState::UsageLimitRefusal) => {\n            None",
+      "expect": ["profile.session"],
+      "expectBroken": []
+    },
+    "session.first-screen": {
+      "repository": "vapor",
+      "path": "README.md",
+      "before": "Run Claude Code, Codex, Antigravity, and OpenCode from one prompt.",
+      "after": "Run Claude Code from the prompt.",
+      "expect": ["profile.session"],
+      "expectBroken": []
+    },
+    "guide.current": {
+      "repository": "vapor",
+      "path": "crates/vapor/src/swap/input.rs",
+      "before": "self.input.current(TerminalInput::Keys, observed)",
+      "after": "true",
+      "expect": ["guide.rotation"],
+      "expectBroken": []
+    },
+    "land.resume-merge": {
+      "repository": "vapor",
+      "path": "crates/vapord/src/landing.rs",
+      "before": "return saved;\n        };\n        state.merge = row.merge;",
+      "after": "return saved;\n        };\n        state.merge = true;",
+      "expect": ["profile.land"],
+      "expectBroken": []
     }
   }
 }

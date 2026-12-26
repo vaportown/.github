@@ -5,26 +5,54 @@
 
 # Vapor
 
-Run Claude Code, Codex, and Antigravity across your subscriptions on macOS or Linux. When Claude Code or Codex hits a quota limit, Vapor can switch subscriptions and start a fresh session in the same terminal.
+Run Claude Code, Codex, Antigravity, and OpenCode from one prompt on macOS or Linux. Vapor opens each session in its own Rex pane so you can answer agents and track usage from one screen.
 
-## See which forges support your workflow
+[Install Vapor](https://vapor.town/#install) · [Read the docs](https://vapor.town/docs) · [Vapor on GitHub](https://github.com/vaportown/vapor) (source-available under [FSL-1.1-MIT](https://github.com/vaportown/vapor/blob/main/LICENSE))
 
-On an Apple silicon Mac or x86-64 or ARM64 Linux machine, the installer places the CLI and its helpers in `~/.local/bin` by default.
+When a subscription reaches its limit, Vapor can switch to another login in the same pane. [OpenCode](https://vapor.town/docs#opencode) runs separately with Ollama or OpenRouter.
+
+- [Vapor Browser](https://vapor.town/browser) gives agents a separate browser on your Mac. Take over a tab to sign in, then hand it back. [Browser source (FSL-1.1-MIT)](https://github.com/vaportown/vapor-browser)
+- [Vapor Trail](https://github.com/vaportown/vapor-trail) (MIT) estimates [local session costs](https://vapor.town/docs#usage) at API rates. Run `vapor trail --help` to see the usage and forecast commands.
+- [aicharts](https://aicharts.io/) compares model scores, cost, and reasoning effort. See how much work fits in a [coding subscription](https://aicharts.io/subscriptions). [Chart source (MIT)](https://github.com/vaportown/aicharts)
+
+<details>
+<summary>Try Vapor with a GitHub pull request</summary>
+
+On an Apple silicon Mac or x86-64 or ARM64 Linux machine, the installer places the CLI and its helpers in `~/.local/bin` by default. [Check your setup with an agent](https://github.com/vaportown/vapor#ask-your-agent) or run these commands by hand.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/vaportown/vapor/main/scripts/install.sh | sh
+(setup=$(curl -fsSL https://vapor.town/install.sh) && sh -c "${setup:?}" sh)
 "$HOME/.local/bin/vapor" land --forges
 ```
 
-The table shows which hosts support discovery, checks, merge, and recall. For AWS CodeCommit, the checks column covers approval rules. Look up build results in your CI service.
+The table shows GitHub and GitHub Enterprise Server. The landing checks column lists PR checks.
 
 For a GitHub pull request, run `vapor land --no-merge` inside a Vapor session to watch checks without requesting a merge. Vapor uses `gh pr view` to find the pull request for your branch.
 
-[Download the Mac app](https://vapor.town/download) · [Read the CLI guide](https://vapor.town/docs) · [Check the Vapor license](https://github.com/vaportown/vapor/blob/main/LICENSE)
+</details>
 
-## Developer tools
+## Other apps and SDKs
 
-[Choose a check for your pull request](https://vapor.town/developers) or start with the Cumulus demo.
+- [tune.build](https://tune.build/) turns a prompt into an instrumental you can edit and export to Ableton Live.
+- Add music, speech, or singing to a web app with the [TuneBuild SDK](https://tune.build/sdk). The [SDK source](https://github.com/vaportown/tunebuild) uses [MIT for music and FSL-1.1-MIT for the Voxel engine](https://github.com/vaportown/tunebuild/blob/main/LICENSE.md). [Try Voxel](https://tune.build/voxel) or [read its source](https://github.com/vaportown/voxel).
+- [the.rip](https://the.rip/) lets you fly over Earth in a browser. Choose a drone, sleigh, or plane.
+- Build [Hanzi](https://github.com/vaportown/hanzi) for iPhone or iPad to read Mandarin messages and review the words you save. [FSL-1.1-ALv2](https://github.com/vaportown/hanzi/blob/main/LICENSE)
+
+## Open-source developer tools
+
+| Project | What you can do |
+| --- | --- |
+| [Cumulus](https://github.com/vaportown/cumulus) | Find the docs to review when a file, a range of lines, or a JSON field changes. |
+| [vapor-spec](https://github.com/vaportown/vapor-spec) | Trace a Vapor requirement to the code and tests that cite it. |
+| [vlint](https://github.com/vaportown/vlint) | Check for clipped text, overlapping controls, and low contrast at different widths. |
+| [Vapor Diagrams](https://github.com/vaportown/vapor-diagrams) | Generate light and dark SVG diagrams from JSON. |
+| [Textmock Links](https://github.com/vaportown/textmock-links) | Turn one conversation into two editable [Textmock](https://textmock.com/) views, one for each speaker. |
+| [Product skills](https://github.com/vaportown/product-skills) | Ask an agent to make message mockups or edit a video by its transcript in [VaporCut](https://vaporcut.com/). |
+
+For web projects, build [accessible React interfaces](https://github.com/vaportown/ui), generate [sitemaps and feeds](https://github.com/vaportown/web-discovery), or add [PostHog analytics](https://github.com/vaportown/posthog).
+
+<details>
+<summary>Try Cumulus on a sample release</summary>
 
 With Homebrew on Linux or an Apple silicon Mac, run the two commands below.
 
@@ -35,25 +63,6 @@ cumulus demo
 
 Removing Linux from a sample release list flags two passages, one in the README and one in the install guide.
 
-| What changed | Tool | What to inspect |
-| --- | --- | --- |
-| A product claim or its source | [Cumulus](https://vapor.town/cumulus) · [Source](https://github.com/vaportown/cumulus) | Find the passages that depend on a file, a range of lines, or a JSON field. |
-| A requirement or term | [vapor-spec](https://github.com/vaportown/vapor-spec) | Follow a rule from the shared glossary and behavior specs to code and tests. |
-| A rendered page | [vlint](https://vapor.town/vlint) · [Source](https://github.com/vaportown/vlint) | Check for clipped text, overlapping controls, and low contrast at different widths. |
+</details>
 
-## Vapor projects
-
-| Project | What you can do |
-| --- | --- |
-| [Vapor](https://github.com/vaportown/vapor) | Run sessions, group work into Missions, and follow pull requests from the terminal. |
-| [Vapor for Mac](https://github.com/vaportown/vapor-mac) | Check remaining quota from the [menu bar](https://vapor.town/app). Launch sessions there with Rex. |
-| [Vapor Browser](https://github.com/vaportown/vapor-browser) | Use separate [WebKit profiles](https://vapor.town/browser) and hand a sign-in back to a person. |
-| [Vapor Forum](https://github.com/vaportown/vapor-forum) | Share [project threads](https://vapor.town/forum), questions, and decisions across sessions. |
-| [Vapor Trail](https://github.com/vaportown/vapor-trail) | Run `vapor trail --help` to explore local session costs and quota forecasts with the bundled CLI. |
-| [Vapor Music](https://github.com/vaportown/vapor-music) | Write a score as text and [play it in a browser](https://vapor.town/music). |
-| [Vapor UI](https://github.com/vaportown/vapor-ui) | Share [color and typography](https://vapor.town/vocab) across apps. |
-| [Vapor Diagrams](https://github.com/vaportown/vapor-diagrams) | Generate SVG diagrams from JSON. |
-| [Vapor Content](https://github.com/vaportown/vapor-content) | Build engineering videos with Remotion and WebGL. |
-| [vapor.town](https://github.com/vaportown/vaportown) | Read the [engineering blog](https://vapor.town/blog) and explore the [interactive tools](https://vapor.town/tools). |
-
-[Vision](https://vapor.town/vision) · [Buildlog](https://vapor.town/buildlog) · [Comparisons](https://vapor.town/compare) · [Markdown for agents](https://vapor.town/llms-full.txt)
+[Vapor News](https://vapor.town/news) · [Website source](https://github.com/vaportown/vaportown) · [Markdown for agents](https://vapor.town/llms-full.txt)

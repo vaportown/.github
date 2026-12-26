@@ -48,12 +48,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vaportown/vapor
-          ref: 2e781f6a5cba6084c4233fd5540086729d42c79e # v0.7.33
+          ref: 3e5470ebfbf1f95fc924dc9938f6ca7a1ab722d3 # v0.8.7
           path: .sources/vapor
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/release-build.yml
+            /README.md
             /crates/vapor-core/src/forge.rs
             /crates/vapor-core/src/landing.rs
             /crates/vapor-core/src/rotation.rs
@@ -61,10 +62,13 @@ jobs:
             /crates/vapor-providers/src/trail.rs
             /crates/vapor-store/src/landings.rs
             /crates/vapor/src/command.rs
+            /crates/vapor/src/home_link.rs
             /crates/vapor/src/land_cli.rs
             /crates/vapor/src/swap.rs
+            /crates/vapor/src/swap/input.rs
             /crates/vapor/src/trail.rs
             /crates/vapord/src/landing.rs
+            /docs/opencode.md
             /scripts/install.sh
             /scripts/stage-trail.sh
             /scripts/trail-release.sha256
