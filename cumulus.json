@@ -195,6 +195,8 @@
       "targets": [
         {"path": "profile/README.md", "quote": "[Install Vapor](", "context": "line"},
         {"path": "profile/README.md", "quote": "[Vapor Browser](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Field](", "context": "line"},
+        {"path": "profile/README.md", "quote": "[Vapor Grid](", "context": "line"},
         {"path": "profile/README.md", "quote": "[aicharts](", "context": "line"},
         {"path": "profile/README.md", "quote": "[tune.build](", "context": "line"},
         {"path": "profile/README.md", "quote": "[TuneBuild SDK](", "context": "line"},
@@ -204,7 +206,7 @@
         {"path": "profile/README.md", "quote": "[Vapor Diagrams](", "context": "line"},
         {"path": "profile/README.md", "quote": "[Textmock Links](", "context": "line"},
         {"path": "profile/README.md", "quote": "[Product skills](", "context": "line"},
-        {"path": "profile/README.md", "quote": "[Vapor News](", "context": "line"}
+        {"path": "profile/README.md", "quote": "[Vapor blog](", "context": "line"}
       ],
       "maxAgeDays": 90,
       "review": "Open each link and check the destination and any fragment. Compare descriptions with the current release, product pages, and public READMEs. Check repository visibility, retirement notices, and licenses, including each part of the TuneBuild SDK. Verify the bundled Trail command separately."
