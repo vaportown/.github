@@ -11,8 +11,10 @@ Run Claude Code, Codex, Antigravity, and OpenCode from one prompt on macOS or Li
 
 When a subscription reaches its limit, Vapor can switch to another login in the same pane. [OpenCode](https://vapor.town/docs#opencode) runs separately with Ollama or OpenRouter.
 
-- [Vapor Browser](https://vapor.town/browser) gives agents a separate browser on your Mac. Take over a tab to sign in, then hand it back. [Browser source (FSL-1.1-MIT)](https://github.com/vaportown/vapor-browser)
-- [Vapor Trail](https://github.com/vaportown/vapor-trail) (MIT) estimates [local session costs](https://vapor.town/docs#usage) at API rates. Run `vapor trail --help` to see the usage and forecast commands.
+- [Vapor Browser](https://vapor.town/browser) gives agents a separate browser on your Mac. Take over a tab to sign in, then [hand it back](https://vapor.town/docs/vapor-browser). [Browser source (FSL-1.1-MIT)](https://github.com/vaportown/vapor-browser)
+- [Vapor Field](https://vapor.town/field) shares file reservations and decisions across Git worktrees. [Check who reserved a file](https://vapor.town/docs/field) with a build from the Vapor source.
+- [Vapor Trail](https://vapor.town/trail) estimates [local session costs](https://vapor.town/docs/trail) at API rates. Run `vapor trail --help` to see the usage and forecast commands. [Trail source (MIT)](https://github.com/vaportown/vapor-trail)
+- [Vapor Grid](https://vapor.town/grid) queues builds across terminals on an Apple silicon Mac. [Run Cargo or Swift tests on a second Mac](https://vapor.town/docs/grid) you trust over SSH. [Grid source (MIT)](https://github.com/vaportown/vapor-grid)
 - [aicharts](https://aicharts.io/) compares model scores, cost, and reasoning effort. See how much work fits in a [coding subscription](https://aicharts.io/subscriptions). [Chart source (MIT)](https://github.com/vaportown/aicharts)
 
 <details>
@@ -65,4 +67,4 @@ Removing Linux from a sample release list flags two passages, one in the README 
 
 </details>
 
-[Vapor News](https://vapor.town/news) · [Website source](https://github.com/vaportown/vaportown) · [Markdown for agents](https://vapor.town/llms-full.txt)
+[Vapor blog](https://vapor.town/blog) · [Website source](https://github.com/vaportown/vaportown) · [Markdown for agents](https://vapor.town/llms-full.txt)

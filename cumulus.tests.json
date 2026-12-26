@@ -837,6 +837,20 @@
       "after": "on Linux. Take over",
       "expect": ["profile.projects"]
     },
+    "doc.projects.grid": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "on a second Mac",
+      "after": "on a Linux host",
+      "expect": ["profile.projects"]
+    },
+    "doc.projects.field": {
+      "kind": "document",
+      "path": "profile/README.md",
+      "before": "Check who reserved a file",
+      "after": "Lock a file",
+      "expect": ["profile.projects"]
+    },
     "doc.projects.music": {
       "kind": "document",
       "path": "profile/README.md",

@@ -32,8 +32,8 @@
   "profile.projects": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "All 39 URLs returned HTTP 200 after following the installer redirect. The fragments resolved. GitHub Markdown rendered 36 links and both examples at 375 and 1280 pixels. Compared public product pages, project READMEs, and licenses. Vapor and Browser use FSL, aicharts and the open-source tools use MIT, and TuneBuild separates MIT music and adapter code from the FSL Voxel engine. The flight app opens at the.rip. The legacy Mac app, Forum, and frozen Vapor Music are absent.",
-    "fingerprint": "abf6a9d7fcfc267f29befa2151e3ad73af2ecdc55f1c17c1333960e5a9040dda"
+    "evidence": "All 46 profile destinations, including fragments, resolved on 2026-12-26. Verified the ten public product and guide pages against vaportown/vaportown 299a844e. Compared the linked public repositories and licenses. Grid and Trail use MIT. Vapor and Browser use FSL-1.1-MIT. Hanzi uses FSL-1.1-ALv2. TuneBuild lists the MIT package and adapters separately from the FSL Voxel code. The page at the.rip identifies its web app. Confirmed local-only Grid defaults on a fresh install and replayed the Field reservation across linked worktrees.",
+    "fingerprint": "7fbcbe04a7212c94150f0b0fb94c2e6bd2fc8f9434697f4595d53470316e6feb"
   },
   "profile.session": {
     "assessment": "supported",
@@ -50,8 +50,8 @@
   "profile.trail": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "Vapor 0.8.7 (3e5470e) stages the pinned helper and resolves it relative to the running release. On Apple silicon the installed vapor-trail-0.6.17 matched the pinned SHA-256. The trail command reported 0.6.17 and its help listed priced fuel and quota forecasts. The Vapor Trail repository documents API pricing and its MIT license.",
-    "fingerprint": "c513cc33e265e11b93c315134ccd67e7215e1db670b1427388be317c73ededb5"
+    "evidence": "Vapor v0.8.7 at 3e5470e builds, stages, installs, and resolves the versioned Trail sibling from the running release. Verified the downloaded arm64 archive against SHA256SUMS and vapor-trail-0.6.17 against the pinned digest. In a temporary home, vapor trail --version matched 0.6.17, --help showed priced fuel and quota forecasts, and --db FILE status reported zero exchanges. The public Trail guide and MIT source links resolved.",
+    "fingerprint": "070848a9b6e1eef6445cb6656b0d0af886d308268aa5b84e3d4eacf52b2eee27"
   },
   "review.commands": {
     "assessment": "supported",
