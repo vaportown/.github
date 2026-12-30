@@ -43,9 +43,9 @@
   },
   "profile.tools": {
     "assessment": "supported",
-    "date": "2026-12-26",
-    "evidence": "The Cumulus, vapor-spec, and vlint repositories each have an MIT license and describe the operations in the table. STYLE.md, WRITING.md, README_GUIDELINES.md, and MESSAGING.md agree on the names, command spellings, and catalog forms. The Cumulus demo identified both dependent passages.",
-    "fingerprint": "0324318b86def390eb73e3e526ea791cf2f157cc5bad24d86da979eadf81c8be"
+    "date": "2026-12-30",
+    "evidence": "MESSAGING.md lists VaporCut, the product name on vaporcut.com, in its prose names. The Cumulus, vapor-spec, and vlint repositories each carry an MIT license, and each README leads with the role the profile table gives it. The names, command spellings, and catalog forms agree in STYLE.md, WRITING.md, README_GUIDELINES.md, and MESSAGING.md. The Cumulus demo identified both dependent passages.",
+    "fingerprint": "5c816ae5a3e5e0138899b321e235dc4b858c8cbfcb7fc3e17a45b8a0ba98ef72"
   },
   "profile.trail": {
     "assessment": "supported",
