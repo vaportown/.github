@@ -272,8 +272,8 @@ Before triggering a macOS privacy or Keychain prompt from CLI or helper UI, stat
 When the user must toggle a Privacy & Security switch manually:
 
 ```text
-🔐 Yaptake needs Screen Recording to capture your selected window.
-   macOS doesn't prompt automatically. Turn on Yaptake in System Settings › Privacy & Security › Screen Recording.
+🔐 VaporCut needs Screen Recording to capture your selected window.
+   macOS doesn't prompt automatically. Turn on VaporCut in System Settings › Privacy & Security › Screen Recording.
    Press Enter to open Settings · s to skip
 ```
 
