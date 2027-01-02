@@ -73,7 +73,7 @@ jobs:
             /scripts/stage-trail.sh
             /scripts/trail-release.sha256
       - name: Install Cumulus
-        uses: vaportown/cumulus@43c55711116632afcaa6f7d65463e7020d6dd1f5 # v0.15.0
+        uses: vaportown/cumulus@8311efa79481247f93b85cbdc383cbb82d23219b # v0.15.0
       - name: Replay the demo from the organization profile
         shell: bash
         run: |
